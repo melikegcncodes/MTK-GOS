@@ -24,6 +24,8 @@ dotnet run --project tests/MTKGOS.Domain.Scenarios
 
 Bu komutlar yalnızca arayüzden bağımsız alan modelini ve iş kuralı senaryolarını doğrular. Masaüstü çalıştırma yönergesi Windows projesi eklendiğinde yazılacak. Formlar kullanıcı tarafından Visual Studio Designer, Toolbox ve Properties ile tasarlanacak; iş kodu ayrı dosyalarda tutulacak.
 
+17 Aralık 2026 doğrulaması: derleme 0 hata/0 uyarı; altı stok ve doğrulama senaryosunun tamamı başarılı. Windows, veritabanı ve canlı AI doğrulaması henüz yapılmadı.
+
 ## Belgeler
 
 - [Föy gereksinimleri ve kabul ölçütleri](docs/01-gereksinimler.md)

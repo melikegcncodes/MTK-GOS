@@ -2,6 +2,8 @@
 
 Bu belge hedef yerleşimdir. Görsel kavramsal referanstır; kesin ölçüler bu tablodur. Henüz çalışan DevExpress ekranının görüntüsü değildir. Ölçüler 100% ekran ölçeklendirmesinde, 1360 × 840 istemci alanına göredir. Daha küçük ekran için pencereyi büyüt; Windows DPI ayarını değiştirmeden önce hangi ölçekte çalıştığını kaydet. İlk turda sadece ana formun iskeletini yapacağız.
 
+![Ana ekran tasarım referansı](design/ana-ekran-referans.png)
+
 ## Özelliklerin anlamı
 
 - `(Name)`: Kodun kontrolü bulduğu ad; örneğin pnlNavigation. `Text` ise kullanıcıya görünen yazıdır.
