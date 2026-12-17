@@ -1,0 +1,76 @@
+using MTKGOS.Domain.Exceptions;
+
+namespace MTKGOS.Domain.Entities;
+
+public sealed class Part : Entity
+{
+    private readonly List<StockMovement> _movements = [];
+
+    public string Code { get; private set; } = string.Empty;
+    public string Name { get; private set; } = string.Empty;
+    public decimal SalePrice { get; private set; }
+    public int CriticalStockLevel { get; private set; }
+    public int StockQuantity { get; private set; }
+    public bool IsCritical => StockQuantity <= CriticalStockLevel;
+
+    // AsReadOnly, dışarıdan listeye hareket eklenmesini veya silinmesini engeller.
+    public IReadOnlyList<StockMovement> Movements => _movements.AsReadOnly();
+
+    private Part() { }
+
+    public Part(string code, string name, decimal salePrice, int criticalStockLevel)
+    {
+        Code = RequiredText(code, "Parça kodu", 50).ToUpperInvariant();
+        UpdateDetails(name, salePrice, criticalStockLevel);
+    }
+
+    public void UpdateDetails(string name, decimal salePrice, int criticalStockLevel)
+    {
+        // Önce bütün girdileri kontrol et: hatalı güncelleme nesneyi yarım bırakmasın.
+        var validName = RequiredText(name, "Parça adı", 150);
+        if (salePrice < 0 || decimal.Round(salePrice, 2) != salePrice)
+            throw new BusinessRuleException("Fiyat negatif olamaz ve en fazla iki ondalık basamak içerebilir.");
+        if (criticalStockLevel < 0)
+            throw new BusinessRuleException("Kritik stok seviyesi negatif olamaz.");
+
+        Name = validName;
+        SalePrice = salePrice;
+        CriticalStockLevel = criticalStockLevel;
+    }
+
+    public void ReceiveStock(int quantity, string reference)
+    {
+        ValidateQuantity(quantity);
+        var validReference = RequiredText(reference, "İşlem açıklaması", 200);
+        if (quantity > int.MaxValue - StockQuantity)
+            throw new BusinessRuleException("Stok miktarı desteklenen sınırı aşıyor.");
+
+        _movements.Add(new StockMovement(Id, StockMovementType.Receipt, quantity, validReference));
+        StockQuantity += quantity;
+    }
+
+    public void SellStock(int quantity, string reference)
+    {
+        ValidateQuantity(quantity);
+        var validReference = RequiredText(reference, "İşlem açıklaması", 200);
+        if (quantity > StockQuantity)
+            throw new BusinessRuleException($"Yetersiz stok. Mevcut: {StockQuantity}, istenen: {quantity}.");
+
+        _movements.Add(new StockMovement(Id, StockMovementType.Sale, quantity, validReference));
+        StockQuantity -= quantity;
+    }
+
+    private static void ValidateQuantity(int quantity)
+    {
+        if (quantity <= 0)
+            throw new BusinessRuleException("İşlem miktarı sıfırdan büyük olmalıdır.");
+    }
+
+    private static string RequiredText(string? value, string label, int maxLength)
+    {
+        var trimmed = value?.Trim();
+        if (string.IsNullOrEmpty(trimmed) || trimmed.Length > maxLength)
+            throw new BusinessRuleException($"{label} zorunludur ve en fazla {maxLength} karakter olabilir.");
+        return trimmed;
+    }
+}
