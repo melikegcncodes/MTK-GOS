@@ -8,6 +8,7 @@ public sealed class Part : Entity
 
     public string Code { get; private set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
+    public Guid? CategoryId { get; private set; }
     public decimal SalePrice { get; private set; }
     public int CriticalStockLevel { get; private set; }
     public int StockQuantity { get; private set; }
@@ -28,14 +29,21 @@ public sealed class Part : Entity
     {
         // Önce bütün girdileri kontrol et: hatalı güncelleme nesneyi yarım bırakmasın.
         var validName = RequiredText(name, "Parça adı", 150);
-        if (salePrice < 0 || decimal.Round(salePrice, 2) != salePrice)
-            throw new BusinessRuleException("Fiyat negatif olamaz ve en fazla iki ondalık basamak içerebilir.");
+        if (salePrice < 0 || salePrice > 999_999_999.99m || decimal.Round(salePrice, 2) != salePrice)
+            throw new BusinessRuleException("Fiyat 0–999.999.999,99 arasında ve en fazla iki ondalık basamaklı olmalıdır.");
         if (criticalStockLevel < 0)
             throw new BusinessRuleException("Kritik stok seviyesi negatif olamaz.");
 
         Name = validName;
         SalePrice = salePrice;
         CriticalStockLevel = criticalStockLevel;
+    }
+
+    public void SetCategory(Guid categoryId)
+    {
+        if (categoryId == Guid.Empty)
+            throw new BusinessRuleException("Bir kategori seçmelisiniz.");
+        CategoryId = categoryId;
     }
 
     public void ReceiveStock(int quantity, string reference)
