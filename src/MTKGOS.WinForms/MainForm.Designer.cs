@@ -30,48 +30,60 @@
         {
             panelControl1 = new DevExpress.XtraEditors.PanelControl();
             pnlNavigation = new DevExpress.XtraEditors.PanelControl();
-            pnlHeader = new DevExpress.XtraEditors.PanelControl();
-            pnlContent = new DevExpress.XtraEditors.PanelControl();
-            lblBrand = new DevExpress.XtraEditors.LabelControl();
-            lblPageTitle = new DevExpress.XtraEditors.LabelControl();
-            lblTagline = new DevExpress.XtraEditors.LabelControl();
-            btnDashboard = new DevExpress.XtraEditors.SimpleButton();
-            btnParts = new DevExpress.XtraEditors.SimpleButton();
-            btnCompatibility = new DevExpress.XtraEditors.SimpleButton();
-            btnStockMovements = new DevExpress.XtraEditors.SimpleButton();
-            btnSales = new DevExpress.XtraEditors.SimpleButton();
-            btnCustomers = new DevExpress.XtraEditors.SimpleButton();
-            btnSuppliers = new DevExpress.XtraEditors.SimpleButton();
-            btnAiAssistant = new DevExpress.XtraEditors.SimpleButton();
             panelControl2 = new DevExpress.XtraEditors.PanelControl();
-            pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
-            pnlCriticalMetric = new DevExpress.XtraEditors.PanelControl();
-            pnlSalesMetric = new DevExpress.XtraEditors.PanelControl();
+            btnAiAssistant = new DevExpress.XtraEditors.SimpleButton();
+            btnSuppliers = new DevExpress.XtraEditors.SimpleButton();
+            btnCustomers = new DevExpress.XtraEditors.SimpleButton();
+            btnSales = new DevExpress.XtraEditors.SimpleButton();
+            btnStockMovements = new DevExpress.XtraEditors.SimpleButton();
+            btnCompatibility = new DevExpress.XtraEditors.SimpleButton();
+            btnParts = new DevExpress.XtraEditors.SimpleButton();
+            btnDashboard = new DevExpress.XtraEditors.SimpleButton();
+            lblTagline = new DevExpress.XtraEditors.LabelControl();
+            lblBrand = new DevExpress.XtraEditors.LabelControl();
+            pnlHeader = new DevExpress.XtraEditors.PanelControl();
+            lblPageTitle = new DevExpress.XtraEditors.LabelControl();
+            pnlContent = new DevExpress.XtraEditors.PanelControl();
             pnlMovementMetric = new DevExpress.XtraEditors.PanelControl();
-            labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            lblCriticalCaption = new DevExpress.XtraEditors.LabelControl();
-            lblSalesCaption = new DevExpress.XtraEditors.LabelControl();
-            lblMovementCaption = new DevExpress.XtraEditors.LabelControl();
-            lblPartsValue = new DevExpress.XtraEditors.LabelControl();
-            lblCriticalValue = new DevExpress.XtraEditors.LabelControl();
-            lblSalesValue = new DevExpress.XtraEditors.LabelControl();
             lblMovementValue = new DevExpress.XtraEditors.LabelControl();
+            lblMovementCaption = new DevExpress.XtraEditors.LabelControl();
+            pnlSalesMetric = new DevExpress.XtraEditors.PanelControl();
+            lblSalesValue = new DevExpress.XtraEditors.LabelControl();
+            lblSalesCaption = new DevExpress.XtraEditors.LabelControl();
+            pnlCriticalMetric = new DevExpress.XtraEditors.PanelControl();
+            lblCriticalValue = new DevExpress.XtraEditors.LabelControl();
+            lblCriticalCaption = new DevExpress.XtraEditors.LabelControl();
+            pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
+            lblPartsValue = new DevExpress.XtraEditors.LabelControl();
+            labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            pnlCatalog = new DevExpress.XtraEditors.PanelControl();
+            pnlCatalogToolbar = new DevExpress.XtraEditors.PanelControl();
+            pnlCatalogEditor = new DevExpress.XtraEditors.PanelControl();
+            searchParts = new DevExpress.XtraEditors.SearchControl();
+            btnNewPart = new DevExpress.XtraEditors.SimpleButton();
+            btnRefreshParts = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)panelControl2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
             pnlContent.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)panelControl2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
-            pnlPartsMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlCriticalMetric).BeginInit();
-            pnlCriticalMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlSalesMetric).BeginInit();
-            pnlSalesMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlMovementMetric).BeginInit();
             pnlMovementMetric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlSalesMetric).BeginInit();
+            pnlSalesMetric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlCriticalMetric).BeginInit();
+            pnlCriticalMetric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
+            pnlPartsMetric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
+            pnlCatalog.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogToolbar).BeginInit();
+            pnlCatalogToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogEditor).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)searchParts.Properties).BeginInit();
             SuspendLayout();
             // 
             // panelControl1
@@ -101,28 +113,88 @@
             pnlNavigation.Size = new Size(220, 823);
             pnlNavigation.TabIndex = 1;
             // 
-            // pnlHeader
+            // panelControl2
             // 
-            pnlHeader.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlHeader.Controls.Add(lblPageTitle);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(220, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1246, 72);
-            pnlHeader.TabIndex = 2;
+            panelControl2.Location = new Point(0, 0);
+            panelControl2.Name = "panelControl2";
+            panelControl2.Size = new Size(200, 100);
+            panelControl2.TabIndex = 9;
             // 
-            // pnlContent
+            // btnAiAssistant
             // 
-            pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlContent.Controls.Add(pnlMovementMetric);
-            pnlContent.Controls.Add(pnlSalesMetric);
-            pnlContent.Controls.Add(pnlCriticalMetric);
-            pnlContent.Controls.Add(pnlPartsMetric);
-            pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(220, 72);
-            pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1246, 751);
-            pnlContent.TabIndex = 3;
+            btnAiAssistant.Location = new Point(12, 448);
+            btnAiAssistant.Name = "btnAiAssistant";
+            btnAiAssistant.Size = new Size(196, 40);
+            btnAiAssistant.TabIndex = 8;
+            btnAiAssistant.Text = "\tYapay Zekâ Asistanı";
+            // 
+            // btnSuppliers
+            // 
+            btnSuppliers.Location = new Point(12, 400);
+            btnSuppliers.Name = "btnSuppliers";
+            btnSuppliers.Size = new Size(196, 40);
+            btnSuppliers.TabIndex = 7;
+            btnSuppliers.Text = "Tedarikçiler";
+            // 
+            // btnCustomers
+            // 
+            btnCustomers.Location = new Point(12, 352);
+            btnCustomers.Name = "btnCustomers";
+            btnCustomers.Size = new Size(196, 40);
+            btnCustomers.TabIndex = 6;
+            btnCustomers.Text = "Müşteriler";
+            // 
+            // btnSales
+            // 
+            btnSales.Location = new Point(12, 304);
+            btnSales.Name = "btnSales";
+            btnSales.Size = new Size(196, 40);
+            btnSales.TabIndex = 5;
+            btnSales.Text = "\tSatışlar";
+            // 
+            // btnStockMovements
+            // 
+            btnStockMovements.Location = new Point(12, 256);
+            btnStockMovements.Name = "btnStockMovements";
+            btnStockMovements.Size = new Size(196, 40);
+            btnStockMovements.TabIndex = 4;
+            btnStockMovements.Text = "Stok Hareketleri";
+            // 
+            // btnCompatibility
+            // 
+            btnCompatibility.Location = new Point(12, 208);
+            btnCompatibility.Name = "btnCompatibility";
+            btnCompatibility.Size = new Size(196, 40);
+            btnCompatibility.TabIndex = 3;
+            btnCompatibility.Text = "\tAraç Uyumluluğu";
+            // 
+            // btnParts
+            // 
+            btnParts.Location = new Point(12, 160);
+            btnParts.Name = "btnParts";
+            btnParts.Size = new Size(196, 40);
+            btnParts.TabIndex = 0;
+            btnParts.Text = "Parça Kataloğu";
+            // 
+            // btnDashboard
+            // 
+            btnDashboard.Appearance.Font = new Font("Segoe UI", 10F);
+            btnDashboard.Appearance.Options.UseFont = true;
+            btnDashboard.Location = new Point(12, 112);
+            btnDashboard.Name = "btnDashboard";
+            btnDashboard.Size = new Size(196, 40);
+            btnDashboard.TabIndex = 2;
+            btnDashboard.Text = "Genel Bakış";
+            // 
+            // lblTagline
+            // 
+            lblTagline.Appearance.Font = new Font("Microsoft Sans Serif", 8.25F);
+            lblTagline.Appearance.Options.UseFont = true;
+            lblTagline.Location = new Point(24, 72);
+            lblTagline.Name = "lblTagline";
+            lblTagline.Size = new Size(130, 13);
+            lblTagline.TabIndex = 1;
+            lblTagline.Text = "YEDEK PARÇA YÖNETİMİ";
             // 
             // lblBrand
             // 
@@ -135,6 +207,16 @@
             lblBrand.TabIndex = 0;
             lblBrand.Text = "MTK-GOS";
             // 
+            // pnlHeader
+            // 
+            pnlHeader.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlHeader.Controls.Add(lblPageTitle);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(220, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(1246, 72);
+            pnlHeader.TabIndex = 2;
+            // 
             // lblPageTitle
             // 
             lblPageTitle.Appearance.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
@@ -145,124 +227,19 @@
             lblPageTitle.TabIndex = 0;
             lblPageTitle.Text = "Genel Bakış";
             // 
-            // lblTagline
+            // pnlContent
             // 
-            lblTagline.Appearance.Font = new Font("Microsoft Sans Serif", 8.25F);
-            lblTagline.Appearance.Options.UseFont = true;
-            lblTagline.Location = new Point(24, 72);
-            lblTagline.Name = "lblTagline";
-            lblTagline.Size = new Size(130, 13);
-            lblTagline.TabIndex = 1;
-            lblTagline.Text = "YEDEK PARÇA YÖNETİMİ";
-            // 
-            // btnDashboard
-            // 
-            btnDashboard.Appearance.Font = new Font("Segoe UI", 10F);
-            btnDashboard.Appearance.Options.UseFont = true;
-            btnDashboard.Location = new Point(12, 112);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(196, 40);
-            btnDashboard.TabIndex = 2;
-            btnDashboard.Text = "Genel Bakış";
-            // 
-            // btnParts
-            // 
-            btnParts.Location = new Point(12, 160);
-            btnParts.Name = "btnParts";
-            btnParts.Size = new Size(196, 40);
-            btnParts.TabIndex = 0;
-            btnParts.Text = "Parça Kataloğu";
-            // 
-            // btnCompatibility
-            // 
-            btnCompatibility.Location = new Point(12, 208);
-            btnCompatibility.Name = "btnCompatibility";
-            btnCompatibility.Size = new Size(196, 40);
-            btnCompatibility.TabIndex = 3;
-            btnCompatibility.Text = "\tAraç Uyumluluğu";
-            // 
-            // btnStockMovements
-            // 
-            btnStockMovements.Location = new Point(12, 256);
-            btnStockMovements.Name = "btnStockMovements";
-            btnStockMovements.Size = new Size(196, 40);
-            btnStockMovements.TabIndex = 4;
-            btnStockMovements.Text = "Stok Hareketleri";
-            // 
-            // btnSales
-            // 
-            btnSales.Location = new Point(12, 304);
-            btnSales.Name = "btnSales";
-            btnSales.Size = new Size(196, 40);
-            btnSales.TabIndex = 5;
-            btnSales.Text = "\tSatışlar";
-            // 
-            // btnCustomers
-            // 
-            btnCustomers.Location = new Point(12, 352);
-            btnCustomers.Name = "btnCustomers";
-            btnCustomers.Size = new Size(196, 40);
-            btnCustomers.TabIndex = 6;
-            btnCustomers.Text = "Müşteriler";
-            // 
-            // btnSuppliers
-            // 
-            btnSuppliers.Location = new Point(12, 400);
-            btnSuppliers.Name = "btnSuppliers";
-            btnSuppliers.Size = new Size(196, 40);
-            btnSuppliers.TabIndex = 7;
-            btnSuppliers.Text = "Tedarikçiler";
-            // 
-            // btnAiAssistant
-            // 
-            btnAiAssistant.Location = new Point(12, 448);
-            btnAiAssistant.Name = "btnAiAssistant";
-            btnAiAssistant.Size = new Size(196, 40);
-            btnAiAssistant.TabIndex = 8;
-            btnAiAssistant.Text = "\tYapay Zekâ Asistanı";
-            // 
-            // panelControl2
-            // 
-            panelControl2.Location = new Point(0, 0);
-            panelControl2.Name = "panelControl2";
-            panelControl2.Size = new Size(200, 100);
-            panelControl2.TabIndex = 9;
-            // 
-            // pnlPartsMetric
-            // 
-            pnlPartsMetric.Appearance.BackColor = Color.White;
-            pnlPartsMetric.Appearance.Options.UseBackColor = true;
-            pnlPartsMetric.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlPartsMetric.Controls.Add(lblPartsValue);
-            pnlPartsMetric.Controls.Add(labelControl1);
-            pnlPartsMetric.Location = new Point(24, 24);
-            pnlPartsMetric.Name = "pnlPartsMetric";
-            pnlPartsMetric.Size = new Size(261, 112);
-            pnlPartsMetric.TabIndex = 0;
-            // 
-            // pnlCriticalMetric
-            // 
-            pnlCriticalMetric.Appearance.BackColor = Color.White;
-            pnlCriticalMetric.Appearance.Options.UseBackColor = true;
-            pnlCriticalMetric.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlCriticalMetric.Controls.Add(lblCriticalValue);
-            pnlCriticalMetric.Controls.Add(lblCriticalCaption);
-            pnlCriticalMetric.Location = new Point(301, 24);
-            pnlCriticalMetric.Name = "pnlCriticalMetric";
-            pnlCriticalMetric.Size = new Size(261, 112);
-            pnlCriticalMetric.TabIndex = 1;
-            // 
-            // pnlSalesMetric
-            // 
-            pnlSalesMetric.Appearance.BackColor = Color.White;
-            pnlSalesMetric.Appearance.Options.UseBackColor = true;
-            pnlSalesMetric.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlSalesMetric.Controls.Add(lblSalesValue);
-            pnlSalesMetric.Controls.Add(lblSalesCaption);
-            pnlSalesMetric.Location = new Point(578, 24);
-            pnlSalesMetric.Name = "pnlSalesMetric";
-            pnlSalesMetric.Size = new Size(261, 112);
-            pnlSalesMetric.TabIndex = 2;
+            pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContent.Controls.Add(pnlCatalog);
+            pnlContent.Controls.Add(pnlMovementMetric);
+            pnlContent.Controls.Add(pnlSalesMetric);
+            pnlContent.Controls.Add(pnlCriticalMetric);
+            pnlContent.Controls.Add(pnlPartsMetric);
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.Location = new Point(220, 72);
+            pnlContent.Name = "pnlContent";
+            pnlContent.Size = new Size(1246, 751);
+            pnlContent.TabIndex = 3;
             // 
             // pnlMovementMetric
             // 
@@ -276,38 +253,16 @@
             pnlMovementMetric.Size = new Size(261, 112);
             pnlMovementMetric.TabIndex = 3;
             // 
-            // labelControl1
+            // lblMovementValue
             // 
-            labelControl1.Appearance.Font = new Font("Segoe UI", 10F);
-            labelControl1.Appearance.Options.UseFont = true;
-            labelControl1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            labelControl1.Location = new Point(16, 16);
-            labelControl1.Name = "labelControl1";
-            labelControl1.Size = new Size(229, 24);
-            labelControl1.TabIndex = 0;
-            labelControl1.Text = "Toplam Parça";
-            // 
-            // lblCriticalCaption
-            // 
-            lblCriticalCaption.Appearance.Font = new Font("Segoe UI", 10F);
-            lblCriticalCaption.Appearance.Options.UseFont = true;
-            lblCriticalCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCriticalCaption.Location = new Point(16, 16);
-            lblCriticalCaption.Name = "lblCriticalCaption";
-            lblCriticalCaption.Size = new Size(229, 24);
-            lblCriticalCaption.TabIndex = 0;
-            lblCriticalCaption.Text = "Kritik Stok";
-            // 
-            // lblSalesCaption
-            // 
-            lblSalesCaption.Appearance.Font = new Font("Segoe UI", 10F);
-            lblSalesCaption.Appearance.Options.UseFont = true;
-            lblSalesCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblSalesCaption.Location = new Point(16, 16);
-            lblSalesCaption.Name = "lblSalesCaption";
-            lblSalesCaption.Size = new Size(229, 24);
-            lblSalesCaption.TabIndex = 0;
-            lblSalesCaption.Text = "Bugünkü Satış";
+            lblMovementValue.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            lblMovementValue.Appearance.Options.UseFont = true;
+            lblMovementValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblMovementValue.Location = new Point(16, 44);
+            lblMovementValue.Name = "lblMovementValue";
+            lblMovementValue.Size = new Size(229, 40);
+            lblMovementValue.TabIndex = 1;
+            lblMovementValue.Text = "0";
             // 
             // lblMovementCaption
             // 
@@ -320,27 +275,17 @@
             lblMovementCaption.TabIndex = 0;
             lblMovementCaption.Text = "Bugünkü Hareket";
             // 
-            // lblPartsValue
+            // pnlSalesMetric
             // 
-            lblPartsValue.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            lblPartsValue.Appearance.Options.UseFont = true;
-            lblPartsValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblPartsValue.Location = new Point(16, 44);
-            lblPartsValue.Name = "lblPartsValue";
-            lblPartsValue.Size = new Size(229, 40);
-            lblPartsValue.TabIndex = 1;
-            lblPartsValue.Text = "0";
-            // 
-            // lblCriticalValue
-            // 
-            lblCriticalValue.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            lblCriticalValue.Appearance.Options.UseFont = true;
-            lblCriticalValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCriticalValue.Location = new Point(16, 44);
-            lblCriticalValue.Name = "lblCriticalValue";
-            lblCriticalValue.Size = new Size(229, 40);
-            lblCriticalValue.TabIndex = 1;
-            lblCriticalValue.Text = "0";
+            pnlSalesMetric.Appearance.BackColor = Color.White;
+            pnlSalesMetric.Appearance.Options.UseBackColor = true;
+            pnlSalesMetric.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSalesMetric.Controls.Add(lblSalesValue);
+            pnlSalesMetric.Controls.Add(lblSalesCaption);
+            pnlSalesMetric.Location = new Point(578, 24);
+            pnlSalesMetric.Name = "pnlSalesMetric";
+            pnlSalesMetric.Size = new Size(261, 112);
+            pnlSalesMetric.TabIndex = 2;
             // 
             // lblSalesValue
             // 
@@ -353,16 +298,140 @@
             lblSalesValue.TabIndex = 1;
             lblSalesValue.Text = "₺0,00";
             // 
-            // lblMovementValue
+            // lblSalesCaption
             // 
-            lblMovementValue.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            lblMovementValue.Appearance.Options.UseFont = true;
-            lblMovementValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblMovementValue.Location = new Point(16, 44);
-            lblMovementValue.Name = "lblMovementValue";
-            lblMovementValue.Size = new Size(229, 40);
-            lblMovementValue.TabIndex = 1;
-            lblMovementValue.Text = "0";
+            lblSalesCaption.Appearance.Font = new Font("Segoe UI", 10F);
+            lblSalesCaption.Appearance.Options.UseFont = true;
+            lblSalesCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblSalesCaption.Location = new Point(16, 16);
+            lblSalesCaption.Name = "lblSalesCaption";
+            lblSalesCaption.Size = new Size(229, 24);
+            lblSalesCaption.TabIndex = 0;
+            lblSalesCaption.Text = "Bugünkü Satış";
+            // 
+            // pnlCriticalMetric
+            // 
+            pnlCriticalMetric.Appearance.BackColor = Color.White;
+            pnlCriticalMetric.Appearance.Options.UseBackColor = true;
+            pnlCriticalMetric.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCriticalMetric.Controls.Add(lblCriticalValue);
+            pnlCriticalMetric.Controls.Add(lblCriticalCaption);
+            pnlCriticalMetric.Location = new Point(301, 24);
+            pnlCriticalMetric.Name = "pnlCriticalMetric";
+            pnlCriticalMetric.Size = new Size(261, 112);
+            pnlCriticalMetric.TabIndex = 1;
+            // 
+            // lblCriticalValue
+            // 
+            lblCriticalValue.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            lblCriticalValue.Appearance.Options.UseFont = true;
+            lblCriticalValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCriticalValue.Location = new Point(16, 44);
+            lblCriticalValue.Name = "lblCriticalValue";
+            lblCriticalValue.Size = new Size(229, 40);
+            lblCriticalValue.TabIndex = 1;
+            lblCriticalValue.Text = "0";
+            // 
+            // lblCriticalCaption
+            // 
+            lblCriticalCaption.Appearance.Font = new Font("Segoe UI", 10F);
+            lblCriticalCaption.Appearance.Options.UseFont = true;
+            lblCriticalCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCriticalCaption.Location = new Point(16, 16);
+            lblCriticalCaption.Name = "lblCriticalCaption";
+            lblCriticalCaption.Size = new Size(229, 24);
+            lblCriticalCaption.TabIndex = 0;
+            lblCriticalCaption.Text = "Kritik Stok";
+            // 
+            // pnlPartsMetric
+            // 
+            pnlPartsMetric.Appearance.BackColor = Color.White;
+            pnlPartsMetric.Appearance.Options.UseBackColor = true;
+            pnlPartsMetric.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlPartsMetric.Controls.Add(lblPartsValue);
+            pnlPartsMetric.Controls.Add(labelControl1);
+            pnlPartsMetric.Location = new Point(24, 24);
+            pnlPartsMetric.Name = "pnlPartsMetric";
+            pnlPartsMetric.Size = new Size(261, 112);
+            pnlPartsMetric.TabIndex = 0;
+            // 
+            // lblPartsValue
+            // 
+            lblPartsValue.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            lblPartsValue.Appearance.Options.UseFont = true;
+            lblPartsValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblPartsValue.Location = new Point(16, 44);
+            lblPartsValue.Name = "lblPartsValue";
+            lblPartsValue.Size = new Size(229, 40);
+            lblPartsValue.TabIndex = 1;
+            lblPartsValue.Text = "0";
+            // 
+            // labelControl1
+            // 
+            labelControl1.Appearance.Font = new Font("Segoe UI", 10F);
+            labelControl1.Appearance.Options.UseFont = true;
+            labelControl1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            labelControl1.Location = new Point(16, 16);
+            labelControl1.Name = "labelControl1";
+            labelControl1.Size = new Size(229, 24);
+            labelControl1.TabIndex = 0;
+            labelControl1.Text = "Toplam Parça";
+            // 
+            // pnlCatalog
+            // 
+            pnlCatalog.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCatalog.Controls.Add(pnlCatalogEditor);
+            pnlCatalog.Controls.Add(pnlCatalogToolbar);
+            pnlCatalog.Dock = DockStyle.Fill;
+            pnlCatalog.Location = new Point(0, 0);
+            pnlCatalog.Name = "pnlCatalog";
+            pnlCatalog.Size = new Size(1246, 751);
+            pnlCatalog.TabIndex = 4;
+            // 
+            // pnlCatalogToolbar
+            // 
+            pnlCatalogToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCatalogToolbar.Controls.Add(btnRefreshParts);
+            pnlCatalogToolbar.Controls.Add(btnNewPart);
+            pnlCatalogToolbar.Controls.Add(searchParts);
+            pnlCatalogToolbar.Dock = DockStyle.Top;
+            pnlCatalogToolbar.Location = new Point(0, 0);
+            pnlCatalogToolbar.Name = "pnlCatalogToolbar";
+            pnlCatalogToolbar.Size = new Size(1246, 52);
+            pnlCatalogToolbar.TabIndex = 0;
+            // 
+            // pnlCatalogEditor
+            // 
+            pnlCatalogEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCatalogEditor.Dock = DockStyle.Right;
+            pnlCatalogEditor.Location = new Point(926, 52);
+            pnlCatalogEditor.Name = "pnlCatalogEditor";
+            pnlCatalogEditor.Size = new Size(320, 699);
+            pnlCatalogEditor.TabIndex = 1;
+            // 
+            // searchParts
+            // 
+            searchParts.Location = new Point(16, 10);
+            searchParts.Name = "searchParts";
+            searchParts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchParts.Size = new Size(400, 20);
+            searchParts.TabIndex = 0;
+            // 
+            // btnNewPart
+            // 
+            btnNewPart.Location = new Point(432, 10);
+            btnNewPart.Name = "btnNewPart";
+            btnNewPart.Size = new Size(140, 32);
+            btnNewPart.TabIndex = 1;
+            btnNewPart.Text = "Yeni Parça";
+            // 
+            // btnRefreshParts
+            // 
+            btnRefreshParts.Location = new Point(584, 10);
+            btnRefreshParts.Name = "btnRefreshParts";
+            btnRefreshParts.Size = new Size(120, 32);
+            btnRefreshParts.TabIndex = 2;
+            btnRefreshParts.Text = "Yenile";
             // 
             // MainForm
             // 
@@ -384,20 +453,26 @@
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).EndInit();
             pnlNavigation.ResumeLayout(false);
             pnlNavigation.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)panelControl2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).EndInit();
             pnlContent.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)panelControl2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
-            pnlPartsMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlCriticalMetric).EndInit();
-            pnlCriticalMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlSalesMetric).EndInit();
-            pnlSalesMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlMovementMetric).EndInit();
             pnlMovementMetric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlSalesMetric).EndInit();
+            pnlSalesMetric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlCriticalMetric).EndInit();
+            pnlCriticalMetric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
+            pnlPartsMetric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
+            pnlCatalog.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogToolbar).EndInit();
+            pnlCatalogToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogEditor).EndInit();
+            ((System.ComponentModel.ISupportInitialize)searchParts.Properties).EndInit();
             ResumeLayout(false);
         }
 
@@ -431,5 +506,11 @@
         private DevExpress.XtraEditors.LabelControl lblCriticalValue;
         private DevExpress.XtraEditors.LabelControl lblCriticalCaption;
         private DevExpress.XtraEditors.LabelControl lblPartsValue;
+        private DevExpress.XtraEditors.PanelControl pnlCatalog;
+        private DevExpress.XtraEditors.PanelControl pnlCatalogEditor;
+        private DevExpress.XtraEditors.PanelControl pnlCatalogToolbar;
+        private DevExpress.XtraEditors.SimpleButton btnRefreshParts;
+        private DevExpress.XtraEditors.SimpleButton btnNewPart;
+        private DevExpress.XtraEditors.SearchControl searchParts;
     }
 }
