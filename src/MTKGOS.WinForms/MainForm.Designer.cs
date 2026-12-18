@@ -221,7 +221,9 @@
             // 
             // lblBrand
             // 
+            lblBrand.Appearance.BackColor = Color.Black;
             lblBrand.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBrand.Appearance.Options.UseBackColor = true;
             lblBrand.Appearance.Options.UseFont = true;
             lblBrand.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblBrand.Location = new Point(24, 24);
