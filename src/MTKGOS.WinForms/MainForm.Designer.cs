@@ -28,9 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panelControl1 = new DevExpress.XtraEditors.PanelControl();
             pnlNavigation = new DevExpress.XtraEditors.PanelControl();
-            panelControl2 = new DevExpress.XtraEditors.PanelControl();
             btnAiAssistant = new DevExpress.XtraEditors.SimpleButton();
             btnSuppliers = new DevExpress.XtraEditors.SimpleButton();
             btnCustomers = new DevExpress.XtraEditors.SimpleButton();
@@ -77,10 +75,8 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)panelControl2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
@@ -109,17 +105,9 @@
             pnlPartsMetric.SuspendLayout();
             SuspendLayout();
             // 
-            // panelControl1
-            // 
-            panelControl1.Location = new Point(772, 281);
-            panelControl1.Name = "panelControl1";
-            panelControl1.Size = new Size(8, 8);
-            panelControl1.TabIndex = 0;
-            // 
             // pnlNavigation
             // 
             pnlNavigation.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlNavigation.Controls.Add(panelControl2);
             pnlNavigation.Controls.Add(btnAiAssistant);
             pnlNavigation.Controls.Add(btnSuppliers);
             pnlNavigation.Controls.Add(btnCustomers);
@@ -135,13 +123,6 @@
             pnlNavigation.Name = "pnlNavigation";
             pnlNavigation.Size = new Size(220, 823);
             pnlNavigation.TabIndex = 1;
-            // 
-            // panelControl2
-            // 
-            panelControl2.Location = new Point(0, 0);
-            panelControl2.Name = "panelControl2";
-            panelControl2.Size = new Size(200, 100);
-            panelControl2.TabIndex = 9;
             // 
             // btnAiAssistant
             // 
@@ -212,7 +193,9 @@
             // lblTagline
             // 
             lblTagline.Appearance.Font = new Font("Microsoft Sans Serif", 8.25F);
+            lblTagline.Appearance.ForeColor = Color.Black;
             lblTagline.Appearance.Options.UseFont = true;
+            lblTagline.Appearance.Options.UseForeColor = true;
             lblTagline.Location = new Point(24, 72);
             lblTagline.Name = "lblTagline";
             lblTagline.Size = new Size(130, 13);
@@ -222,7 +205,9 @@
             // lblBrand
             // 
             lblBrand.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBrand.Appearance.ForeColor = Color.Black;
             lblBrand.Appearance.Options.UseFont = true;
+            lblBrand.Appearance.Options.UseForeColor = true;
             lblBrand.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblBrand.Location = new Point(24, 24);
             lblBrand.Name = "lblBrand";
@@ -609,18 +594,15 @@
             Controls.Add(pnlContent);
             Controls.Add(pnlHeader);
             Controls.Add(pnlNavigation);
-            Controls.Add(panelControl1);
             Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             MinimumSize = new Size(1468, 855);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MTK-GOS · Araç Yedek Parça Yönetimi";
-            ((System.ComponentModel.ISupportInitialize)panelControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).EndInit();
             pnlNavigation.ResumeLayout(false);
             pnlNavigation.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)panelControl2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
@@ -653,7 +635,6 @@
 
         #endregion
 
-        private DevExpress.XtraEditors.PanelControl panelControl1;
         private DevExpress.XtraEditors.PanelControl pnlNavigation;
         private DevExpress.XtraEditors.PanelControl pnlHeader;
         private DevExpress.XtraEditors.PanelControl pnlContent;
@@ -668,7 +649,6 @@
         private DevExpress.XtraEditors.SimpleButton btnStockMovements;
         private DevExpress.XtraEditors.SimpleButton btnCompatibility;
         private DevExpress.XtraEditors.SimpleButton btnParts;
-        private DevExpress.XtraEditors.PanelControl panelControl2;
         private DevExpress.XtraEditors.PanelControl pnlMovementMetric;
         private DevExpress.XtraEditors.PanelControl pnlSalesMetric;
         private DevExpress.XtraEditors.PanelControl pnlCriticalMetric;

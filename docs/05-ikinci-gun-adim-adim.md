@@ -218,7 +218,9 @@ Uygulamayı kapat → Ctrl+Shift+S → Git Changes. Mesaj: `feat: parca katalog 
 
 ## J. Sol üstteki marka başlığı görünmüyorsa
 
-Bu görsel düzeltme CRUD'u bekletmez. Uygulamayı kapat, Designer'a dön. Document Outline'da lblBrand'i seç. Properties'te Visible=True, Text=MTK-GOS ve Location=24;24 kontrol et. lblBrand'in pnlNavigation altında olduğunu doğrula. Appearance → ForeColor siyah/Black olmalı; beyaz zemin üstüne beyaz yazı görünmez. Kontrol seçiliyken sağ tık → Bring to Front/Öne Getir ile üzerini kapatan kardeş kontrol varsa öne al. lblTagline için de kontrol et. Boş görünen bir paneli ne işe yaradığını bilmeden silme. Sorun sürerse Document Outline ve Properties görünürken ekran görüntüsü paylaş.
+18 Aralık'ta neden koddan doğrulandı: `pnlNavigation` içindeki boş `panelControl2`, `lblBrand` ve `lblTagline` kontrollerini kapatıyordu. Hiçbir iş kodunun kullanmadığı bu panel ve formdaki kullanılmayan küçük `panelControl1` kaldırıldı. İki başlık için açık zemine uygun `Appearance.ForeColor=Black` ve `Appearance.Options.UseForeColor=True` kaydedildi. Düzeltme Designer dosyasında olduğu için hem tasarımda hem çalışma sırasında uygulanır.
+
+Windows'ta uygulamayı durdur, kendi bekleyen değişikliklerini kaydet/commit et ve Git → Pull yap. MainForm Designer'ını kapatıp yeniden aç. Sol üstte `MTK-GOS` ve `YEDEK PARÇA YÖNETİMİ` yazılarını kontrol et; F5 ile uygulamada da görünür olduklarını doğrula. Designer dosyasına eski kodu tekrar yapıştırma. Boş görünen başka bir kontrolü görevini incelemeden silme.
 
 ## K. Ne yaptık, neden yaptık? Sunumda anlatacakların
 
