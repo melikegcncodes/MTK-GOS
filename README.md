@@ -4,7 +4,7 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 
 ## Durum
 
-Öğrenci Windows'ta DevExpress ana formunu çalıştırdı ve menü/özet kartlarını tasarladı. Parça kataloğu için EF Core/SQLite, migration ve CRUD servisleri hazırlandı. Katalog ekranının kontrolleri öğrenci tarafından Designer'da yerleştirildikten sonra Windows'ta canlı CRUD kabul denemeleri yapılacak. Canlı AI entegrasyonu henüz yoktur. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
+Öğrenci Windows'ta DevExpress ana formunu ve parça kataloğunu tasarlayıp CRUD, kalıcılık ve doğrulama denemelerinin çalıştığını bildirdi; iki gerçek ekran görüntüsü doğrulama kaydına eklendi. Stok giriş/çıkışı ve hareket geçmişinin servisleri, migration'ı ve UI bağlantıları hazırlandı; stok ekranının Designer kontrolleri ve canlı Windows denemeleri sıradaki adımdır. Canlı AI entegrasyonu henüz yoktur. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
 
 ## Teknolojiler
 
@@ -35,7 +35,7 @@ dotnet run --project tests/MTKGOS.Infrastructure.Scenarios
 
 Bu komutlar alan modelini ve gerçek geçici SQLite dosyasıyla veri erişimini doğrular. Öğrencinin çalışma veritabanını değiştirmez. Formlar öğrenci tarafından Visual Studio Designer, Toolbox ve Properties ile tasarlanır; iş kodu ayrı dosyalarda tutulur.
 
-17 Aralık 2026 hazırlık doğrulaması: 6/6 alan modeli ve 7/7 SQLite senaryosu başarılı. Windows hedefli solution Mac'te `dotnet build MTKGOS.sln -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; hazırlık makinesinde iki DevExpress değerlendirme/lisans uyarısı var. EF modeliyle migration arasında bekleyen değişiklik yok. Katalog için Windows canlı UI kabul denemeleri ve AI doğrulaması henüz yapılmadı.
+18 Aralık 2026 hazırlık doğrulaması: 6/6 alan modeli ve 15/15 SQLite senaryosu başarılı. Windows hedefli WinForms projesi Mac'te `dotnet build src/MTKGOS.WinForms -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; hazırlık makinesinde iki DevExpress değerlendirme/lisans uyarısı var. SQLite denemeleri arasında gerçek transaction arızası, iki context ile çakışma ve eski şemadan veri koruyarak yükseltme bulunur. Canlı stok UI kabul denemeleri ve AI doğrulaması henüz yapılmadı. Katalog UI sonuçları öğrencinin bildirimine ve sağladığı görüntülere dayanır.
 
 ## Belgeler
 
@@ -44,10 +44,12 @@ Bu komutlar alan modelini ve gerçek geçici SQLite dosyasıyla veri erişimini 
 - [Tasarım ölçüleri ve ilk Designer adımı](docs/03-tasarim-rehberi.md)
 - [Kod açıklamaları, rapor ve sunum hazırlığı](docs/04-ogrenme-ve-sunum.md)
 - [İkinci gün: nereye tıklayacağın, kontrol ölçüleri, CRUD denemeleri ve nedenleri](docs/05-ikinci-gun-adim-adim.md)
+- [Stok hareketleri: toplu tasarım görevleri ve 10 giriş / 3 çıkış denemesi](docs/06-stok-hareketleri-adim-adim.md)
+- [Gerçek katalog ekran görüntüleri ve doğrulama kaydı](docs/07-dogrulama-kaydi.md)
 
 ## Şimdiki veri modeli
 
-Categories → Parts (bir kategoriye birden fazla parça); Parts → StockMovements (bir parçaya birden fazla hareket). Parça kodu benzersizdir. Kullanıcı parça oluştururken geçerli kategori seçer. Para C# tarafında decimal, SQLite'ta tam sayı kuruş olarak saklanır. Hareketi/stoğu olan parça silinemez. Müşteri, tedarikçi, araç uyumluluğu, satış ve AI modülleri henüz uygulanmadı.
+Categories → Parts (bir kategoriye birden fazla parça); Parts → StockMovements (bir parçaya birden fazla hareket). Parça kodu benzersizdir. Kullanıcı parça oluştururken geçerli kategori seçer. Para C# tarafında decimal, SQLite'ta tam sayı kuruş olarak saklanır. Hareketi/stoğu olan parça silinemez. Stok ve hareket kaydı aynı SaveChanges transaction'ında saklanır; Part.Version çakışan güncellemeleri engeller. Genel depo çıkışı satış çıkışından ayrı türdür; finansal gelir oluşturmaz. Müşteri, tedarikçi, araç uyumluluğu, finansal satış ve AI modülleri henüz uygulanmadı.
 
 ## Sürüm kontrolü ve gizli bilgiler
 

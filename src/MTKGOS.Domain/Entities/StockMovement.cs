@@ -1,6 +1,6 @@
 namespace MTKGOS.Domain.Entities;
 
-public enum StockMovementType { Receipt = 1, Sale = 2 }
+public enum StockMovementType { Receipt = 1, Sale = 2, Issue = 3 }
 
 public sealed class StockMovement : Entity
 {

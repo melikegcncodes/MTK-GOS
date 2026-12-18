@@ -25,7 +25,8 @@ try
         Check((await catalog.ListCategoriesAsync()).Count == 4);
         Check((await catalog.ListPartsAsync()).Count == 0);
         await using var db = InventoryDatabase.Open(file);
-        Check((await db.Database.GetAppliedMigrationsAsync()).Count() == 1);
+        Check((await db.Database.GetAppliedMigrationsAsync()).Any());
+        Check(!(await db.Database.GetPendingMigrationsAsync()).Any());
     });
     var id = Guid.Empty;
     await Scenario("Parça kalıcı kaydedilir; yeni bağlantıda kategori ve kuruş hassasiyeti korunur", async () =>
@@ -59,9 +60,9 @@ try
     {
         await using var db = InventoryDatabase.Open(file);
         await ExpectDbRejection(() => db.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO Parts (Id, Code, Name, SalePrice, CriticalStockLevel, StockQuantity, CategoryId) VALUES ({Guid.NewGuid()}, {"TEST-001"}, {"Tekrar"}, {100L}, {0}, {0}, {filter})"));
+            $"INSERT INTO Parts (Id, Code, Name, SalePrice, CriticalStockLevel, StockQuantity, CategoryId, Version) VALUES ({Guid.NewGuid()}, {"TEST-001"}, {"Tekrar"}, {100L}, {0}, {0}, {filter}, {Guid.NewGuid()})"), 2067);
         await ExpectDbRejection(() => db.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO Parts (Id, Code, Name, SalePrice, CriticalStockLevel, StockQuantity, CategoryId) VALUES ({Guid.NewGuid()}, {"FOREIGN"}, {"Yetim"}, {100L}, {0}, {0}, {Guid.NewGuid()})"));
+            $"INSERT INTO Parts (Id, Code, Name, SalePrice, CriticalStockLevel, StockQuantity, CategoryId, Version) VALUES ({Guid.NewGuid()}, {"FOREIGN"}, {"Yetim"}, {100L}, {0}, {0}, {Guid.NewGuid()}, {Guid.NewGuid()})"), 787);
         Check((await catalog.ListPartsAsync()).Count == 1);
     });
     await Scenario("Hareket geçmişi yüklenir ve hareketli parçanın silinmesi engellenir", async () =>
@@ -85,6 +86,10 @@ try
         Check(!(await catalog.ListPartsAsync()).Any(x => x.Id == unused));
         await Reject(() => catalog.DeleteAsync(unused));
     });
+
+    var stockResults = await StockScenarios.RunAsync(file, catalog);
+    passed += stockResults.Passed;
+    failed += stockResults.Failed;
 
     async Task Scenario(string title, Func<Task> action)
     {
@@ -110,9 +115,9 @@ static async Task Reject(Func<Task> action)
     catch (BusinessRuleException) { return; }
     throw new InvalidOperationException("İş kuralı ihlali reddedilmeliydi.");
 }
-static async Task ExpectDbRejection(Func<Task> action)
+static async Task ExpectDbRejection(Func<Task> action, int expectedExtendedCode)
 {
     try { await action(); }
-    catch (SqliteException ex) when (ex.SqliteErrorCode == 19) { return; }
+    catch (SqliteException ex) when (ex.SqliteExtendedErrorCode == expectedExtendedCode) { return; }
     throw new InvalidOperationException("Veritabanı kısıtı ihlali reddedilmeliydi.");
 }

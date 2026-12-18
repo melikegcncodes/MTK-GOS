@@ -42,13 +42,15 @@ Form dosya adı `MainForm.cs`. Solution Explorer → form → View Designer. Pro
 | PanelControl | pnlNavigation | MainForm | Dock=Left; Width=220; BorderStyle=NoBorder; Appearance.BackColor=#142C45 |
 | PanelControl | pnlHeader | MainForm | Dock=Top; Height=72; BorderStyle=NoBorder |
 | PanelControl | pnlContent | MainForm | Dock=Fill; BorderStyle=NoBorder; Appearance.BackColor=#F3F6FA |
-| LabelControl | lblBrand | pnlNavigation | Location=24;24; Text=MTK-GOS; Appearance.Font=Segoe UI 20 Bold; ForeColor=White |
-| LabelControl | lblTagline | pnlNavigation | Location=24;62; Text=YEDEK PARÇA YÖNETİMİ; Font=Segoe UI 8; ForeColor=#C5D3E0 |
+| LabelControl | lblBrand | pnlNavigation | Location=24;24; Text=MTK-GOS; Appearance.Font=Segoe UI 20 Bold; mevcut açık zeminde ForeColor=Black |
+| LabelControl | lblTagline | pnlNavigation | Location=24;72; Text=YEDEK PARÇA YÖNETİMİ; mevcut açık zeminde ForeColor=Black |
 | AccordionControl | accNavigation | pnlNavigation | Location=12;112; Size=196;640; Anchor=Top,Bottom,Left,Right |
 | LabelControl | lblPageTitle | pnlHeader | Location=24;22; Text=Genel Bakış; Font=Segoe UI 18 Bold |
 | LabelControl | lblWorkspace | pnlHeader | Location=690;26; Text=Demo çalışma alanı; Font=Segoe UI 10 |
 
 AccordionControl smart tag → element düzenleyicisi ile bir grup ve şu Item türündeki öğeleri ekle: Genel Bakış, Parça Kataloğu, Araç Uyumluluğu, Stok Hareketleri, Satışlar, Müşteriler, Tedarikçiler, Yapay Zekâ Asistanı. Menü tıklama olayları sonraki adımda bağlanacak; ilk turda görünüş yeterli.
+
+18 Aralık düzeltmesi: Mevcut arayüz açık renkli gezinme alanı ve SimpleButton menüsü kullanıyor. Başlıkların üstünü kapatan, kullanılmayan `panelControl2` kaldırıldı; yazılar açık zemin için siyah yapıldı. İleride lacivert zemin uygulanırsa başlık rengi beyaz, alt açıklama açık renk yapılmalı. `lblBrand` ve `lblTagline`, doğrudan `pnlNavigation` altında kalmalı; üstlerine boş panel eklenmemeli.
 
 ## 3. İç alan hedefi (ikinci tasarım turu)
 

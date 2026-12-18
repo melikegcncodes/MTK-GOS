@@ -28,6 +28,7 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
         parts.Property(x => x.Code).HasMaxLength(50).IsRequired();
         parts.HasIndex(x => x.Code).IsUnique();
         parts.Property(x => x.Name).HasMaxLength(150).IsRequired();
+        parts.Property(x => x.Version).IsConcurrencyToken();
         // C# tarafında decimal, SQLite tarafında tam sayı kuruş: parasal hassasiyet korunur.
         parts.Property(x => x.SalePrice).HasConversion(v => (long)(v * 100m), v => v / 100m);
         parts.HasOne<Category>().WithMany().HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
@@ -50,7 +51,7 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
         movements.ToTable("StockMovements", table =>
         {
             table.HasCheckConstraint("CK_Movements_Quantity", "Quantity > 0");
-            table.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2)");
+            table.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3)");
         });
     }
 }

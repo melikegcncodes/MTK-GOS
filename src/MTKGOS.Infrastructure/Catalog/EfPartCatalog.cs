@@ -80,6 +80,10 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
     private static async Task SaveAsync(InventoryDbContext db, CancellationToken token)
     {
         try { await db.SaveChangesAsync(token); }
+        catch (DbUpdateConcurrencyException)
+        {
+            throw new BusinessRuleException("Parça başka bir işlemde değişti. Listeyi yenileyip tekrar deneyiniz.");
+        }
         catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteErrorCode: 19 })
         {
             // Veritabanı kısıtları, aynı anda gelen yinelenen kayıtları da engeller.

@@ -35,6 +35,8 @@ public partial class MainForm
             {
                 var panel = FindControl<PanelControl>("pnlCatalog");
                 if (panel is not null) panel.Visible = false;
+                var stockPanel = FindControl<PanelControl>("pnlStock");
+                if (stockPanel is not null) stockPanel.Visible = false;
                 SetLabel("lblPageTitle", "Genel Bakış");
             };
 
@@ -49,7 +51,10 @@ public partial class MainForm
     private async Task OpenCatalogAsync()
     {
         await EnsureCatalogReadyAsync();
+        await ReloadPartsAsync(); // Stok ekranından dönünce güncel miktarları gösterir.
         if (IsDisposed) return;
+        var stockPanel = FindControl<PanelControl>("pnlStock");
+        if (stockPanel is not null) stockPanel.Visible = false;
         var ui = _catalogControls!;
         ui.Panel.Visible = true;
         ui.Panel.BringToFront();
@@ -145,7 +150,10 @@ public partial class MainForm
         ApplyPartFilter();
         SetLabel("lblPartsValue", _allParts.Count.ToString(CultureInfo.CurrentCulture));
         SetLabel("lblCriticalValue", _allParts.Count(x => x.IsCritical).ToString(CultureInfo.CurrentCulture));
-        // Satış ve günlük hareket kartları ilgili modüller yazılana kadar başlangıç değerinde kalır.
+        var today = await _stockService.CountTodayAsync(_catalogLifetime.Token);
+        if (IsDisposed) return;
+        SetLabel("lblMovementValue", today.ToString(CultureInfo.CurrentCulture));
+        // Satış kartı finansal satış modülü yazılana kadar başlangıç değerinde kalır.
         if (selectId is Guid id)
         {
             var row = _allParts.SingleOrDefault(x => x.Id == id);
@@ -169,6 +177,7 @@ public partial class MainForm
                 x.Code.Contains(text, StringComparison.OrdinalIgnoreCase) ||
                 x.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase) ||
                 x.CategoryName.Contains(text, StringComparison.CurrentCultureIgnoreCase)).ToList();
+            ui.Grid.ForceInitialize();
             ui.View.PopulateColumns();
             SetColumn(ui.View, nameof(PartRow.Id), "Kimlik", false);
             SetColumn(ui.View, nameof(PartRow.CategoryId), "Kategori kimliği", false);
@@ -261,6 +270,7 @@ public partial class MainForm
         {
             UseWaitCursor = true;
             if (_catalogControls is not null) _catalogControls.Panel.Enabled = false;
+            if (_stockControls is not null) _stockControls.Panel.Enabled = false;
             await action();
         }
         catch (OperationCanceledException) when (_catalogLifetime.IsCancellationRequested) { }
@@ -281,6 +291,7 @@ public partial class MainForm
             {
                 UseWaitCursor = false;
                 if (_catalogControls is not null) _catalogControls.Panel.Enabled = true;
+                if (_stockControls is not null) _stockControls.Panel.Enabled = true;
             }
         }
     }
