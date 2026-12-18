@@ -11,7 +11,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DevExpress.Win.Design" Version="26.1.*" />
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.7" />
+    <ProjectReference Include="../MTKGOS.Application/MTKGOS.Application.csproj" />
+    <ProjectReference Include="../MTKGOS.Infrastructure/MTKGOS.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
