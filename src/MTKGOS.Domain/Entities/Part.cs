@@ -62,19 +62,19 @@ public sealed class Part : Entity
         Version = Guid.NewGuid();
     }
 
-    public void SellStock(int quantity, string reference) => RemoveStock(quantity, reference, StockMovementType.Sale);
+    public void SellStock(int quantity, string reference, Guid? saleId = null) => RemoveStock(quantity, reference, StockMovementType.Sale, saleId);
 
     // Depo çıkışı finansal satış değildir; hareket türü ayrı tutulur.
     public void IssueStock(int quantity, string reference) => RemoveStock(quantity, reference, StockMovementType.Issue);
 
-    private void RemoveStock(int quantity, string reference, StockMovementType type)
+    private void RemoveStock(int quantity, string reference, StockMovementType type, Guid? saleId = null)
     {
         ValidateQuantity(quantity);
         var validReference = RequiredText(reference, "İşlem açıklaması", 200);
         if (quantity > StockQuantity)
             throw new BusinessRuleException($"Yetersiz stok. Mevcut: {StockQuantity}, istenen: {quantity}.");
 
-        _movements.Add(new StockMovement(Id, type, quantity, validReference));
+        _movements.Add(new StockMovement(Id, type, quantity, validReference, saleId));
         StockQuantity -= quantity;
         Version = Guid.NewGuid();
     }

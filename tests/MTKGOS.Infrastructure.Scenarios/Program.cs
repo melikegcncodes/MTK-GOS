@@ -90,6 +90,9 @@ try
     var stockResults = await StockScenarios.RunAsync(file, catalog);
     passed += stockResults.Passed;
     failed += stockResults.Failed;
+    var salesResults = await SalesScenarios.RunAsync(file, catalog);
+    passed += salesResults.Passed;
+    failed += salesResults.Failed;
 
     async Task Scenario(string title, Func<Task> action)
     {

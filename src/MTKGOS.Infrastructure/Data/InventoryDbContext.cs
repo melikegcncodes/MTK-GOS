@@ -8,6 +8,9 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
     public DbSet<Part> Parts => Set<Part>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
+    public DbSet<BusinessContact> Contacts => Set<BusinessContact>();
+    public DbSet<Sale> Sales => Set<Sale>();
+    public DbSet<SaleLine> SaleLines => Set<SaleLine>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -47,11 +50,52 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
         movements.Property(x => x.Reference).HasMaxLength(200).IsRequired();
         movements.HasOne<Part>().WithMany(x => x.Movements).HasForeignKey(x => x.PartId)
             .OnDelete(DeleteBehavior.Restrict);
+        movements.HasOne<Sale>().WithMany().HasForeignKey(x => x.SaleId).OnDelete(DeleteBehavior.Restrict);
         parts.Navigation(x => x.Movements).HasField("_movements").UsePropertyAccessMode(PropertyAccessMode.Field);
         movements.ToTable("StockMovements", table =>
         {
             table.HasCheckConstraint("CK_Movements_Quantity", "Quantity > 0");
             table.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3)");
+        });
+
+        var contacts = modelBuilder.Entity<BusinessContact>();
+        contacts.ToTable("Contacts", t => t.HasCheckConstraint("CK_Contacts_Kind", "ContactKind IN (1, 2)"));
+        contacts.HasKey(x => x.Id);
+        contacts.Property(x => x.Id).ValueGeneratedNever();
+        contacts.Property(x => x.Code).HasMaxLength(50).IsRequired();
+        contacts.Property(x => x.Name).HasMaxLength(150).IsRequired();
+        contacts.Property(x => x.Phone).HasMaxLength(30).IsRequired();
+        contacts.Property(x => x.Email).HasMaxLength(120).IsRequired();
+        contacts.Property(x => x.Version).IsConcurrencyToken();
+        contacts.HasDiscriminator<ContactKind>("ContactKind")
+            .HasValue<Customer>(ContactKind.Customer).HasValue<Supplier>(ContactKind.Supplier);
+        contacts.HasIndex("ContactKind", nameof(BusinessContact.Code)).IsUnique();
+
+        var sales = modelBuilder.Entity<Sale>();
+        sales.HasKey(x => x.Id);
+        sales.Property(x => x.Id).ValueGeneratedNever();
+        sales.Property(x => x.Number).HasMaxLength(50).IsRequired();
+        sales.Property(x => x.CustomerName).HasMaxLength(150).IsRequired();
+        sales.HasIndex(x => x.Number).IsUnique();
+        sales.HasIndex(x => x.RequestId).IsUnique();
+        sales.HasOne<Customer>().WithMany().HasForeignKey(x => x.CustomerId).OnDelete(DeleteBehavior.Restrict);
+        sales.Property(x => x.TotalAmount).HasConversion(v => (long)(v * 100m), v => v / 100m);
+        sales.ToTable("Sales", t => t.HasCheckConstraint("CK_Sales_Total", "TotalAmount >= 0 AND TotalAmount <= 99999999999999"));
+        var lines = modelBuilder.Entity<SaleLine>();
+        lines.HasKey(x => x.Id);
+        lines.Property(x => x.Id).ValueGeneratedNever();
+        lines.Property(x => x.PartCode).HasMaxLength(50).IsRequired();
+        lines.Property(x => x.PartName).HasMaxLength(150).IsRequired();
+        lines.Property(x => x.UnitPrice).HasConversion(v => (long)(v * 100m), v => v / 100m);
+        lines.Ignore(x => x.LineTotal);
+        lines.HasOne<Sale>().WithMany(x => x.Lines).HasForeignKey(x => x.SaleId).OnDelete(DeleteBehavior.Restrict);
+        sales.Navigation(x => x.Lines).HasField("_lines").UsePropertyAccessMode(PropertyAccessMode.Field);
+        lines.HasOne<Part>().WithMany().HasForeignKey(x => x.PartId).OnDelete(DeleteBehavior.Restrict);
+        lines.HasIndex(x => new { x.SaleId, x.PartId }).IsUnique();
+        lines.ToTable("SaleLines", t =>
+        {
+            t.HasCheckConstraint("CK_SaleLines_Quantity", "Quantity > 0");
+            t.HasCheckConstraint("CK_SaleLines_Price", "UnitPrice >= 0 AND UnitPrice <= 99999999999");
         });
     }
 }
