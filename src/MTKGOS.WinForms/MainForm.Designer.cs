@@ -75,6 +75,7 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            pnlStock = new DevExpress.XtraEditors.PanelControl();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
@@ -103,6 +104,7 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlStock).BeginInit();
             SuspendLayout();
             // 
             // pnlNavigation
@@ -204,8 +206,8 @@
             // 
             // lblBrand
             // 
-            lblBrand.Appearance.ForeColor = Color.Black;
             lblBrand.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBrand.Appearance.ForeColor = Color.Black;
             lblBrand.Appearance.Options.UseFont = true;
             lblBrand.Appearance.Options.UseForeColor = true;
             lblBrand.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
@@ -238,6 +240,7 @@
             // pnlContent
             // 
             pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContent.Controls.Add(pnlStock);
             pnlContent.Controls.Add(pnlCatalog);
             pnlContent.Controls.Add(pnlMovementMetric);
             pnlContent.Controls.Add(pnlSalesMetric);
@@ -585,6 +588,15 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
+            // pnlStock
+            // 
+            pnlStock.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlStock.Dock = DockStyle.Fill;
+            pnlStock.Location = new Point(0, 0);
+            pnlStock.Name = "pnlStock";
+            pnlStock.Size = new Size(1246, 751);
+            pnlStock.TabIndex = 3;
+            // 
             // MainForm
             // 
             Appearance.Options.UseFont = true;
@@ -596,7 +608,7 @@
             Controls.Add(pnlNavigation);
             Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            MinimumSize = new Size(1468, 855);
+            MinimumSize = new Size(1468, 854);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MTK-GOS · Araç Yedek Parça Yönetimi";
@@ -630,6 +642,7 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
             ResumeLayout(false);
         }
 
@@ -682,5 +695,6 @@
         private DevExpress.XtraEditors.SimpleButton btnSavePart;
         private DevExpress.XtraGrid.GridControl grdParts;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
+        private DevExpress.XtraEditors.PanelControl pnlStock;
     }
 }
