@@ -42,6 +42,7 @@
             pnlHeader = new DevExpress.XtraEditors.PanelControl();
             lblPageTitle = new DevExpress.XtraEditors.LabelControl();
             pnlContent = new DevExpress.XtraEditors.PanelControl();
+            pnlStock = new DevExpress.XtraEditors.PanelControl();
             pnlCatalog = new DevExpress.XtraEditors.PanelControl();
             grdParts = new DevExpress.XtraGrid.GridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -75,13 +76,31 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            pnlStock = new DevExpress.XtraEditors.PanelControl();
+            pnlStockToolbar = new DevExpress.XtraEditors.PanelControl();
+            pnlStockEditor = new DevExpress.XtraEditors.PanelControl();
+            searchStockMovements = new DevExpress.XtraEditors.SearchControl();
+            btnRefreshStock = new DevExpress.XtraEditors.SimpleButton();
+            lblStockEditorTitle = new DevExpress.XtraEditors.LabelControl();
+            lblStockPartCaption = new DevExpress.XtraEditors.LabelControl();
+            lblAvailableStockCaption = new DevExpress.XtraEditors.LabelControl();
+            lblSelectedStockValue = new DevExpress.XtraEditors.LabelControl();
+            lblMovementQuantityCaption = new DevExpress.XtraEditors.LabelControl();
+            lblMovementReferenceCaption = new DevExpress.XtraEditors.LabelControl();
+            lookUpStockPart = new DevExpress.XtraEditors.LookUpEdit();
+            spinMovementQuantity = new DevExpress.XtraEditors.SpinEdit();
+            memoMovementReference = new DevExpress.XtraEditors.MemoEdit();
+            btnReceiveStock = new DevExpress.XtraEditors.SimpleButton();
+            btnIssueStock = new DevExpress.XtraEditors.SimpleButton();
+            grdStockMovements = new DevExpress.XtraGrid.GridControl();
+            gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
             pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlStock).BeginInit();
+            pnlStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
             pnlCatalog.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)grdParts).BeginInit();
@@ -104,7 +123,16 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlStock).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlStockToolbar).BeginInit();
+            pnlStockToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlStockEditor).BeginInit();
+            pnlStockEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)searchStockMovements.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpStockPart.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)spinMovementQuantity.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)memoMovementReference.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grdStockMovements).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView2).BeginInit();
             SuspendLayout();
             // 
             // pnlNavigation
@@ -251,6 +279,19 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1246, 751);
             pnlContent.TabIndex = 3;
+            // 
+            // pnlStock
+            // 
+            pnlStock.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlStock.Controls.Add(grdStockMovements);
+            pnlStock.Controls.Add(pnlStockEditor);
+            pnlStock.Controls.Add(pnlStockToolbar);
+            pnlStock.Dock = DockStyle.Fill;
+            pnlStock.Location = new Point(0, 0);
+            pnlStock.Name = "pnlStock";
+            pnlStock.Size = new Size(1246, 751);
+            pnlStock.TabIndex = 3;
+            pnlStock.Visible = false;
             // 
             // pnlCatalog
             // 
@@ -588,14 +629,161 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
-            // pnlStock
+            // pnlStockToolbar
             // 
-            pnlStock.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlStock.Dock = DockStyle.Fill;
-            pnlStock.Location = new Point(0, 0);
-            pnlStock.Name = "pnlStock";
-            pnlStock.Size = new Size(1246, 751);
-            pnlStock.TabIndex = 3;
+            pnlStockToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlStockToolbar.Controls.Add(btnRefreshStock);
+            pnlStockToolbar.Controls.Add(searchStockMovements);
+            pnlStockToolbar.Dock = DockStyle.Top;
+            pnlStockToolbar.Location = new Point(0, 0);
+            pnlStockToolbar.Name = "pnlStockToolbar";
+            pnlStockToolbar.Size = new Size(1246, 52);
+            pnlStockToolbar.TabIndex = 0;
+            // 
+            // pnlStockEditor
+            // 
+            pnlStockEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlStockEditor.Controls.Add(btnIssueStock);
+            pnlStockEditor.Controls.Add(btnReceiveStock);
+            pnlStockEditor.Controls.Add(memoMovementReference);
+            pnlStockEditor.Controls.Add(spinMovementQuantity);
+            pnlStockEditor.Controls.Add(lookUpStockPart);
+            pnlStockEditor.Controls.Add(lblMovementReferenceCaption);
+            pnlStockEditor.Controls.Add(lblMovementQuantityCaption);
+            pnlStockEditor.Controls.Add(lblSelectedStockValue);
+            pnlStockEditor.Controls.Add(lblAvailableStockCaption);
+            pnlStockEditor.Controls.Add(lblStockPartCaption);
+            pnlStockEditor.Controls.Add(lblStockEditorTitle);
+            pnlStockEditor.Dock = DockStyle.Right;
+            pnlStockEditor.Location = new Point(926, 52);
+            pnlStockEditor.Name = "pnlStockEditor";
+            pnlStockEditor.Size = new Size(320, 699);
+            pnlStockEditor.TabIndex = 1;
+            // 
+            // searchStockMovements
+            // 
+            searchStockMovements.Location = new Point(16, 10);
+            searchStockMovements.Name = "searchStockMovements";
+            searchStockMovements.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchStockMovements.Size = new Size(400, 20);
+            searchStockMovements.TabIndex = 0;
+            // 
+            // btnRefreshStock
+            // 
+            btnRefreshStock.Location = new Point(432, 10);
+            btnRefreshStock.Name = "btnRefreshStock";
+            btnRefreshStock.Size = new Size(140, 32);
+            btnRefreshStock.TabIndex = 1;
+            btnRefreshStock.Text = "Yenile";
+            // 
+            // lblStockEditorTitle
+            // 
+            lblStockEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblStockEditorTitle.Location = new Point(16, 16);
+            lblStockEditorTitle.Name = "lblStockEditorTitle";
+            lblStockEditorTitle.Size = new Size(288, 28);
+            lblStockEditorTitle.TabIndex = 0;
+            lblStockEditorTitle.Text = "Yeni Stok Hareketi";
+            // 
+            // lblStockPartCaption
+            // 
+            lblStockPartCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblStockPartCaption.Location = new Point(16, 56);
+            lblStockPartCaption.Name = "lblStockPartCaption";
+            lblStockPartCaption.Size = new Size(288, 24);
+            lblStockPartCaption.TabIndex = 1;
+            lblStockPartCaption.Text = "Parça";
+            // 
+            // lblAvailableStockCaption
+            // 
+            lblAvailableStockCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblAvailableStockCaption.Location = new Point(16, 124);
+            lblAvailableStockCaption.Name = "lblAvailableStockCaption";
+            lblAvailableStockCaption.Size = new Size(288, 24);
+            lblAvailableStockCaption.TabIndex = 2;
+            lblAvailableStockCaption.Text = "Mevcut Stok";
+            // 
+            // lblSelectedStockValue
+            // 
+            lblSelectedStockValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblSelectedStockValue.Location = new Point(16, 148);
+            lblSelectedStockValue.Name = "lblSelectedStockValue";
+            lblSelectedStockValue.Size = new Size(288, 36);
+            lblSelectedStockValue.TabIndex = 3;
+            lblSelectedStockValue.Text = "—";
+            // 
+            // lblMovementQuantityCaption
+            // 
+            lblMovementQuantityCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblMovementQuantityCaption.Location = new Point(16, 204);
+            lblMovementQuantityCaption.Name = "lblMovementQuantityCaption";
+            lblMovementQuantityCaption.Size = new Size(288, 24);
+            lblMovementQuantityCaption.TabIndex = 4;
+            lblMovementQuantityCaption.Text = "İşlem Miktarı";
+            // 
+            // lblMovementReferenceCaption
+            // 
+            lblMovementReferenceCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblMovementReferenceCaption.Location = new Point(16, 272);
+            lblMovementReferenceCaption.Name = "lblMovementReferenceCaption";
+            lblMovementReferenceCaption.Size = new Size(288, 24);
+            lblMovementReferenceCaption.TabIndex = 5;
+            lblMovementReferenceCaption.Text = "Açıklama / Belge No";
+            // 
+            // lookUpStockPart
+            // 
+            lookUpStockPart.Location = new Point(16, 80);
+            lookUpStockPart.Name = "lookUpStockPart";
+            lookUpStockPart.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lookUpStockPart.Size = new Size(288, 20);
+            lookUpStockPart.TabIndex = 6;
+            // 
+            // spinMovementQuantity
+            // 
+            spinMovementQuantity.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinMovementQuantity.Location = new Point(16, 228);
+            spinMovementQuantity.Name = "spinMovementQuantity";
+            spinMovementQuantity.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinMovementQuantity.Size = new Size(288, 20);
+            spinMovementQuantity.TabIndex = 7;
+            // 
+            // memoMovementReference
+            // 
+            memoMovementReference.Location = new Point(16, 296);
+            memoMovementReference.Name = "memoMovementReference";
+            memoMovementReference.Size = new Size(288, 80);
+            memoMovementReference.TabIndex = 8;
+            // 
+            // btnReceiveStock
+            // 
+            btnReceiveStock.Location = new Point(16, 408);
+            btnReceiveStock.Name = "btnReceiveStock";
+            btnReceiveStock.Size = new Size(136, 40);
+            btnReceiveStock.TabIndex = 9;
+            btnReceiveStock.Text = "Stok Girişi";
+            // 
+            // btnIssueStock
+            // 
+            btnIssueStock.Location = new Point(168, 408);
+            btnIssueStock.Name = "btnIssueStock";
+            btnIssueStock.Size = new Size(136, 40);
+            btnIssueStock.TabIndex = 10;
+            btnIssueStock.Text = "Stok Çıkışı";
+            // 
+            // grdStockMovements
+            // 
+            grdStockMovements.Dock = DockStyle.Fill;
+            grdStockMovements.Location = new Point(0, 52);
+            grdStockMovements.MainView = gridView2;
+            grdStockMovements.Name = "grdStockMovements";
+            grdStockMovements.Size = new Size(926, 699);
+            grdStockMovements.TabIndex = 2;
+            grdStockMovements.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView2 });
+            // 
+            // gridView2
+            // 
+            gridView2.GridControl = grdStockMovements;
+            gridView2.Name = "gridView2";
             // 
             // MainForm
             // 
@@ -620,6 +808,8 @@
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).EndInit();
             pnlContent.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
+            pnlStock.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
             pnlCatalog.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)grdParts).EndInit();
@@ -642,7 +832,16 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlStockToolbar).EndInit();
+            pnlStockToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlStockEditor).EndInit();
+            pnlStockEditor.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)searchStockMovements.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpStockPart.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)spinMovementQuantity.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)memoMovementReference.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdStockMovements).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView2).EndInit();
             ResumeLayout(false);
         }
 
@@ -696,5 +895,22 @@
         private DevExpress.XtraGrid.GridControl grdParts;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
         private DevExpress.XtraEditors.PanelControl pnlStock;
+        private DevExpress.XtraEditors.PanelControl pnlStockEditor;
+        private DevExpress.XtraEditors.PanelControl pnlStockToolbar;
+        private DevExpress.XtraEditors.SimpleButton btnRefreshStock;
+        private DevExpress.XtraEditors.SearchControl searchStockMovements;
+        private DevExpress.XtraEditors.LabelControl lblMovementReferenceCaption;
+        private DevExpress.XtraEditors.LabelControl lblMovementQuantityCaption;
+        private DevExpress.XtraEditors.LabelControl lblSelectedStockValue;
+        private DevExpress.XtraEditors.LabelControl lblAvailableStockCaption;
+        private DevExpress.XtraEditors.LabelControl lblStockPartCaption;
+        private DevExpress.XtraEditors.LabelControl lblStockEditorTitle;
+        private DevExpress.XtraEditors.MemoEdit memoMovementReference;
+        private DevExpress.XtraEditors.SpinEdit spinMovementQuantity;
+        private DevExpress.XtraEditors.LookUpEdit lookUpStockPart;
+        private DevExpress.XtraGrid.GridControl grdStockMovements;
+        private DevExpress.XtraGrid.Views.Grid.GridView gridView2;
+        private DevExpress.XtraEditors.SimpleButton btnIssueStock;
+        private DevExpress.XtraEditors.SimpleButton btnReceiveStock;
     }
 }
