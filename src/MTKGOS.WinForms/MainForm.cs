@@ -8,6 +8,7 @@ namespace MTKGOS.WinForms
         {
             InitializeComponent();
             InitializeCatalog(); // Olayları bağlar; Designer içinde veritabanı açmaz.
+            InitializeStock();
         }
     }
 }
