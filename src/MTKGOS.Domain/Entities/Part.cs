@@ -12,6 +12,8 @@ public sealed class Part : Entity
     public decimal SalePrice { get; private set; }
     public int CriticalStockLevel { get; private set; }
     public int StockQuantity { get; private set; }
+    // EF eski sürümle güncelleme yapılmasını bu değerle fark eder.
+    public Guid Version { get; private set; } = Guid.NewGuid();
     public bool IsCritical => StockQuantity <= CriticalStockLevel;
 
     // AsReadOnly, dışarıdan listeye hareket eklenmesini veya silinmesini engeller.
@@ -37,6 +39,7 @@ public sealed class Part : Entity
         Name = validName;
         SalePrice = salePrice;
         CriticalStockLevel = criticalStockLevel;
+        Version = Guid.NewGuid();
     }
 
     public void SetCategory(Guid categoryId)
@@ -44,6 +47,7 @@ public sealed class Part : Entity
         if (categoryId == Guid.Empty)
             throw new BusinessRuleException("Bir kategori seçmelisiniz.");
         CategoryId = categoryId;
+        Version = Guid.NewGuid();
     }
 
     public void ReceiveStock(int quantity, string reference)
@@ -55,17 +59,24 @@ public sealed class Part : Entity
 
         _movements.Add(new StockMovement(Id, StockMovementType.Receipt, quantity, validReference));
         StockQuantity += quantity;
+        Version = Guid.NewGuid();
     }
 
-    public void SellStock(int quantity, string reference)
+    public void SellStock(int quantity, string reference) => RemoveStock(quantity, reference, StockMovementType.Sale);
+
+    // Depo çıkışı finansal satış değildir; hareket türü ayrı tutulur.
+    public void IssueStock(int quantity, string reference) => RemoveStock(quantity, reference, StockMovementType.Issue);
+
+    private void RemoveStock(int quantity, string reference, StockMovementType type)
     {
         ValidateQuantity(quantity);
         var validReference = RequiredText(reference, "İşlem açıklaması", 200);
         if (quantity > StockQuantity)
             throw new BusinessRuleException($"Yetersiz stok. Mevcut: {StockQuantity}, istenen: {quantity}.");
 
-        _movements.Add(new StockMovement(Id, StockMovementType.Sale, quantity, validReference));
+        _movements.Add(new StockMovement(Id, type, quantity, validReference));
         StockQuantity -= quantity;
+        Version = Guid.NewGuid();
     }
 
     private static void ValidateQuantity(int quantity)

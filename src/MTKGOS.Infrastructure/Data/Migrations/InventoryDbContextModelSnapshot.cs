@@ -84,6 +84,10 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                     b.Property<int>("StockQuantity")
                         .HasColumnType("INTEGER");
 
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
@@ -131,7 +135,7 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         {
                             t.HasCheckConstraint("CK_Movements_Quantity", "Quantity > 0");
 
-                            t.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2)");
+                            t.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3)");
                         });
                 });
 
