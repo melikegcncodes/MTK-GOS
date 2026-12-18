@@ -64,11 +64,14 @@ public partial class MainForm
         var categories = await _catalog.ListCategoriesAsync(_catalogLifetime.Token);
         if (IsDisposed) return;
         var ui = _catalogControls;
-        ui.Category.Properties.DataSource = categories.ToList();
         ui.Category.Properties.DisplayMember = nameof(CategoryRow.Name);
         ui.Category.Properties.ValueMember = nameof(CategoryRow.Id);
-        ui.Category.Properties.PopulateColumns();
-        ui.Category.Properties.Columns[nameof(CategoryRow.Id)].Visible = false;
+        // Panel gizliyken otomatik sütunlar henüz oluşmayabilir.
+        // Kullanıcıya yalnız kategori adını gösteren sütunu açıkça oluştururuz.
+        ui.Category.Properties.Columns.Clear();
+        ui.Category.Properties.Columns.Add(
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo(nameof(CategoryRow.Name), "Kategori"));
+        ui.Category.Properties.DataSource = categories.ToList();
         ui.Category.Properties.NullText = "Kategori seçiniz";
         ui.Category.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
         await ReloadPartsAsync();
