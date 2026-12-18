@@ -33,11 +33,7 @@ public partial class MainForm
         await _catalog.InitializeAsync(_catalogLifetime.Token);
         await ReloadStockAsync();
         if (IsDisposed) return;
-        var catalogPanel = FindControl<PanelControl>("pnlCatalog");
-        if (catalogPanel is not null) catalogPanel.Visible = false;
-        _stockControls.Panel.Visible = true;
-        _stockControls.Panel.BringToFront();
-        SetLabel("lblPageTitle", "Stok Hareketleri");
+        ShowDataPage(_stockControls.Panel, "Stok Hareketleri");
     }
 
     private StockControls BindStockControls()
