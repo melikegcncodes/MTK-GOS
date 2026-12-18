@@ -44,6 +44,27 @@
             pnlHeader = new DevExpress.XtraEditors.PanelControl();
             lblPageTitle = new DevExpress.XtraEditors.LabelControl();
             pnlContent = new DevExpress.XtraEditors.PanelControl();
+            pnlCatalog = new DevExpress.XtraEditors.PanelControl();
+            grdParts = new DevExpress.XtraGrid.GridControl();
+            gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            pnlCatalogEditor = new DevExpress.XtraEditors.PanelControl();
+            btnDeletePart = new DevExpress.XtraEditors.SimpleButton();
+            btnSavePart = new DevExpress.XtraEditors.SimpleButton();
+            spinCriticalStock = new DevExpress.XtraEditors.SpinEdit();
+            lblCriticalEditorCaption = new DevExpress.XtraEditors.LabelControl();
+            spinSalePrice = new DevExpress.XtraEditors.SpinEdit();
+            lblPriceCaption = new DevExpress.XtraEditors.LabelControl();
+            lookUpCategory = new DevExpress.XtraEditors.LookUpEdit();
+            lblCategoryCaption = new DevExpress.XtraEditors.LabelControl();
+            txtPartName = new DevExpress.XtraEditors.TextEdit();
+            lblNameCaption = new DevExpress.XtraEditors.LabelControl();
+            txtPartCode = new DevExpress.XtraEditors.TextEdit();
+            lblCodeCaption = new DevExpress.XtraEditors.LabelControl();
+            lblEditorTitle = new DevExpress.XtraEditors.LabelControl();
+            pnlCatalogToolbar = new DevExpress.XtraEditors.PanelControl();
+            btnRefreshParts = new DevExpress.XtraEditors.SimpleButton();
+            btnNewPart = new DevExpress.XtraEditors.SimpleButton();
+            searchParts = new DevExpress.XtraEditors.SearchControl();
             pnlMovementMetric = new DevExpress.XtraEditors.PanelControl();
             lblMovementValue = new DevExpress.XtraEditors.LabelControl();
             lblMovementCaption = new DevExpress.XtraEditors.LabelControl();
@@ -56,12 +77,6 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            pnlCatalog = new DevExpress.XtraEditors.PanelControl();
-            pnlCatalogToolbar = new DevExpress.XtraEditors.PanelControl();
-            pnlCatalogEditor = new DevExpress.XtraEditors.PanelControl();
-            searchParts = new DevExpress.XtraEditors.SearchControl();
-            btnNewPart = new DevExpress.XtraEditors.SimpleButton();
-            btnRefreshParts = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
@@ -70,6 +85,20 @@
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
             pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
+            pnlCatalog.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdParts).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogEditor).BeginInit();
+            pnlCatalogEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)spinCriticalStock.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)spinSalePrice.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpCategory.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtPartName.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtPartCode.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogToolbar).BeginInit();
+            pnlCatalogToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)searchParts.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlMovementMetric).BeginInit();
             pnlMovementMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlSalesMetric).BeginInit();
@@ -78,12 +107,6 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
-            pnlCatalog.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlCatalogToolbar).BeginInit();
-            pnlCatalogToolbar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlCatalogEditor).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)searchParts.Properties).BeginInit();
             SuspendLayout();
             // 
             // panelControl1
@@ -241,6 +264,206 @@
             pnlContent.Size = new Size(1246, 751);
             pnlContent.TabIndex = 3;
             // 
+            // pnlCatalog
+            // 
+            pnlCatalog.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCatalog.Controls.Add(grdParts);
+            pnlCatalog.Controls.Add(pnlCatalogEditor);
+            pnlCatalog.Controls.Add(pnlCatalogToolbar);
+            pnlCatalog.Dock = DockStyle.Fill;
+            pnlCatalog.Location = new Point(0, 0);
+            pnlCatalog.Name = "pnlCatalog";
+            pnlCatalog.Size = new Size(1246, 751);
+            pnlCatalog.TabIndex = 4;
+            pnlCatalog.Visible = false;
+            // 
+            // grdParts
+            // 
+            grdParts.Dock = DockStyle.Fill;
+            grdParts.Location = new Point(0, 52);
+            grdParts.MainView = gridView1;
+            grdParts.Name = "grdParts";
+            grdParts.Size = new Size(926, 699);
+            grdParts.TabIndex = 2;
+            grdParts.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
+            // 
+            // gridView1
+            // 
+            gridView1.GridControl = grdParts;
+            gridView1.Name = "gridView1";
+            // 
+            // pnlCatalogEditor
+            // 
+            pnlCatalogEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCatalogEditor.Controls.Add(btnDeletePart);
+            pnlCatalogEditor.Controls.Add(btnSavePart);
+            pnlCatalogEditor.Controls.Add(spinCriticalStock);
+            pnlCatalogEditor.Controls.Add(lblCriticalEditorCaption);
+            pnlCatalogEditor.Controls.Add(spinSalePrice);
+            pnlCatalogEditor.Controls.Add(lblPriceCaption);
+            pnlCatalogEditor.Controls.Add(lookUpCategory);
+            pnlCatalogEditor.Controls.Add(lblCategoryCaption);
+            pnlCatalogEditor.Controls.Add(txtPartName);
+            pnlCatalogEditor.Controls.Add(lblNameCaption);
+            pnlCatalogEditor.Controls.Add(txtPartCode);
+            pnlCatalogEditor.Controls.Add(lblCodeCaption);
+            pnlCatalogEditor.Controls.Add(lblEditorTitle);
+            pnlCatalogEditor.Dock = DockStyle.Right;
+            pnlCatalogEditor.Location = new Point(926, 52);
+            pnlCatalogEditor.Name = "pnlCatalogEditor";
+            pnlCatalogEditor.Size = new Size(320, 699);
+            pnlCatalogEditor.TabIndex = 1;
+            // 
+            // btnDeletePart
+            // 
+            btnDeletePart.Appearance.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDeletePart.Appearance.Options.UseFont = true;
+            btnDeletePart.Location = new Point(168, 408);
+            btnDeletePart.Name = "btnDeletePart";
+            btnDeletePart.Size = new Size(136, 40);
+            btnDeletePart.TabIndex = 8;
+            btnDeletePart.Text = "Sil";
+            // 
+            // btnSavePart
+            // 
+            btnSavePart.Appearance.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSavePart.Appearance.Options.UseFont = true;
+            btnSavePart.Location = new Point(16, 408);
+            btnSavePart.Name = "btnSavePart";
+            btnSavePart.Size = new Size(136, 40);
+            btnSavePart.TabIndex = 7;
+            btnSavePart.Text = "Kaydet";
+            // 
+            // spinCriticalStock
+            // 
+            spinCriticalStock.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinCriticalStock.Location = new Point(16, 352);
+            spinCriticalStock.Name = "spinCriticalStock";
+            spinCriticalStock.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinCriticalStock.Size = new Size(288, 20);
+            spinCriticalStock.TabIndex = 6;
+            // 
+            // lblCriticalEditorCaption
+            // 
+            lblCriticalEditorCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCriticalEditorCaption.Location = new Point(16, 328);
+            lblCriticalEditorCaption.Name = "lblCriticalEditorCaption";
+            lblCriticalEditorCaption.Size = new Size(288, 24);
+            lblCriticalEditorCaption.TabIndex = 5;
+            lblCriticalEditorCaption.Text = "Kritik Stok Eşiğ";
+            // 
+            // spinSalePrice
+            // 
+            spinSalePrice.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinSalePrice.Location = new Point(16, 284);
+            spinSalePrice.Name = "spinSalePrice";
+            spinSalePrice.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinSalePrice.Size = new Size(288, 20);
+            spinSalePrice.TabIndex = 5;
+            // 
+            // lblPriceCaption
+            // 
+            lblPriceCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblPriceCaption.Location = new Point(16, 260);
+            lblPriceCaption.Name = "lblPriceCaption";
+            lblPriceCaption.Size = new Size(288, 24);
+            lblPriceCaption.TabIndex = 4;
+            lblPriceCaption.Text = "Satış Fiyatı (TL)";
+            // 
+            // lookUpCategory
+            // 
+            lookUpCategory.Location = new Point(16, 216);
+            lookUpCategory.Name = "lookUpCategory";
+            lookUpCategory.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lookUpCategory.Size = new Size(288, 20);
+            lookUpCategory.TabIndex = 4;
+            // 
+            // lblCategoryCaption
+            // 
+            lblCategoryCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCategoryCaption.Location = new Point(16, 192);
+            lblCategoryCaption.Name = "lblCategoryCaption";
+            lblCategoryCaption.Size = new Size(288, 24);
+            lblCategoryCaption.TabIndex = 3;
+            lblCategoryCaption.Text = "Kategori";
+            // 
+            // txtPartName
+            // 
+            txtPartName.Location = new Point(16, 148);
+            txtPartName.Name = "txtPartName";
+            txtPartName.Size = new Size(288, 20);
+            txtPartName.TabIndex = 3;
+            // 
+            // lblNameCaption
+            // 
+            lblNameCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblNameCaption.Location = new Point(16, 124);
+            lblNameCaption.Name = "lblNameCaption";
+            lblNameCaption.Size = new Size(288, 24);
+            lblNameCaption.TabIndex = 2;
+            lblNameCaption.Text = "Parça Adı";
+            // 
+            // txtPartCode
+            // 
+            txtPartCode.Location = new Point(16, 80);
+            txtPartCode.Name = "txtPartCode";
+            txtPartCode.Size = new Size(288, 20);
+            txtPartCode.TabIndex = 2;
+            // 
+            // lblCodeCaption
+            // 
+            lblCodeCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCodeCaption.Location = new Point(16, 56);
+            lblCodeCaption.Name = "lblCodeCaption";
+            lblCodeCaption.Size = new Size(288, 24);
+            lblCodeCaption.TabIndex = 1;
+            lblCodeCaption.Text = "Parça Kodu";
+            // 
+            // lblEditorTitle
+            // 
+            lblEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblEditorTitle.Location = new Point(16, 16);
+            lblEditorTitle.Name = "lblEditorTitle";
+            lblEditorTitle.Size = new Size(288, 28);
+            lblEditorTitle.TabIndex = 0;
+            lblEditorTitle.Text = "Parça Bilgileri";
+            // 
+            // pnlCatalogToolbar
+            // 
+            pnlCatalogToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlCatalogToolbar.Controls.Add(btnRefreshParts);
+            pnlCatalogToolbar.Controls.Add(btnNewPart);
+            pnlCatalogToolbar.Controls.Add(searchParts);
+            pnlCatalogToolbar.Dock = DockStyle.Top;
+            pnlCatalogToolbar.Location = new Point(0, 0);
+            pnlCatalogToolbar.Name = "pnlCatalogToolbar";
+            pnlCatalogToolbar.Size = new Size(1246, 52);
+            pnlCatalogToolbar.TabIndex = 0;
+            // 
+            // btnRefreshParts
+            // 
+            btnRefreshParts.Location = new Point(584, 10);
+            btnRefreshParts.Name = "btnRefreshParts";
+            btnRefreshParts.Size = new Size(120, 32);
+            btnRefreshParts.TabIndex = 2;
+            btnRefreshParts.Text = "Yenile";
+            // 
+            // btnNewPart
+            // 
+            btnNewPart.Location = new Point(432, 10);
+            btnNewPart.Name = "btnNewPart";
+            btnNewPart.Size = new Size(140, 32);
+            btnNewPart.TabIndex = 1;
+            btnNewPart.Text = "Yeni Parça";
+            // 
+            // searchParts
+            // 
+            searchParts.Location = new Point(16, 10);
+            searchParts.Name = "searchParts";
+            searchParts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchParts.Size = new Size(400, 20);
+            searchParts.TabIndex = 0;
+            // 
             // pnlMovementMetric
             // 
             pnlMovementMetric.Appearance.BackColor = Color.White;
@@ -377,62 +600,6 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
-            // pnlCatalog
-            // 
-            pnlCatalog.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlCatalog.Controls.Add(pnlCatalogEditor);
-            pnlCatalog.Controls.Add(pnlCatalogToolbar);
-            pnlCatalog.Dock = DockStyle.Fill;
-            pnlCatalog.Location = new Point(0, 0);
-            pnlCatalog.Name = "pnlCatalog";
-            pnlCatalog.Size = new Size(1246, 751);
-            pnlCatalog.TabIndex = 4;
-            // 
-            // pnlCatalogToolbar
-            // 
-            pnlCatalogToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlCatalogToolbar.Controls.Add(btnRefreshParts);
-            pnlCatalogToolbar.Controls.Add(btnNewPart);
-            pnlCatalogToolbar.Controls.Add(searchParts);
-            pnlCatalogToolbar.Dock = DockStyle.Top;
-            pnlCatalogToolbar.Location = new Point(0, 0);
-            pnlCatalogToolbar.Name = "pnlCatalogToolbar";
-            pnlCatalogToolbar.Size = new Size(1246, 52);
-            pnlCatalogToolbar.TabIndex = 0;
-            // 
-            // pnlCatalogEditor
-            // 
-            pnlCatalogEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlCatalogEditor.Dock = DockStyle.Right;
-            pnlCatalogEditor.Location = new Point(926, 52);
-            pnlCatalogEditor.Name = "pnlCatalogEditor";
-            pnlCatalogEditor.Size = new Size(320, 699);
-            pnlCatalogEditor.TabIndex = 1;
-            // 
-            // searchParts
-            // 
-            searchParts.Location = new Point(16, 10);
-            searchParts.Name = "searchParts";
-            searchParts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
-            searchParts.Size = new Size(400, 20);
-            searchParts.TabIndex = 0;
-            // 
-            // btnNewPart
-            // 
-            btnNewPart.Location = new Point(432, 10);
-            btnNewPart.Name = "btnNewPart";
-            btnNewPart.Size = new Size(140, 32);
-            btnNewPart.TabIndex = 1;
-            btnNewPart.Text = "Yeni Parça";
-            // 
-            // btnRefreshParts
-            // 
-            btnRefreshParts.Location = new Point(584, 10);
-            btnRefreshParts.Name = "btnRefreshParts";
-            btnRefreshParts.Size = new Size(120, 32);
-            btnRefreshParts.TabIndex = 2;
-            btnRefreshParts.Text = "Yenile";
-            // 
             // MainForm
             // 
             Appearance.Options.UseFont = true;
@@ -459,6 +626,20 @@
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).EndInit();
             pnlContent.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
+            pnlCatalog.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grdParts).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogEditor).EndInit();
+            pnlCatalogEditor.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)spinCriticalStock.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)spinSalePrice.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpCategory.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtPartName.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtPartCode.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlCatalogToolbar).EndInit();
+            pnlCatalogToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)searchParts.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlMovementMetric).EndInit();
             pnlMovementMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlSalesMetric).EndInit();
@@ -467,12 +648,6 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
-            pnlCatalog.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlCatalogToolbar).EndInit();
-            pnlCatalogToolbar.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlCatalogEditor).EndInit();
-            ((System.ComponentModel.ISupportInitialize)searchParts.Properties).EndInit();
             ResumeLayout(false);
         }
 
@@ -512,5 +687,20 @@
         private DevExpress.XtraEditors.SimpleButton btnRefreshParts;
         private DevExpress.XtraEditors.SimpleButton btnNewPart;
         private DevExpress.XtraEditors.SearchControl searchParts;
+        private DevExpress.XtraEditors.LabelControl lblCriticalEditorCaption;
+        private DevExpress.XtraEditors.LabelControl lblPriceCaption;
+        private DevExpress.XtraEditors.LabelControl lblCategoryCaption;
+        private DevExpress.XtraEditors.LabelControl lblNameCaption;
+        private DevExpress.XtraEditors.LabelControl lblCodeCaption;
+        private DevExpress.XtraEditors.LabelControl lblEditorTitle;
+        private DevExpress.XtraEditors.LookUpEdit lookUpCategory;
+        private DevExpress.XtraEditors.TextEdit txtPartName;
+        private DevExpress.XtraEditors.TextEdit txtPartCode;
+        private DevExpress.XtraEditors.SpinEdit spinCriticalStock;
+        private DevExpress.XtraEditors.SpinEdit spinSalePrice;
+        private DevExpress.XtraEditors.SimpleButton btnDeletePart;
+        private DevExpress.XtraEditors.SimpleButton btnSavePart;
+        private DevExpress.XtraGrid.GridControl grdParts;
+        private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
     }
 }
