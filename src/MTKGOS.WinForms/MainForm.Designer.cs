@@ -43,20 +43,24 @@
             lblPageTitle = new DevExpress.XtraEditors.LabelControl();
             pnlContent = new DevExpress.XtraEditors.PanelControl();
             pnlContacts = new DevExpress.XtraEditors.PanelControl();
+            grdContacts = new DevExpress.XtraGrid.GridControl();
+            gridView3 = new DevExpress.XtraGrid.Views.Grid.GridView();
             pnlContactEditor = new DevExpress.XtraEditors.PanelControl();
             lblContactEditorTitle = new DevExpress.XtraEditors.LabelControl();
             lblContactCodeCaption = new DevExpress.XtraEditors.LabelControl();
             lblContactNameCaption = new DevExpress.XtraEditors.LabelControl();
             lblContactPhoneCaption = new DevExpress.XtraEditors.LabelControl();
             lblContactEmailCaption = new DevExpress.XtraEditors.LabelControl();
+            btnDeleteContact = new DevExpress.XtraEditors.SimpleButton();
+            btnSaveContact = new DevExpress.XtraEditors.SimpleButton();
             txtContactEmail = new DevExpress.XtraEditors.TextEdit();
             txtContactPhone = new DevExpress.XtraEditors.TextEdit();
             txtContactName = new DevExpress.XtraEditors.TextEdit();
             txtContactCode = new DevExpress.XtraEditors.TextEdit();
             pnlContactsToolbar = new DevExpress.XtraEditors.PanelControl();
-            searchContacts = new DevExpress.XtraEditors.SearchControl();
-            btnNewContact = new DevExpress.XtraEditors.SimpleButton();
             btnRefreshContacts = new DevExpress.XtraEditors.SimpleButton();
+            btnNewContact = new DevExpress.XtraEditors.SimpleButton();
+            searchContacts = new DevExpress.XtraEditors.SearchControl();
             pnlStock = new DevExpress.XtraEditors.PanelControl();
             grdStockMovements = new DevExpress.XtraGrid.GridControl();
             gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -108,10 +112,11 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            btnSaveContact = new DevExpress.XtraEditors.SimpleButton();
-            btnDeleteContact = new DevExpress.XtraEditors.SimpleButton();
-            grdContacts = new DevExpress.XtraGrid.GridControl();
-            gridView3 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            pnlSales = new DevExpress.XtraEditors.PanelControl();
+            pnlSalesToolbar = new DevExpress.XtraEditors.PanelControl();
+            pnlSalesEditor = new DevExpress.XtraEditors.PanelControl();
+            pnlSalesLists = new DevExpress.XtraEditors.PanelControl();
+            pnlSaleHistory = new DevExpress.XtraEditors.PanelControl();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
@@ -120,6 +125,8 @@
             pnlContent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContacts).BeginInit();
             pnlContacts.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdContacts).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlContactEditor).BeginInit();
             pnlContactEditor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)txtContactEmail.Properties).BeginInit();
@@ -163,8 +170,13 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)grdContacts).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlSales).BeginInit();
+            pnlSales.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlSalesToolbar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlSalesEditor).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlSalesLists).BeginInit();
+            pnlSalesLists.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlSaleHistory).BeginInit();
             SuspendLayout();
             // 
             // pnlNavigation
@@ -300,6 +312,7 @@
             // pnlContent
             // 
             pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContent.Controls.Add(pnlSales);
             pnlContent.Controls.Add(pnlContacts);
             pnlContent.Controls.Add(pnlStock);
             pnlContent.Controls.Add(pnlCatalog);
@@ -326,35 +339,21 @@
             pnlContacts.TabIndex = 4;
             pnlContacts.Visible = false;
             // 
-            // searchContacts
-            //
-            searchContacts.Dock = DockStyle.None;
-            searchContacts.Location = new Point(16, 10);
-            searchContacts.Name = "searchContacts";
-            searchContacts.Properties.AutoHeight = false;
-            searchContacts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
-            searchContacts.Size = new Size(400, 32);
-            searchContacts.TabIndex = 0;
-            searchContacts.Text = string.Empty;
-            //
-            // btnNewContact
-            //
-            btnNewContact.Dock = DockStyle.None;
-            btnNewContact.Location = new Point(432, 10);
-            btnNewContact.Name = "btnNewContact";
-            btnNewContact.Size = new Size(140, 32);
-            btnNewContact.TabIndex = 1;
-            btnNewContact.Text = "Yeni Kayıt";
-            //
-            // btnRefreshContacts
-            //
-            btnRefreshContacts.Dock = DockStyle.None;
-            btnRefreshContacts.Location = new Point(584, 10);
-            btnRefreshContacts.Name = "btnRefreshContacts";
-            btnRefreshContacts.Size = new Size(120, 32);
-            btnRefreshContacts.TabIndex = 2;
-            btnRefreshContacts.Text = "Yenile";
-            //
+            // grdContacts
+            // 
+            grdContacts.Dock = DockStyle.Fill;
+            grdContacts.Location = new Point(0, 52);
+            grdContacts.MainView = gridView3;
+            grdContacts.Name = "grdContacts";
+            grdContacts.Size = new Size(926, 699);
+            grdContacts.TabIndex = 2;
+            grdContacts.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView3 });
+            // 
+            // gridView3
+            // 
+            gridView3.GridControl = grdContacts;
+            gridView3.Name = "gridView3";
+            // 
             // pnlContactEditor
             // 
             pnlContactEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -374,6 +373,67 @@
             pnlContactEditor.Name = "pnlContactEditor";
             pnlContactEditor.Size = new Size(320, 699);
             pnlContactEditor.TabIndex = 1;
+            // 
+            // lblContactEditorTitle
+            // 
+            lblContactEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactEditorTitle.Location = new Point(16, 16);
+            lblContactEditorTitle.Name = "lblContactEditorTitle";
+            lblContactEditorTitle.Size = new Size(288, 28);
+            lblContactEditorTitle.TabIndex = 4;
+            lblContactEditorTitle.Text = "Kayıt Bilgileri";
+            // 
+            // lblContactCodeCaption
+            // 
+            lblContactCodeCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactCodeCaption.Location = new Point(16, 56);
+            lblContactCodeCaption.Name = "lblContactCodeCaption";
+            lblContactCodeCaption.Size = new Size(288, 24);
+            lblContactCodeCaption.TabIndex = 5;
+            lblContactCodeCaption.Text = "Kayıt Kodu";
+            // 
+            // lblContactNameCaption
+            // 
+            lblContactNameCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactNameCaption.Location = new Point(16, 124);
+            lblContactNameCaption.Name = "lblContactNameCaption";
+            lblContactNameCaption.Size = new Size(288, 24);
+            lblContactNameCaption.TabIndex = 6;
+            lblContactNameCaption.Text = "Ad / Unvan";
+            // 
+            // lblContactPhoneCaption
+            // 
+            lblContactPhoneCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactPhoneCaption.Location = new Point(16, 192);
+            lblContactPhoneCaption.Name = "lblContactPhoneCaption";
+            lblContactPhoneCaption.Size = new Size(288, 24);
+            lblContactPhoneCaption.TabIndex = 7;
+            lblContactPhoneCaption.Text = "Telefon (isteğe bağlı)";
+            // 
+            // lblContactEmailCaption
+            // 
+            lblContactEmailCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactEmailCaption.Location = new Point(16, 260);
+            lblContactEmailCaption.Name = "lblContactEmailCaption";
+            lblContactEmailCaption.Size = new Size(288, 24);
+            lblContactEmailCaption.TabIndex = 8;
+            lblContactEmailCaption.Text = "E-posta (isteğe bağlı)";
+            // 
+            // btnDeleteContact
+            // 
+            btnDeleteContact.Location = new Point(168, 340);
+            btnDeleteContact.Name = "btnDeleteContact";
+            btnDeleteContact.Size = new Size(136, 40);
+            btnDeleteContact.TabIndex = 5;
+            btnDeleteContact.Text = "Sil";
+            // 
+            // btnSaveContact
+            // 
+            btnSaveContact.Location = new Point(16, 340);
+            btnSaveContact.Name = "btnSaveContact";
+            btnSaveContact.Size = new Size(136, 40);
+            btnSaveContact.TabIndex = 4;
+            btnSaveContact.Text = "Kaydet";
             // 
             // txtContactEmail
             // 
@@ -402,56 +462,6 @@
             txtContactName.Size = new Size(288, 30);
             txtContactName.TabIndex = 1;
             // 
-            // lblContactEditorTitle
-            //
-            lblContactEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblContactEditorTitle.Dock = DockStyle.None;
-            lblContactEditorTitle.Location = new Point(16, 16);
-            lblContactEditorTitle.Name = "lblContactEditorTitle";
-            lblContactEditorTitle.Size = new Size(288, 28);
-            lblContactEditorTitle.TabIndex = 4;
-            lblContactEditorTitle.Text = "Kayıt Bilgileri";
-            //
-            // lblContactCodeCaption
-            //
-            lblContactCodeCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblContactCodeCaption.Dock = DockStyle.None;
-            lblContactCodeCaption.Location = new Point(16, 56);
-            lblContactCodeCaption.Name = "lblContactCodeCaption";
-            lblContactCodeCaption.Size = new Size(288, 24);
-            lblContactCodeCaption.TabIndex = 5;
-            lblContactCodeCaption.Text = "Kayıt Kodu";
-            //
-            // lblContactNameCaption
-            //
-            lblContactNameCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblContactNameCaption.Dock = DockStyle.None;
-            lblContactNameCaption.Location = new Point(16, 124);
-            lblContactNameCaption.Name = "lblContactNameCaption";
-            lblContactNameCaption.Size = new Size(288, 24);
-            lblContactNameCaption.TabIndex = 6;
-            lblContactNameCaption.Text = "Ad / Unvan";
-            //
-            // lblContactPhoneCaption
-            //
-            lblContactPhoneCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblContactPhoneCaption.Dock = DockStyle.None;
-            lblContactPhoneCaption.Location = new Point(16, 192);
-            lblContactPhoneCaption.Name = "lblContactPhoneCaption";
-            lblContactPhoneCaption.Size = new Size(288, 24);
-            lblContactPhoneCaption.TabIndex = 7;
-            lblContactPhoneCaption.Text = "Telefon (isteğe bağlı)";
-            //
-            // lblContactEmailCaption
-            //
-            lblContactEmailCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblContactEmailCaption.Dock = DockStyle.None;
-            lblContactEmailCaption.Location = new Point(16, 260);
-            lblContactEmailCaption.Name = "lblContactEmailCaption";
-            lblContactEmailCaption.Size = new Size(288, 24);
-            lblContactEmailCaption.TabIndex = 8;
-            lblContactEmailCaption.Text = "E-posta (isteğe bağlı)";
-            //
             // txtContactCode
             // 
             txtContactCode.EditValue = "";
@@ -472,6 +482,32 @@
             pnlContactsToolbar.Name = "pnlContactsToolbar";
             pnlContactsToolbar.Size = new Size(1246, 52);
             pnlContactsToolbar.TabIndex = 0;
+            // 
+            // btnRefreshContacts
+            // 
+            btnRefreshContacts.Location = new Point(584, 10);
+            btnRefreshContacts.Name = "btnRefreshContacts";
+            btnRefreshContacts.Size = new Size(120, 32);
+            btnRefreshContacts.TabIndex = 2;
+            btnRefreshContacts.Text = "Yenile";
+            // 
+            // btnNewContact
+            // 
+            btnNewContact.Location = new Point(432, 10);
+            btnNewContact.Name = "btnNewContact";
+            btnNewContact.Size = new Size(140, 32);
+            btnNewContact.TabIndex = 1;
+            btnNewContact.Text = "Yeni Kayıt";
+            // 
+            // searchContacts
+            // 
+            searchContacts.EditValue = "";
+            searchContacts.Location = new Point(16, 10);
+            searchContacts.Name = "searchContacts";
+            searchContacts.Properties.AutoHeight = false;
+            searchContacts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchContacts.Size = new Size(400, 32);
+            searchContacts.TabIndex = 0;
             // 
             // pnlStock
             // 
@@ -978,36 +1014,56 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
-            // btnSaveContact
+            // pnlSales
             // 
-            btnSaveContact.Location = new Point(16, 340);
-            btnSaveContact.Name = "btnSaveContact";
-            btnSaveContact.Size = new Size(136, 40);
-            btnSaveContact.TabIndex = 4;
-            btnSaveContact.Text = "Kaydet";
+            pnlSales.Controls.Add(pnlSalesLists);
+            pnlSales.Controls.Add(pnlSalesEditor);
+            pnlSales.Controls.Add(pnlSalesToolbar);
+            pnlSales.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSales.Dock = DockStyle.Fill;
+            pnlSales.Location = new Point(0, 0);
+            pnlSales.Name = "pnlSales";
+            pnlSales.Visible = true;
+            pnlSales.Size = new Size(1246, 751);
+            pnlSales.TabIndex = 5;
             // 
-            // btnDeleteContact
+            // pnlSalesToolbar
             // 
-            btnDeleteContact.Location = new Point(168, 340);
-            btnDeleteContact.Name = "btnDeleteContact";
-            btnDeleteContact.Size = new Size(136, 40);
-            btnDeleteContact.TabIndex = 5;
-            btnDeleteContact.Text = "Sil";
+            pnlSalesToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSalesToolbar.Dock = DockStyle.Top;
+            pnlSalesToolbar.Location = new Point(2, 2);
+            pnlSalesToolbar.Name = "pnlSalesToolbar";
+            pnlSalesToolbar.Size = new Size(1242, 52);
+            pnlSalesToolbar.TabIndex = 0;
             // 
-            // grdContacts
+            // pnlSalesEditor
             // 
-            grdContacts.Dock = DockStyle.Fill;
-            grdContacts.Location = new Point(0, 52);
-            grdContacts.MainView = gridView3;
-            grdContacts.Name = "grdContacts";
-            grdContacts.Size = new Size(926, 699);
-            grdContacts.TabIndex = 2;
-            grdContacts.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView3 });
+            pnlSalesEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSalesEditor.Dock = DockStyle.Right;
+            pnlSalesEditor.Location = new Point(924, 54);
+            pnlSalesEditor.Name = "pnlSalesEditor";
+            pnlSalesEditor.Size = new Size(320, 695);
+            pnlSalesEditor.TabIndex = 1;
             // 
-            // gridView3
+            // pnlSalesLists
             // 
-            gridView3.GridControl = grdContacts;
-            gridView3.Name = "gridView3";
+            pnlSalesLists.Controls.Add(pnlSaleHistory);
+            pnlSalesLists.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSalesLists.Dock = DockStyle.Fill;
+            pnlSalesLists.Location = new Point(2, 54);
+            pnlSalesLists.Name = "pnlSalesLists";
+            pnlSalesLists.Size = new Size(922, 695);
+            pnlSalesLists.TabIndex = 2;
+            // 
+            // pnlSaleHistory
+            // 
+            pnlSaleHistory.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlSaleHistory.Dock = DockStyle.Bottom;
+            pnlSaleHistory.Location = new Point(2, 463);
+            pnlSaleHistory.Name = "pnlSaleHistory";
+            pnlSaleHistory.Size = new Size(918, 230);
+            pnlSaleHistory.TabIndex = 0;
+            pnlSaleHistory.Visible = true;
             // 
             // MainForm
             // 
@@ -1034,6 +1090,8 @@
             pnlContent.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlContacts).EndInit();
             pnlContacts.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grdContacts).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlContactEditor).EndInit();
             pnlContactEditor.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)txtContactEmail.Properties).EndInit();
@@ -1041,8 +1099,8 @@
             ((System.ComponentModel.ISupportInitialize)txtContactName.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)searchContacts.Properties).EndInit();
             pnlContactsToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)searchContacts.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
             pnlStock.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)grdStockMovements).EndInit();
@@ -1077,8 +1135,13 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)grdContacts).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlSales).EndInit();
+            pnlSales.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlSalesToolbar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlSalesEditor).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlSalesLists).EndInit();
+            pnlSalesLists.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlSaleHistory).EndInit();
             ResumeLayout(false);
         }
 
@@ -1168,5 +1231,10 @@
         private DevExpress.XtraEditors.SimpleButton btnSaveContact;
         private DevExpress.XtraGrid.GridControl grdContacts;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView3;
+        private DevExpress.XtraEditors.PanelControl pnlSales;
+        private DevExpress.XtraEditors.PanelControl pnlSalesLists;
+        private DevExpress.XtraEditors.PanelControl pnlSaleHistory;
+        private DevExpress.XtraEditors.PanelControl pnlSalesEditor;
+        private DevExpress.XtraEditors.PanelControl pnlSalesToolbar;
     }
 }
