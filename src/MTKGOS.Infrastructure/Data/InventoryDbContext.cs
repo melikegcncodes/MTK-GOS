@@ -3,7 +3,7 @@ using MTKGOS.Domain.Entities;
 
 namespace MTKGOS.Infrastructure.Data;
 
-public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> options) : DbContext(options)
+public sealed partial class InventoryDbContext(DbContextOptions<InventoryDbContext> options) : DbContext(options)
 {
     public DbSet<Part> Parts => Set<Part>();
     public DbSet<Category> Categories => Set<Category>();
@@ -97,5 +97,6 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
             t.HasCheckConstraint("CK_SaleLines_Quantity", "Quantity > 0");
             t.HasCheckConstraint("CK_SaleLines_Price", "UnitPrice >= 0 AND UnitPrice <= 99999999999");
         });
+        ConfigureCompatibility(modelBuilder);
     }
 }

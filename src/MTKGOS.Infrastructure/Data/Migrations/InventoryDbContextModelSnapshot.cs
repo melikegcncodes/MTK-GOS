@@ -152,6 +152,52 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MTKGOS.Domain.Entities.PartVehicleCompatibility", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Engine")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EngineKey")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("PartId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("VehicleModelId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("YearFrom")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("YearTo")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehicleModelId");
+
+                    b.HasIndex("PartId", "VehicleModelId", "EngineKey", "YearFrom", "YearTo")
+                        .IsUnique();
+
+                    b.ToTable("PartVehicleCompatibilities", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Compatibility_Engine", "length(trim(Engine)) BETWEEN 1 AND 100");
+
+                            t.HasCheckConstraint("CK_Compatibility_Years", "YearFrom >= 1900 AND YearTo <= 2100 AND YearFrom <= YearTo");
+                        });
+                });
+
             modelBuilder.Entity("MTKGOS.Domain.Entities.Sale", b =>
                 {
                     b.Property<Guid>("Id")
@@ -276,6 +322,48 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MTKGOS.Domain.Entities.VehicleModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Brand")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BrandKey")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ModelKey")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BrandKey", "ModelKey")
+                        .IsUnique();
+
+                    b.ToTable("VehicleModels", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Vehicles_Brand", "length(trim(Brand)) BETWEEN 1 AND 60");
+
+                            t.HasCheckConstraint("CK_Vehicles_Model", "length(trim(Model)) BETWEEN 1 AND 80");
+                        });
+                });
+
             modelBuilder.Entity("MTKGOS.Domain.Entities.Customer", b =>
                 {
                     b.HasBaseType("MTKGOS.Domain.Entities.BusinessContact");
@@ -306,6 +394,21 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("MTKGOS.Domain.Entities.PartVehicleCompatibility", b =>
+                {
+                    b.HasOne("MTKGOS.Domain.Entities.Part", null)
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MTKGOS.Domain.Entities.VehicleModel", null)
+                        .WithMany()
+                        .HasForeignKey("VehicleModelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MTKGOS.Domain.Entities.Sale", b =>

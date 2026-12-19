@@ -67,6 +67,8 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
             ?? throw new BusinessRuleException("Silinecek parça bulunamadı. Listeyi yenileyiniz.");
         if (part.StockQuantity != 0 || await db.StockMovements.AnyAsync(x => x.PartId == id, cancellationToken))
             throw new BusinessRuleException("Stoğu veya hareket geçmişi olan parça silinemez.");
+        if (await db.PartVehicleCompatibilities.AnyAsync(x => x.PartId == id, cancellationToken))
+            throw new BusinessRuleException("Araç uyumluluk kaydı olan parçayı silmeden önce bu ilişkileri kaldırınız.");
         db.Parts.Remove(part);
         await SaveAsync(db, cancellationToken);
     }

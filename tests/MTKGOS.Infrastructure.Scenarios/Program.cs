@@ -93,6 +93,9 @@ try
     var salesResults = await SalesScenarios.RunAsync(file, catalog);
     passed += salesResults.Passed;
     failed += salesResults.Failed;
+    var compatibilityResults = await CompatibilityScenarios.RunAsync(directory);
+    passed += compatibilityResults.Passed;
+    failed += compatibilityResults.Failed;
 
     async Task Scenario(string title, Func<Task> action)
     {
