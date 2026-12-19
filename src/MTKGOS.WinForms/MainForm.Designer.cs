@@ -42,6 +42,9 @@
             pnlHeader = new DevExpress.XtraEditors.PanelControl();
             lblPageTitle = new DevExpress.XtraEditors.LabelControl();
             pnlContent = new DevExpress.XtraEditors.PanelControl();
+            pnlContacts = new DevExpress.XtraEditors.PanelControl();
+            pnlContactsToolbar = new DevExpress.XtraEditors.PanelControl();
+            pnlContactEditor = new DevExpress.XtraEditors.PanelControl();
             pnlStock = new DevExpress.XtraEditors.PanelControl();
             pnlCatalog = new DevExpress.XtraEditors.PanelControl();
             grdParts = new DevExpress.XtraGrid.GridControl();
@@ -99,6 +102,10 @@
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
             pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlContacts).BeginInit();
+            pnlContacts.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlContactEditor).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlStock).BeginInit();
             pnlStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
@@ -268,6 +275,7 @@
             // pnlContent
             // 
             pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContent.Controls.Add(pnlContacts);
             pnlContent.Controls.Add(pnlStock);
             pnlContent.Controls.Add(pnlCatalog);
             pnlContent.Controls.Add(pnlMovementMetric);
@@ -280,6 +288,36 @@
             pnlContent.Size = new Size(1246, 751);
             pnlContent.TabIndex = 3;
             // 
+            // pnlContacts
+            //
+            pnlContacts.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContacts.Controls.Add(pnlContactEditor);
+            pnlContacts.Controls.Add(pnlContactsToolbar);
+            pnlContacts.Dock = DockStyle.Fill;
+            pnlContacts.Location = new Point(0, 0);
+            pnlContacts.Name = "pnlContacts";
+            pnlContacts.Size = new Size(1246, 751);
+            pnlContacts.TabIndex = 4;
+            pnlContacts.Visible = false;
+            //
+            // pnlContactsToolbar
+            //
+            pnlContactsToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactsToolbar.Dock = DockStyle.Top;
+            pnlContactsToolbar.Location = new Point(0, 0);
+            pnlContactsToolbar.Name = "pnlContactsToolbar";
+            pnlContactsToolbar.Size = new Size(1246, 52);
+            pnlContactsToolbar.TabIndex = 0;
+            //
+            // pnlContactEditor
+            //
+            pnlContactEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactEditor.Dock = DockStyle.Right;
+            pnlContactEditor.Location = new Point(926, 52);
+            pnlContactEditor.Name = "pnlContactEditor";
+            pnlContactEditor.Size = new Size(320, 699);
+            pnlContactEditor.TabIndex = 1;
+            //
             // pnlStock
             // 
             pnlStock.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -808,6 +846,10 @@
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).EndInit();
             pnlContent.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlContacts).EndInit();
+            pnlContacts.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlContactEditor).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
             pnlStock.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
@@ -850,6 +892,9 @@
         private DevExpress.XtraEditors.PanelControl pnlNavigation;
         private DevExpress.XtraEditors.PanelControl pnlHeader;
         private DevExpress.XtraEditors.PanelControl pnlContent;
+        private DevExpress.XtraEditors.PanelControl pnlContacts;
+        private DevExpress.XtraEditors.PanelControl pnlContactsToolbar;
+        private DevExpress.XtraEditors.PanelControl pnlContactEditor;
         private DevExpress.XtraEditors.LabelControl lblTagline;
         private DevExpress.XtraEditors.LabelControl lblBrand;
         private DevExpress.XtraEditors.LabelControl lblPageTitle;
