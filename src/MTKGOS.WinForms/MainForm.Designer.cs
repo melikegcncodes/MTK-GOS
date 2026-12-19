@@ -44,6 +44,9 @@
             pnlContent = new DevExpress.XtraEditors.PanelControl();
             pnlContacts = new DevExpress.XtraEditors.PanelControl();
             pnlContactsToolbar = new DevExpress.XtraEditors.PanelControl();
+            searchContacts = new DevExpress.XtraEditors.SearchControl();
+            btnNewContact = new DevExpress.XtraEditors.SimpleButton();
+            btnRefreshContacts = new DevExpress.XtraEditors.SimpleButton();
             pnlContactEditor = new DevExpress.XtraEditors.PanelControl();
             txtContactCode = new DevExpress.XtraEditors.TextEdit();
             txtContactName = new DevExpress.XtraEditors.TextEdit();
@@ -109,6 +112,8 @@
             ((System.ComponentModel.ISupportInitialize)pnlContacts).BeginInit();
             pnlContacts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).BeginInit();
+            pnlContactsToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)searchContacts.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlContactEditor).BeginInit();
             pnlContactEditor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).BeginInit();
@@ -312,11 +317,43 @@
             // pnlContactsToolbar
             //
             pnlContactsToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactsToolbar.Controls.Add(btnRefreshContacts);
+            pnlContactsToolbar.Controls.Add(btnNewContact);
+            pnlContactsToolbar.Controls.Add(searchContacts);
             pnlContactsToolbar.Dock = DockStyle.Top;
             pnlContactsToolbar.Location = new Point(0, 0);
             pnlContactsToolbar.Name = "pnlContactsToolbar";
             pnlContactsToolbar.Size = new Size(1246, 52);
             pnlContactsToolbar.TabIndex = 0;
+            //
+            // searchContacts
+            //
+            searchContacts.Dock = DockStyle.None;
+            searchContacts.Location = new Point(16, 10);
+            searchContacts.Name = "searchContacts";
+            searchContacts.Properties.AutoHeight = false;
+            searchContacts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchContacts.Size = new Size(400, 32);
+            searchContacts.TabIndex = 0;
+            searchContacts.Text = string.Empty;
+            //
+            // btnNewContact
+            //
+            btnNewContact.Dock = DockStyle.None;
+            btnNewContact.Location = new Point(432, 10);
+            btnNewContact.Name = "btnNewContact";
+            btnNewContact.Size = new Size(140, 32);
+            btnNewContact.TabIndex = 1;
+            btnNewContact.Text = "Yeni Kayıt";
+            //
+            // btnRefreshContacts
+            //
+            btnRefreshContacts.Dock = DockStyle.None;
+            btnRefreshContacts.Location = new Point(584, 10);
+            btnRefreshContacts.Name = "btnRefreshContacts";
+            btnRefreshContacts.Size = new Size(120, 32);
+            btnRefreshContacts.TabIndex = 2;
+            btnRefreshContacts.Text = "Yenile";
             //
             // pnlContactEditor
             //
@@ -902,6 +939,8 @@
             ((System.ComponentModel.ISupportInitialize)pnlContacts).EndInit();
             pnlContacts.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)searchContacts.Properties).EndInit();
+            pnlContactsToolbar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlContactEditor).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtContactName.Properties).EndInit();
@@ -952,6 +991,9 @@
         private DevExpress.XtraEditors.PanelControl pnlContent;
         private DevExpress.XtraEditors.PanelControl pnlContacts;
         private DevExpress.XtraEditors.PanelControl pnlContactsToolbar;
+        private DevExpress.XtraEditors.SearchControl searchContacts;
+        private DevExpress.XtraEditors.SimpleButton btnNewContact;
+        private DevExpress.XtraEditors.SimpleButton btnRefreshContacts;
         private DevExpress.XtraEditors.PanelControl pnlContactEditor;
         private DevExpress.XtraEditors.TextEdit txtContactCode;
         private DevExpress.XtraEditors.TextEdit txtContactName;
