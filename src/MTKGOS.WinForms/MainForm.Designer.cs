@@ -45,6 +45,10 @@
             pnlContacts = new DevExpress.XtraEditors.PanelControl();
             pnlContactsToolbar = new DevExpress.XtraEditors.PanelControl();
             pnlContactEditor = new DevExpress.XtraEditors.PanelControl();
+            txtContactCode = new DevExpress.XtraEditors.TextEdit();
+            txtContactName = new DevExpress.XtraEditors.TextEdit();
+            txtContactPhone = new DevExpress.XtraEditors.TextEdit();
+            txtContactEmail = new DevExpress.XtraEditors.TextEdit();
             pnlStock = new DevExpress.XtraEditors.PanelControl();
             pnlCatalog = new DevExpress.XtraEditors.PanelControl();
             grdParts = new DevExpress.XtraGrid.GridControl();
@@ -106,6 +110,11 @@
             pnlContacts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlContactEditor).BeginInit();
+            pnlContactEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactName.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactPhone.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactEmail.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlStock).BeginInit();
             pnlStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
@@ -312,11 +321,55 @@
             // pnlContactEditor
             //
             pnlContactEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactEditor.Controls.Add(txtContactEmail);
+            pnlContactEditor.Controls.Add(txtContactPhone);
+            pnlContactEditor.Controls.Add(txtContactName);
+            pnlContactEditor.Controls.Add(txtContactCode);
             pnlContactEditor.Dock = DockStyle.Right;
             pnlContactEditor.Location = new Point(926, 52);
             pnlContactEditor.Name = "pnlContactEditor";
             pnlContactEditor.Size = new Size(320, 699);
             pnlContactEditor.TabIndex = 1;
+            //
+            // txtContactCode
+            //
+            txtContactCode.Dock = DockStyle.None;
+            txtContactCode.Location = new Point(16, 80);
+            txtContactCode.Name = "txtContactCode";
+            txtContactCode.Properties.AutoHeight = false;
+            txtContactCode.Size = new Size(288, 30);
+            txtContactCode.TabIndex = 0;
+            txtContactCode.Text = string.Empty;
+            //
+            // txtContactName
+            //
+            txtContactName.Dock = DockStyle.None;
+            txtContactName.Location = new Point(16, 148);
+            txtContactName.Name = "txtContactName";
+            txtContactName.Properties.AutoHeight = false;
+            txtContactName.Size = new Size(288, 30);
+            txtContactName.TabIndex = 1;
+            txtContactName.Text = string.Empty;
+            //
+            // txtContactPhone
+            //
+            txtContactPhone.Dock = DockStyle.None;
+            txtContactPhone.Location = new Point(16, 216);
+            txtContactPhone.Name = "txtContactPhone";
+            txtContactPhone.Properties.AutoHeight = false;
+            txtContactPhone.Size = new Size(288, 30);
+            txtContactPhone.TabIndex = 2;
+            txtContactPhone.Text = string.Empty;
+            //
+            // txtContactEmail
+            //
+            txtContactEmail.Dock = DockStyle.None;
+            txtContactEmail.Location = new Point(16, 284);
+            txtContactEmail.Name = "txtContactEmail";
+            txtContactEmail.Properties.AutoHeight = false;
+            txtContactEmail.Size = new Size(288, 30);
+            txtContactEmail.TabIndex = 3;
+            txtContactEmail.Text = string.Empty;
             //
             // pnlStock
             // 
@@ -850,6 +903,11 @@
             pnlContacts.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlContactEditor).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactName.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactPhone.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactEmail.Properties).EndInit();
+            pnlContactEditor.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
             pnlStock.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
@@ -895,6 +953,10 @@
         private DevExpress.XtraEditors.PanelControl pnlContacts;
         private DevExpress.XtraEditors.PanelControl pnlContactsToolbar;
         private DevExpress.XtraEditors.PanelControl pnlContactEditor;
+        private DevExpress.XtraEditors.TextEdit txtContactCode;
+        private DevExpress.XtraEditors.TextEdit txtContactName;
+        private DevExpress.XtraEditors.TextEdit txtContactPhone;
+        private DevExpress.XtraEditors.TextEdit txtContactEmail;
         private DevExpress.XtraEditors.LabelControl lblTagline;
         private DevExpress.XtraEditors.LabelControl lblBrand;
         private DevExpress.XtraEditors.LabelControl lblPageTitle;
