@@ -48,6 +48,11 @@
             btnNewContact = new DevExpress.XtraEditors.SimpleButton();
             btnRefreshContacts = new DevExpress.XtraEditors.SimpleButton();
             pnlContactEditor = new DevExpress.XtraEditors.PanelControl();
+            lblContactEditorTitle = new DevExpress.XtraEditors.LabelControl();
+            lblContactCodeCaption = new DevExpress.XtraEditors.LabelControl();
+            lblContactNameCaption = new DevExpress.XtraEditors.LabelControl();
+            lblContactPhoneCaption = new DevExpress.XtraEditors.LabelControl();
+            lblContactEmailCaption = new DevExpress.XtraEditors.LabelControl();
             txtContactCode = new DevExpress.XtraEditors.TextEdit();
             txtContactName = new DevExpress.XtraEditors.TextEdit();
             txtContactPhone = new DevExpress.XtraEditors.TextEdit();
@@ -358,6 +363,11 @@
             // pnlContactEditor
             //
             pnlContactEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactEditor.Controls.Add(lblContactEditorTitle);
+            pnlContactEditor.Controls.Add(lblContactCodeCaption);
+            pnlContactEditor.Controls.Add(lblContactNameCaption);
+            pnlContactEditor.Controls.Add(lblContactPhoneCaption);
+            pnlContactEditor.Controls.Add(lblContactEmailCaption);
             pnlContactEditor.Controls.Add(txtContactEmail);
             pnlContactEditor.Controls.Add(txtContactPhone);
             pnlContactEditor.Controls.Add(txtContactName);
@@ -367,6 +377,56 @@
             pnlContactEditor.Name = "pnlContactEditor";
             pnlContactEditor.Size = new Size(320, 699);
             pnlContactEditor.TabIndex = 1;
+            //
+            // lblContactEditorTitle
+            //
+            lblContactEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactEditorTitle.Dock = DockStyle.None;
+            lblContactEditorTitle.Location = new Point(16, 16);
+            lblContactEditorTitle.Name = "lblContactEditorTitle";
+            lblContactEditorTitle.Size = new Size(288, 28);
+            lblContactEditorTitle.TabIndex = 4;
+            lblContactEditorTitle.Text = "Kayıt Bilgileri";
+            //
+            // lblContactCodeCaption
+            //
+            lblContactCodeCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactCodeCaption.Dock = DockStyle.None;
+            lblContactCodeCaption.Location = new Point(16, 56);
+            lblContactCodeCaption.Name = "lblContactCodeCaption";
+            lblContactCodeCaption.Size = new Size(288, 24);
+            lblContactCodeCaption.TabIndex = 5;
+            lblContactCodeCaption.Text = "Kayıt Kodu";
+            //
+            // lblContactNameCaption
+            //
+            lblContactNameCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactNameCaption.Dock = DockStyle.None;
+            lblContactNameCaption.Location = new Point(16, 124);
+            lblContactNameCaption.Name = "lblContactNameCaption";
+            lblContactNameCaption.Size = new Size(288, 24);
+            lblContactNameCaption.TabIndex = 6;
+            lblContactNameCaption.Text = "Ad / Unvan";
+            //
+            // lblContactPhoneCaption
+            //
+            lblContactPhoneCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactPhoneCaption.Dock = DockStyle.None;
+            lblContactPhoneCaption.Location = new Point(16, 192);
+            lblContactPhoneCaption.Name = "lblContactPhoneCaption";
+            lblContactPhoneCaption.Size = new Size(288, 24);
+            lblContactPhoneCaption.TabIndex = 7;
+            lblContactPhoneCaption.Text = "Telefon (isteğe bağlı)";
+            //
+            // lblContactEmailCaption
+            //
+            lblContactEmailCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactEmailCaption.Dock = DockStyle.None;
+            lblContactEmailCaption.Location = new Point(16, 260);
+            lblContactEmailCaption.Name = "lblContactEmailCaption";
+            lblContactEmailCaption.Size = new Size(288, 24);
+            lblContactEmailCaption.TabIndex = 8;
+            lblContactEmailCaption.Text = "E-posta (isteğe bağlı)";
             //
             // txtContactCode
             //
@@ -995,6 +1055,11 @@
         private DevExpress.XtraEditors.SimpleButton btnNewContact;
         private DevExpress.XtraEditors.SimpleButton btnRefreshContacts;
         private DevExpress.XtraEditors.PanelControl pnlContactEditor;
+        private DevExpress.XtraEditors.LabelControl lblContactEditorTitle;
+        private DevExpress.XtraEditors.LabelControl lblContactCodeCaption;
+        private DevExpress.XtraEditors.LabelControl lblContactNameCaption;
+        private DevExpress.XtraEditors.LabelControl lblContactPhoneCaption;
+        private DevExpress.XtraEditors.LabelControl lblContactEmailCaption;
         private DevExpress.XtraEditors.TextEdit txtContactCode;
         private DevExpress.XtraEditors.TextEdit txtContactName;
         private DevExpress.XtraEditors.TextEdit txtContactPhone;
