@@ -14,11 +14,13 @@
 | Kapsülleme | StockQuantity private set | Stok doğrudan değişmez; kurallı metotlardan geçer |
 | Soyut sınıf ve kalıtım | Entity → Part, StockMovement | Ortak kimlik temel sınıfta bulunur; Entity tek başına oluşturulmaz |
 | Koleksiyon/generic | IReadOnlyList<StockMovement> | Hareketlerin türü bellidir; dışarıdan listeye müdahale engellenir |
-| İstisna | BusinessRuleException | Yetersiz stok işlemi durdurur; ileride UI bunu anlamlı mesaja çevirir |
-| Interface/çok biçimlilik | Planlanan IStockAdvisor | Form sağlayıcıyı bilmeden öneri ister; HttpClient uygulaması sonradan eklenecek |
+| İstisna | BusinessRuleException | Yetersiz stok veya çakışan yıl işlemi durdurur; UI anlamlı mesaj gösterir |
+| Interface/çok biçimlilik | IPartCatalog, IStockService, ICompatibilityService | Form interface üzerinden çağırır; EF uygulaması somut veri erişimini yapar |
+| Soyut sınıf/kalıtım | BusinessContact → Customer/Supplier | Ortak kod/ad/telefon/e-posta ve doğrulamalar temel sınıftadır; Customer/Supplier bu davranışı miras alır |
+| Çoktan çoğa ilişki | PartVehicleCompatibility | Parça ve aracı motor/yıl ayrıntısıyla bağlar; bir ilişkiyi silmek kartları silmez |
 | Katmanlar | Domain/Application/Infrastructure/WinForms | İş kuralı form görünümünden ve veritabanından ayrılır |
 
-Interface ve model sağlayıcısı henüz uygulanmadan kullanılmış gibi sunulmaz. Her adımda belge gerçek kod durumuyla güncellenir. EF için parametresiz private constructor ve private setter, ORM'nin veriyi yüklemesine olanak tanır; kullanıcı kodu açık constructor/metotlarla kurallara uyar. DB kısıtları ayrıca eklenecek.
+Interface'ler ve EF uygulamaları kullanımdadır; AI model sağlayıcısı henüz uygulanmadı. Her adımda belge gerçek kod durumuyla güncellenir. EF için parametresiz private constructor ve private setter, ORM'nin veriyi yüklemesine olanak tanır; kullanıcı kodu açık constructor/metotlarla kurallara uyar. DB foreign key, benzersizlik, CHECK, transaction ve uyumluluk çakışma trigger'larıyla ayrıca korunur.
 
 ## Raporun zorunlu başlıkları
 

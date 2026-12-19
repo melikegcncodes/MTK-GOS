@@ -4,7 +4,7 @@
 
 | Modül | Davranış | Öncelik |
 | --- | --- | --- |
-| Parça kataloğu | Parça kodu, OEM kodu, ad, kategori, satış fiyatı, raf, kritik stok; CRUD ve arama | Temel |
+| Parça kataloğu | Parça kodu, ad, kategori, satış fiyatı, kritik stok; CRUD ve arama | Temel; OEM/raf sonraki sürüm |
 | Araç uyumluluğu | Marka/model/motor/yıl aralığı ile parça eşleştirmesi | Temel |
 | Stok | Giriş/çıkış hareketi ve açıklaması; negatif stok engeli, kritik stok listesi | Temel |
 | Müşteri ve tedarikçi | Sentetik kayıtlarla CRUD; işlem geçmişine bağlı silme koruması | Temel |
@@ -16,13 +16,14 @@
 
 Beş gün içinde tam ERP hedeflenmez. Temel akış tamamlanmadan ek modüllere geçilmez. Satış belgesi eğitim amaçlıdır; resmi e-fatura değildir.
 
-## Günlere göre sonuç
+## Günlere göre sonuç — güncellenen sıra
 
 1. Gün: Gereksinimler, GitHub, Windows/DevExpress sürüm kontrolü, alan modeli, ana form tasarımı. Bitirme ölçütü: Windows'ta DevExpress form açılması; stok kurallarının doğrulanması.
-2. Gün: EF Core/SQLite, migration, sentetik seed, parça/kategori/araç uyumluluğu CRUD. Bitirme ölçütü: kapatıp açınca kayıt korunur; benzersiz kod ve ilişki kısıtları çalışır.
+2. Gün: EF Core/SQLite, migration, sentetik kategori seed'i, parça CRUD ve arama. Bitirme ölçütü: kapatıp açınca kayıt korunur; benzersiz kod ve kategori doğrulaması çalışır. Araç uyumluluğu öğrencinin güncel isteğiyle 4. güne ayrıldı.
 3. Gün: Müşteri/tedarikçi, stok hareketleri, çok satırlı satış. Bitirme ölçütü: yetersiz stoklu sepet tamamen reddedilir; hiçbir kısmi stok düşüşü oluşmaz.
-4. Gün: Canlı AI çağrısı, zaman aşımı/iptal/hata yönetimi, dashboard; süre kalırsa dışa aktarma. Bitirme ölçütü: gerçek yanıt gösterilir; internet yokken açıklayıcı mesaj çıkar.
-5. Gün: Temiz kurulum denemesi, hata düzeltmeleri, rapor, ekran görüntüleri ve demo provası; hoca erişimi. Son gün yeni büyük modül eklenmez.
+4. Gün: Araç modeli CRUD; motor/yıl aralığıyla parça ilişkisi; araç/yıl/arama filtresi; çakışma, ilişkili silme ve kalıcılık. Kod ve DB testleri hazır; öğrenci Designer ve canlı kabul denemelerini yapacak. Ayrıntılar: [4. gün rehberi](09-dorduncu-gun-arac-uyumlulugu.md).
+5. Gün / sonraki paket: Canlı AI çağrısı, zaman aşımı/iptal/hata yönetimi ve stok değerlendirmesi. Bitirme ölçütü: gerçek yanıt gösterilir; internet yokken açıklayıcı mesaj çıkar.
+Teslim aşaması: Temiz kurulum denemesi, hata düzeltmeleri, sekiz başlıklı rapor, ekran görüntüleri, demo provası ve hoca erişimi. İlk beş günlük planın sırası güncellendi; teslim işleri AI gününe sığmazsa ayrıca zaman ayrılacak. Son aşamada yeni büyük modül eklenmez.
 
 ## Mimari
 
@@ -37,7 +38,7 @@ flowchart LR
 
 Domain Windows'a bağımlı olmaz. Application servisleri stok ve satış kurallarını koordine eder; form olayları bu servislere çağrı yapar. Infrastructure kalıcılığı ve model sağlayıcısını uygular. Repository soyutlaması ihtiyaç oldukça eklenir; gereksiz generic repository yazılmaz. WinForms Designer kodu öğrenciye aittir; .Designer.cs elle düzenlenmez.
 
-## Planlanan ilişkiler
+## Uygulanan ilişkiler
 
 ```mermaid
 erDiagram
@@ -45,13 +46,12 @@ erDiagram
     Part ||--o{ PartVehicleCompatibility : fits
     VehicleModel ||--o{ PartVehicleCompatibility : accepts
     Part ||--o{ StockMovement : records
-    Supplier o|--o{ StockMovement : supplies
     Customer ||--o{ Sale : buys
     Sale ||--|{ SaleLine : includes
     Part ||--o{ SaleLine : sold_as
 ```
 
-Uyumluluk ara tablosu yıl başlangıcı/bitişi ve motor bilgisini taşır. Parça kodu benzersizdir. Para decimal ile hesaplanır; EF Core eşlemesi seçilen SQLite sürümünde doğrulanır. Satış satırında işlem anındaki fiyat saklanır; güncel fiyat değişince geçmiş değişmez. Hareket geçmişi olan parçalar fiziksel silinmek yerine pasifleştirilir; kullanılmamış katalog kayıtları silinebilir. Satışın kaydı ve stok değişiklikleri tek DB transaction içinde yürütülecek; eşzamanlılık kontrolü veri katmanında ayrıca ele alınacak. İlk alan sınıfı tek başına kalıcılık veya eşzamanlılık garantisi vermez.
+Uyumluluk ara tablosu yıl başlangıcı/bitişi ve motor bilgisini taşır. Yıl uçları dahildir; aynı parça/araç/motorun çakışan aralıklarını servis ve SQLite trigger'ları engeller. İlişkili kartlar silinemez; ilişki ayrı kaldırılır. Parça kodu benzersizdir. Para decimal ile hesaplanır; SQLite'ta tam sayı kuruş saklanır. Satış satırında işlem anındaki fiyat ve ad saklanır; güncel kart değişince geçmiş değişmez. Hareket/satış/uyumluluk geçmişi olan parça fiziksel silinemez; kullanılmamış katalog kaydı silinebilir. Pasifleştirme özelliği bu sürümde yoktur. Satışın kaydı ve stok değişiklikleri tek SaveChanges transaction'ında yürütülür; Version ve RequestId eşzamanlılık/tekrar isteği koruması sağlar. Tedarikçi kartları ortak Contacts tablosundadır; stok hareketine tedarikçi foreign key'i henüz eklenmedi. İlk alan sınıfı tek başına kalıcılık veya eşzamanlılık garantisi vermez.
 
 ## AI sınırları ve demo
 

@@ -4,7 +4,7 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 
 ## Durum
 
-Öğrenci Windows'ta DevExpress ana formunu, parça kataloğunu ve stok ekranını tasarladı; katalog CRUD/kalıcılık/doğrulama ve stok görevlerini tamamladığını bildirdi. Gerçek katalog görüntüleri doğrulama kaydındadır. Müşteri/tedarikçi CRUD ve çok satırlı satışın kodları, migration'ı ve UI bağlantıları hazırlandı; öğrenci yeni ekran kontrollerini yerleştirip canlı Windows kabul denemelerini yapacak. Canlı AI entegrasyonu henüz yoktur. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
+Öğrenci Windows'ta DevExpress ana formunu, parça kataloğunu, stok, müşteri/tedarikçi ve çok satırlı satış ekranlarını tasarladı ve temel görevleri tamamladığını bildirdi. Gerçek liste, 400 TL sepet/satış detayı ve stok uyarısı görüntüleri doğrulama kaydındadır. Araç modeli ve motor/yıl aralığıyla parça uyumluluğunun kodları, migration'ı ve UI bağlantıları hazır; 4. gün rehberine göre Designer kontrolleri ve canlı kabul denemeleri öğrenci tarafından yapılacak. Canlı AI entegrasyonu, rapor ve son teslim kontrolleri henüz tamamlanmadı. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
 
 ## Teknolojiler
 
@@ -19,7 +19,7 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 2. Depoyu klonla veya mevcut depoda kendi tasarımını commit ettikten sonra Git → Pull yap.
 3. MTKGOS.sln dosyasını aç; NuGet paketlerinin yüklenmesini bekle.
 4. MTKGOS.WinForms → Set as Startup Project → F5.
-5. [İkinci gün rehberindeki](docs/05-ikinci-gun-adim-adim.md) kontrolleri Designer ile ekle. Kontrol adları kodun beklediği adlarla aynı olmalı. Hazır iş kodunu tekrar yapıştırma.
+5. Mevcut tasarımları koru. Yeni klonda ilgili günlerin rehberlerindeki kontrolleri Designer ile ekle; güncel görev [4. gün araç uyumluluğu](docs/09-dorduncu-gun-arac-uyumlulugu.md). Kontrol adları kodun beklediği adlarla aynı olmalı. Hazır iş kodunu tekrar yapıştırma.
 
 Veritabanı `%LOCALAPPDATA%\MTKGOS\mtkgos.db` yolunda oluşur. İlk katalog yüklemesi migration'ı uygular ve dört kategori ekler. Parçalar başlangıçta boş olabilir. UI tasarımı tamamlanmadan katalog düğmesi eksik kontrolleri bildirebilir. Anahtar veya sunucu bağlantı dizesi girilmesi gerekmez.
 
@@ -35,7 +35,7 @@ dotnet run --project tests/MTKGOS.Infrastructure.Scenarios
 
 Bu komutlar alan modelini ve gerçek geçici SQLite dosyasıyla veri erişimini doğrular. Öğrencinin çalışma veritabanını değiştirmez. Formlar öğrenci tarafından Visual Studio Designer, Toolbox ve Properties ile tasarlanır; iş kodu ayrı dosyalarda tutulur.
 
-Hazırlık doğrulaması: 6/6 alan modeli ve 26/26 SQLite senaryosu başarılı. Windows hedefli WinForms projesi Mac'te `dotnet build src/MTKGOS.WinForms -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; tam derlemede hazırlık makinesinin DevExpress değerlendirme/lisans uyarıları görülebilir. Kontroller arasında transaction arızası, çakışma, eski şemadan veri koruyarak yükseltme, çok satırlı satış, tekrar isteğinde çift kayıt oluşmaması ve geçmiş satış fiyatının korunması bulunur. Yeni müşteri/tedarikçi ve satış UI kabul denemeleri ile AI doğrulaması henüz yapılmadı. Öğrencinin önceki UI sonuçları kendi bildirimine ve sağladığı görüntülere dayanır.
+Hazırlık doğrulaması: **9/9 alan modeli ve 40/40 SQLite senaryosu başarılı.** Windows hedefli WinForms projesi Mac'te `dotnet build src/MTKGOS.WinForms -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; hazırlık makinesinde iki DevExpress değerlendirme/lisans uyarısı var. Kontroller arasında transaction arızası, çakışma, eski şemadan veri koruyarak yükseltme, çok satırlı satış, tekrar isteğinde çift kayıt oluşmaması, geçmiş satış fiyatı, araç CRUD, ilişki silme koruması, inclusive yıl filtresi ve eşzamanlı çakışan uyumluluğun DB tarafından reddedilmesi bulunur. Yeni araç uyumluluğu UI kabul denemeleri ve AI doğrulaması henüz yapılmadı. Öğrencinin önceki UI sonuçları kendi bildirimine ve sağladığı görüntülere dayanır.
 
 ## Belgeler
 
@@ -47,10 +47,13 @@ Hazırlık doğrulaması: 6/6 alan modeli ve 26/26 SQLite senaryosu başarılı.
 - [Stok hareketleri: toplu tasarım görevleri ve 10 giriş / 3 çıkış denemesi](docs/06-stok-hareketleri-adim-adim.md)
 - [Gerçek katalog ekran görüntüleri ve doğrulama kaydı](docs/07-dogrulama-kaydi.md)
 - [Müşteri/tedarikçi ve satış: toplu tasarım görevleri, ölçüler ve kabul denemeleri](docs/08-musteri-tedarikci-ve-satis-gorevleri.md)
+- [4. gün: araç uyumluluğu; bütün tıklamalar, kontrol tabloları, denemeler ve föy uyumu](docs/09-dorduncu-gun-arac-uyumlulugu.md)
 
 ## Şimdiki veri modeli
 
-Categories → Parts → StockMovements; Customer → Sales → SaleLines ve Part → SaleLines ilişkileri vardır. BusinessContact temel sınıfından Customer/Supplier türetilir; EF tür ayrımıyla ortak Contacts tablosunda saklanır. Parça kodu benzersizdir; müşteri/tedarikçi kodu kendi türünde benzersizdir. Para C# tarafında decimal, SQLite'ta tam sayı kuruştur. Satış anındaki ad ve fiyat snapshot olarak saklanır. Satış başlığı, bütün satırlar, stok ve hareketler tek SaveChanges transaction'ında kaydedilir. Yetersiz bir satır bütün sepeti reddeder. RequestId tekrar isteğinde çift kayıt oluşmasını, Part.Version kayıt anındaki çakışmayı önler. Genel depo çıkışı satış geliri oluşturmaz. Geçmişi olan müşteri/parça silinemez. Araç uyumluluğu ve AI henüz uygulanmadı; tedarikçi kartları CRUD içindir, satın alma/cari hesap modülü yoktur.
+Categories → Parts → StockMovements; Customer → Sales → SaleLines ve Part → SaleLines ilişkileri vardır. BusinessContact temel sınıfından Customer/Supplier türetilir; EF tür ayrımıyla ortak Contacts tablosunda saklanır. Parts ve VehicleModels, motor ve ilk/son yıl içeren PartVehicleCompatibilities ile çoktan çoğa bağlanır. Aynı parça/araç/motorda çakışan yıl aralıkları servis ve DB trigger'ıyla reddedilir; bağlı araç/parça silinemez. Uyumluluk ilişkisini silmek kartları veya stoğu değiştirmez. Araç ve ilişki güncellemeleri Version ile korunur.
+
+Parça kodu benzersizdir; müşteri/tedarikçi kodu kendi türünde benzersizdir. Para C# tarafında decimal, SQLite'ta tam sayı kuruştur. Satış anındaki ad ve fiyat snapshot olarak saklanır. Satış başlığı, bütün satırlar, stok ve hareketler tek SaveChanges transaction'ında kaydedilir. Yetersiz bir satır bütün sepeti reddeder. RequestId tekrar isteğinde çift kayıt oluşmasını, Part.Version kayıt anındaki çakışmayı önler. Genel depo çıkışı satış geliri oluşturmaz. Geçmişi olan müşteri/parça silinemez. AI henüz uygulanmadı; tedarikçi kartları CRUD içindir, satın alma/cari hesap modülü yoktur.
 
 ## Sürüm kontrolü ve gizli bilgiler
 
