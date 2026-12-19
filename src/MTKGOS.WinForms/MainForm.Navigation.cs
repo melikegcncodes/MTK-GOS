@@ -4,7 +4,7 @@ namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales"];
+    private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales", "pnlCompatibility"];
 
     private void ShowDataPage(PanelControl? page, string title)
     {
