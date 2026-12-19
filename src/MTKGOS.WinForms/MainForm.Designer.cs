@@ -42,7 +42,39 @@
             pnlHeader = new DevExpress.XtraEditors.PanelControl();
             lblPageTitle = new DevExpress.XtraEditors.LabelControl();
             pnlContent = new DevExpress.XtraEditors.PanelControl();
+            pnlContacts = new DevExpress.XtraEditors.PanelControl();
+            pnlContactEditor = new DevExpress.XtraEditors.PanelControl();
+            lblContactEditorTitle = new DevExpress.XtraEditors.LabelControl();
+            lblContactCodeCaption = new DevExpress.XtraEditors.LabelControl();
+            lblContactNameCaption = new DevExpress.XtraEditors.LabelControl();
+            lblContactPhoneCaption = new DevExpress.XtraEditors.LabelControl();
+            lblContactEmailCaption = new DevExpress.XtraEditors.LabelControl();
+            txtContactEmail = new DevExpress.XtraEditors.TextEdit();
+            txtContactPhone = new DevExpress.XtraEditors.TextEdit();
+            txtContactName = new DevExpress.XtraEditors.TextEdit();
+            txtContactCode = new DevExpress.XtraEditors.TextEdit();
+            pnlContactsToolbar = new DevExpress.XtraEditors.PanelControl();
+            searchContacts = new DevExpress.XtraEditors.SearchControl();
+            btnNewContact = new DevExpress.XtraEditors.SimpleButton();
+            btnRefreshContacts = new DevExpress.XtraEditors.SimpleButton();
             pnlStock = new DevExpress.XtraEditors.PanelControl();
+            grdStockMovements = new DevExpress.XtraGrid.GridControl();
+            gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            pnlStockEditor = new DevExpress.XtraEditors.PanelControl();
+            btnIssueStock = new DevExpress.XtraEditors.SimpleButton();
+            btnReceiveStock = new DevExpress.XtraEditors.SimpleButton();
+            memoMovementReference = new DevExpress.XtraEditors.MemoEdit();
+            spinMovementQuantity = new DevExpress.XtraEditors.SpinEdit();
+            lookUpStockPart = new DevExpress.XtraEditors.LookUpEdit();
+            lblMovementReferenceCaption = new DevExpress.XtraEditors.LabelControl();
+            lblMovementQuantityCaption = new DevExpress.XtraEditors.LabelControl();
+            lblSelectedStockValue = new DevExpress.XtraEditors.LabelControl();
+            lblAvailableStockCaption = new DevExpress.XtraEditors.LabelControl();
+            lblStockPartCaption = new DevExpress.XtraEditors.LabelControl();
+            lblStockEditorTitle = new DevExpress.XtraEditors.LabelControl();
+            pnlStockToolbar = new DevExpress.XtraEditors.PanelControl();
+            btnRefreshStock = new DevExpress.XtraEditors.SimpleButton();
+            searchStockMovements = new DevExpress.XtraEditors.SearchControl();
             pnlCatalog = new DevExpress.XtraEditors.PanelControl();
             grdParts = new DevExpress.XtraGrid.GridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -76,31 +108,39 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            pnlStockToolbar = new DevExpress.XtraEditors.PanelControl();
-            pnlStockEditor = new DevExpress.XtraEditors.PanelControl();
-            searchStockMovements = new DevExpress.XtraEditors.SearchControl();
-            btnRefreshStock = new DevExpress.XtraEditors.SimpleButton();
-            lblStockEditorTitle = new DevExpress.XtraEditors.LabelControl();
-            lblStockPartCaption = new DevExpress.XtraEditors.LabelControl();
-            lblAvailableStockCaption = new DevExpress.XtraEditors.LabelControl();
-            lblSelectedStockValue = new DevExpress.XtraEditors.LabelControl();
-            lblMovementQuantityCaption = new DevExpress.XtraEditors.LabelControl();
-            lblMovementReferenceCaption = new DevExpress.XtraEditors.LabelControl();
-            lookUpStockPart = new DevExpress.XtraEditors.LookUpEdit();
-            spinMovementQuantity = new DevExpress.XtraEditors.SpinEdit();
-            memoMovementReference = new DevExpress.XtraEditors.MemoEdit();
-            btnReceiveStock = new DevExpress.XtraEditors.SimpleButton();
-            btnIssueStock = new DevExpress.XtraEditors.SimpleButton();
-            grdStockMovements = new DevExpress.XtraGrid.GridControl();
-            gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            btnSaveContact = new DevExpress.XtraEditors.SimpleButton();
+            btnDeleteContact = new DevExpress.XtraEditors.SimpleButton();
+            grdContacts = new DevExpress.XtraGrid.GridControl();
+            gridView3 = new DevExpress.XtraGrid.Views.Grid.GridView();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
             pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlContacts).BeginInit();
+            pnlContacts.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlContactEditor).BeginInit();
+            pnlContactEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)txtContactEmail.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactPhone.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactName.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).BeginInit();
+            pnlContactsToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)searchContacts.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlStock).BeginInit();
             pnlStock.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdStockMovements).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlStockEditor).BeginInit();
+            pnlStockEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)memoMovementReference.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)spinMovementQuantity.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpStockPart.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlStockToolbar).BeginInit();
+            pnlStockToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)searchStockMovements.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).BeginInit();
             pnlCatalog.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)grdParts).BeginInit();
@@ -123,16 +163,8 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlStockToolbar).BeginInit();
-            pnlStockToolbar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlStockEditor).BeginInit();
-            pnlStockEditor.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)searchStockMovements.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpStockPart.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)spinMovementQuantity.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)memoMovementReference.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)grdStockMovements).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grdContacts).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView3).BeginInit();
             SuspendLayout();
             // 
             // pnlNavigation
@@ -268,6 +300,7 @@
             // pnlContent
             // 
             pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContent.Controls.Add(pnlContacts);
             pnlContent.Controls.Add(pnlStock);
             pnlContent.Controls.Add(pnlCatalog);
             pnlContent.Controls.Add(pnlMovementMetric);
@@ -279,6 +312,166 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1246, 751);
             pnlContent.TabIndex = 3;
+            // 
+            // pnlContacts
+            // 
+            pnlContacts.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContacts.Controls.Add(grdContacts);
+            pnlContacts.Controls.Add(pnlContactEditor);
+            pnlContacts.Controls.Add(pnlContactsToolbar);
+            pnlContacts.Dock = DockStyle.Fill;
+            pnlContacts.Location = new Point(0, 0);
+            pnlContacts.Name = "pnlContacts";
+            pnlContacts.Size = new Size(1246, 751);
+            pnlContacts.TabIndex = 4;
+            pnlContacts.Visible = false;
+            // 
+            // searchContacts
+            //
+            searchContacts.Dock = DockStyle.None;
+            searchContacts.Location = new Point(16, 10);
+            searchContacts.Name = "searchContacts";
+            searchContacts.Properties.AutoHeight = false;
+            searchContacts.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchContacts.Size = new Size(400, 32);
+            searchContacts.TabIndex = 0;
+            searchContacts.Text = string.Empty;
+            //
+            // btnNewContact
+            //
+            btnNewContact.Dock = DockStyle.None;
+            btnNewContact.Location = new Point(432, 10);
+            btnNewContact.Name = "btnNewContact";
+            btnNewContact.Size = new Size(140, 32);
+            btnNewContact.TabIndex = 1;
+            btnNewContact.Text = "Yeni Kayıt";
+            //
+            // btnRefreshContacts
+            //
+            btnRefreshContacts.Dock = DockStyle.None;
+            btnRefreshContacts.Location = new Point(584, 10);
+            btnRefreshContacts.Name = "btnRefreshContacts";
+            btnRefreshContacts.Size = new Size(120, 32);
+            btnRefreshContacts.TabIndex = 2;
+            btnRefreshContacts.Text = "Yenile";
+            //
+            // pnlContactEditor
+            // 
+            pnlContactEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactEditor.Controls.Add(lblContactEditorTitle);
+            pnlContactEditor.Controls.Add(lblContactCodeCaption);
+            pnlContactEditor.Controls.Add(lblContactNameCaption);
+            pnlContactEditor.Controls.Add(lblContactPhoneCaption);
+            pnlContactEditor.Controls.Add(lblContactEmailCaption);
+            pnlContactEditor.Controls.Add(btnDeleteContact);
+            pnlContactEditor.Controls.Add(btnSaveContact);
+            pnlContactEditor.Controls.Add(txtContactEmail);
+            pnlContactEditor.Controls.Add(txtContactPhone);
+            pnlContactEditor.Controls.Add(txtContactName);
+            pnlContactEditor.Controls.Add(txtContactCode);
+            pnlContactEditor.Dock = DockStyle.Right;
+            pnlContactEditor.Location = new Point(926, 52);
+            pnlContactEditor.Name = "pnlContactEditor";
+            pnlContactEditor.Size = new Size(320, 699);
+            pnlContactEditor.TabIndex = 1;
+            // 
+            // txtContactEmail
+            // 
+            txtContactEmail.EditValue = "";
+            txtContactEmail.Location = new Point(16, 284);
+            txtContactEmail.Name = "txtContactEmail";
+            txtContactEmail.Properties.AutoHeight = false;
+            txtContactEmail.Size = new Size(288, 30);
+            txtContactEmail.TabIndex = 3;
+            // 
+            // txtContactPhone
+            // 
+            txtContactPhone.EditValue = "";
+            txtContactPhone.Location = new Point(16, 216);
+            txtContactPhone.Name = "txtContactPhone";
+            txtContactPhone.Properties.AutoHeight = false;
+            txtContactPhone.Size = new Size(288, 30);
+            txtContactPhone.TabIndex = 2;
+            // 
+            // txtContactName
+            // 
+            txtContactName.EditValue = "";
+            txtContactName.Location = new Point(16, 148);
+            txtContactName.Name = "txtContactName";
+            txtContactName.Properties.AutoHeight = false;
+            txtContactName.Size = new Size(288, 30);
+            txtContactName.TabIndex = 1;
+            // 
+            // lblContactEditorTitle
+            //
+            lblContactEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactEditorTitle.Dock = DockStyle.None;
+            lblContactEditorTitle.Location = new Point(16, 16);
+            lblContactEditorTitle.Name = "lblContactEditorTitle";
+            lblContactEditorTitle.Size = new Size(288, 28);
+            lblContactEditorTitle.TabIndex = 4;
+            lblContactEditorTitle.Text = "Kayıt Bilgileri";
+            //
+            // lblContactCodeCaption
+            //
+            lblContactCodeCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactCodeCaption.Dock = DockStyle.None;
+            lblContactCodeCaption.Location = new Point(16, 56);
+            lblContactCodeCaption.Name = "lblContactCodeCaption";
+            lblContactCodeCaption.Size = new Size(288, 24);
+            lblContactCodeCaption.TabIndex = 5;
+            lblContactCodeCaption.Text = "Kayıt Kodu";
+            //
+            // lblContactNameCaption
+            //
+            lblContactNameCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactNameCaption.Dock = DockStyle.None;
+            lblContactNameCaption.Location = new Point(16, 124);
+            lblContactNameCaption.Name = "lblContactNameCaption";
+            lblContactNameCaption.Size = new Size(288, 24);
+            lblContactNameCaption.TabIndex = 6;
+            lblContactNameCaption.Text = "Ad / Unvan";
+            //
+            // lblContactPhoneCaption
+            //
+            lblContactPhoneCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactPhoneCaption.Dock = DockStyle.None;
+            lblContactPhoneCaption.Location = new Point(16, 192);
+            lblContactPhoneCaption.Name = "lblContactPhoneCaption";
+            lblContactPhoneCaption.Size = new Size(288, 24);
+            lblContactPhoneCaption.TabIndex = 7;
+            lblContactPhoneCaption.Text = "Telefon (isteğe bağlı)";
+            //
+            // lblContactEmailCaption
+            //
+            lblContactEmailCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblContactEmailCaption.Dock = DockStyle.None;
+            lblContactEmailCaption.Location = new Point(16, 260);
+            lblContactEmailCaption.Name = "lblContactEmailCaption";
+            lblContactEmailCaption.Size = new Size(288, 24);
+            lblContactEmailCaption.TabIndex = 8;
+            lblContactEmailCaption.Text = "E-posta (isteğe bağlı)";
+            //
+            // txtContactCode
+            // 
+            txtContactCode.EditValue = "";
+            txtContactCode.Location = new Point(16, 80);
+            txtContactCode.Name = "txtContactCode";
+            txtContactCode.Properties.AutoHeight = false;
+            txtContactCode.Size = new Size(288, 30);
+            txtContactCode.TabIndex = 0;
+            // 
+            // pnlContactsToolbar
+            // 
+            pnlContactsToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContactsToolbar.Controls.Add(btnRefreshContacts);
+            pnlContactsToolbar.Controls.Add(btnNewContact);
+            pnlContactsToolbar.Controls.Add(searchContacts);
+            pnlContactsToolbar.Dock = DockStyle.Top;
+            pnlContactsToolbar.Location = new Point(0, 0);
+            pnlContactsToolbar.Name = "pnlContactsToolbar";
+            pnlContactsToolbar.Size = new Size(1246, 52);
+            pnlContactsToolbar.TabIndex = 0;
             // 
             // pnlStock
             // 
@@ -292,6 +485,162 @@
             pnlStock.Size = new Size(1246, 751);
             pnlStock.TabIndex = 3;
             pnlStock.Visible = false;
+            // 
+            // grdStockMovements
+            // 
+            grdStockMovements.Dock = DockStyle.Fill;
+            grdStockMovements.Location = new Point(0, 52);
+            grdStockMovements.MainView = gridView2;
+            grdStockMovements.Name = "grdStockMovements";
+            grdStockMovements.Size = new Size(926, 699);
+            grdStockMovements.TabIndex = 2;
+            grdStockMovements.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView2 });
+            // 
+            // gridView2
+            // 
+            gridView2.GridControl = grdStockMovements;
+            gridView2.Name = "gridView2";
+            // 
+            // pnlStockEditor
+            // 
+            pnlStockEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlStockEditor.Controls.Add(btnIssueStock);
+            pnlStockEditor.Controls.Add(btnReceiveStock);
+            pnlStockEditor.Controls.Add(memoMovementReference);
+            pnlStockEditor.Controls.Add(spinMovementQuantity);
+            pnlStockEditor.Controls.Add(lookUpStockPart);
+            pnlStockEditor.Controls.Add(lblMovementReferenceCaption);
+            pnlStockEditor.Controls.Add(lblMovementQuantityCaption);
+            pnlStockEditor.Controls.Add(lblSelectedStockValue);
+            pnlStockEditor.Controls.Add(lblAvailableStockCaption);
+            pnlStockEditor.Controls.Add(lblStockPartCaption);
+            pnlStockEditor.Controls.Add(lblStockEditorTitle);
+            pnlStockEditor.Dock = DockStyle.Right;
+            pnlStockEditor.Location = new Point(926, 52);
+            pnlStockEditor.Name = "pnlStockEditor";
+            pnlStockEditor.Size = new Size(320, 699);
+            pnlStockEditor.TabIndex = 1;
+            // 
+            // btnIssueStock
+            // 
+            btnIssueStock.Location = new Point(168, 408);
+            btnIssueStock.Name = "btnIssueStock";
+            btnIssueStock.Size = new Size(136, 40);
+            btnIssueStock.TabIndex = 10;
+            btnIssueStock.Text = "Stok Çıkışı";
+            // 
+            // btnReceiveStock
+            // 
+            btnReceiveStock.Location = new Point(16, 408);
+            btnReceiveStock.Name = "btnReceiveStock";
+            btnReceiveStock.Size = new Size(136, 40);
+            btnReceiveStock.TabIndex = 9;
+            btnReceiveStock.Text = "Stok Girişi";
+            // 
+            // memoMovementReference
+            // 
+            memoMovementReference.Location = new Point(16, 296);
+            memoMovementReference.Name = "memoMovementReference";
+            memoMovementReference.Size = new Size(288, 80);
+            memoMovementReference.TabIndex = 8;
+            // 
+            // spinMovementQuantity
+            // 
+            spinMovementQuantity.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinMovementQuantity.Location = new Point(16, 228);
+            spinMovementQuantity.Name = "spinMovementQuantity";
+            spinMovementQuantity.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinMovementQuantity.Size = new Size(288, 20);
+            spinMovementQuantity.TabIndex = 7;
+            // 
+            // lookUpStockPart
+            // 
+            lookUpStockPart.Location = new Point(16, 80);
+            lookUpStockPart.Name = "lookUpStockPart";
+            lookUpStockPart.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lookUpStockPart.Size = new Size(288, 20);
+            lookUpStockPart.TabIndex = 6;
+            // 
+            // lblMovementReferenceCaption
+            // 
+            lblMovementReferenceCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblMovementReferenceCaption.Location = new Point(16, 272);
+            lblMovementReferenceCaption.Name = "lblMovementReferenceCaption";
+            lblMovementReferenceCaption.Size = new Size(288, 24);
+            lblMovementReferenceCaption.TabIndex = 5;
+            lblMovementReferenceCaption.Text = "Açıklama / Belge No";
+            // 
+            // lblMovementQuantityCaption
+            // 
+            lblMovementQuantityCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblMovementQuantityCaption.Location = new Point(16, 204);
+            lblMovementQuantityCaption.Name = "lblMovementQuantityCaption";
+            lblMovementQuantityCaption.Size = new Size(288, 24);
+            lblMovementQuantityCaption.TabIndex = 4;
+            lblMovementQuantityCaption.Text = "İşlem Miktarı";
+            // 
+            // lblSelectedStockValue
+            // 
+            lblSelectedStockValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblSelectedStockValue.Location = new Point(16, 148);
+            lblSelectedStockValue.Name = "lblSelectedStockValue";
+            lblSelectedStockValue.Size = new Size(288, 36);
+            lblSelectedStockValue.TabIndex = 3;
+            lblSelectedStockValue.Text = "—";
+            // 
+            // lblAvailableStockCaption
+            // 
+            lblAvailableStockCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblAvailableStockCaption.Location = new Point(16, 124);
+            lblAvailableStockCaption.Name = "lblAvailableStockCaption";
+            lblAvailableStockCaption.Size = new Size(288, 24);
+            lblAvailableStockCaption.TabIndex = 2;
+            lblAvailableStockCaption.Text = "Mevcut Stok";
+            // 
+            // lblStockPartCaption
+            // 
+            lblStockPartCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblStockPartCaption.Location = new Point(16, 56);
+            lblStockPartCaption.Name = "lblStockPartCaption";
+            lblStockPartCaption.Size = new Size(288, 24);
+            lblStockPartCaption.TabIndex = 1;
+            lblStockPartCaption.Text = "Parça";
+            // 
+            // lblStockEditorTitle
+            // 
+            lblStockEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblStockEditorTitle.Location = new Point(16, 16);
+            lblStockEditorTitle.Name = "lblStockEditorTitle";
+            lblStockEditorTitle.Size = new Size(288, 28);
+            lblStockEditorTitle.TabIndex = 0;
+            lblStockEditorTitle.Text = "Yeni Stok Hareketi";
+            // 
+            // pnlStockToolbar
+            // 
+            pnlStockToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlStockToolbar.Controls.Add(btnRefreshStock);
+            pnlStockToolbar.Controls.Add(searchStockMovements);
+            pnlStockToolbar.Dock = DockStyle.Top;
+            pnlStockToolbar.Location = new Point(0, 0);
+            pnlStockToolbar.Name = "pnlStockToolbar";
+            pnlStockToolbar.Size = new Size(1246, 52);
+            pnlStockToolbar.TabIndex = 0;
+            // 
+            // btnRefreshStock
+            // 
+            btnRefreshStock.Location = new Point(432, 10);
+            btnRefreshStock.Name = "btnRefreshStock";
+            btnRefreshStock.Size = new Size(140, 32);
+            btnRefreshStock.TabIndex = 1;
+            btnRefreshStock.Text = "Yenile";
+            // 
+            // searchStockMovements
+            // 
+            searchStockMovements.Location = new Point(16, 10);
+            searchStockMovements.Name = "searchStockMovements";
+            searchStockMovements.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchStockMovements.Size = new Size(400, 20);
+            searchStockMovements.TabIndex = 0;
             // 
             // pnlCatalog
             // 
@@ -629,161 +978,36 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
-            // pnlStockToolbar
+            // btnSaveContact
             // 
-            pnlStockToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlStockToolbar.Controls.Add(btnRefreshStock);
-            pnlStockToolbar.Controls.Add(searchStockMovements);
-            pnlStockToolbar.Dock = DockStyle.Top;
-            pnlStockToolbar.Location = new Point(0, 0);
-            pnlStockToolbar.Name = "pnlStockToolbar";
-            pnlStockToolbar.Size = new Size(1246, 52);
-            pnlStockToolbar.TabIndex = 0;
+            btnSaveContact.Location = new Point(16, 340);
+            btnSaveContact.Name = "btnSaveContact";
+            btnSaveContact.Size = new Size(136, 40);
+            btnSaveContact.TabIndex = 4;
+            btnSaveContact.Text = "Kaydet";
             // 
-            // pnlStockEditor
+            // btnDeleteContact
             // 
-            pnlStockEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlStockEditor.Controls.Add(btnIssueStock);
-            pnlStockEditor.Controls.Add(btnReceiveStock);
-            pnlStockEditor.Controls.Add(memoMovementReference);
-            pnlStockEditor.Controls.Add(spinMovementQuantity);
-            pnlStockEditor.Controls.Add(lookUpStockPart);
-            pnlStockEditor.Controls.Add(lblMovementReferenceCaption);
-            pnlStockEditor.Controls.Add(lblMovementQuantityCaption);
-            pnlStockEditor.Controls.Add(lblSelectedStockValue);
-            pnlStockEditor.Controls.Add(lblAvailableStockCaption);
-            pnlStockEditor.Controls.Add(lblStockPartCaption);
-            pnlStockEditor.Controls.Add(lblStockEditorTitle);
-            pnlStockEditor.Dock = DockStyle.Right;
-            pnlStockEditor.Location = new Point(926, 52);
-            pnlStockEditor.Name = "pnlStockEditor";
-            pnlStockEditor.Size = new Size(320, 699);
-            pnlStockEditor.TabIndex = 1;
+            btnDeleteContact.Location = new Point(168, 340);
+            btnDeleteContact.Name = "btnDeleteContact";
+            btnDeleteContact.Size = new Size(136, 40);
+            btnDeleteContact.TabIndex = 5;
+            btnDeleteContact.Text = "Sil";
             // 
-            // searchStockMovements
+            // grdContacts
             // 
-            searchStockMovements.Location = new Point(16, 10);
-            searchStockMovements.Name = "searchStockMovements";
-            searchStockMovements.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
-            searchStockMovements.Size = new Size(400, 20);
-            searchStockMovements.TabIndex = 0;
+            grdContacts.Dock = DockStyle.Fill;
+            grdContacts.Location = new Point(0, 52);
+            grdContacts.MainView = gridView3;
+            grdContacts.Name = "grdContacts";
+            grdContacts.Size = new Size(926, 699);
+            grdContacts.TabIndex = 2;
+            grdContacts.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView3 });
             // 
-            // btnRefreshStock
+            // gridView3
             // 
-            btnRefreshStock.Location = new Point(432, 10);
-            btnRefreshStock.Name = "btnRefreshStock";
-            btnRefreshStock.Size = new Size(140, 32);
-            btnRefreshStock.TabIndex = 1;
-            btnRefreshStock.Text = "Yenile";
-            // 
-            // lblStockEditorTitle
-            // 
-            lblStockEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblStockEditorTitle.Location = new Point(16, 16);
-            lblStockEditorTitle.Name = "lblStockEditorTitle";
-            lblStockEditorTitle.Size = new Size(288, 28);
-            lblStockEditorTitle.TabIndex = 0;
-            lblStockEditorTitle.Text = "Yeni Stok Hareketi";
-            // 
-            // lblStockPartCaption
-            // 
-            lblStockPartCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblStockPartCaption.Location = new Point(16, 56);
-            lblStockPartCaption.Name = "lblStockPartCaption";
-            lblStockPartCaption.Size = new Size(288, 24);
-            lblStockPartCaption.TabIndex = 1;
-            lblStockPartCaption.Text = "Parça";
-            // 
-            // lblAvailableStockCaption
-            // 
-            lblAvailableStockCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblAvailableStockCaption.Location = new Point(16, 124);
-            lblAvailableStockCaption.Name = "lblAvailableStockCaption";
-            lblAvailableStockCaption.Size = new Size(288, 24);
-            lblAvailableStockCaption.TabIndex = 2;
-            lblAvailableStockCaption.Text = "Mevcut Stok";
-            // 
-            // lblSelectedStockValue
-            // 
-            lblSelectedStockValue.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblSelectedStockValue.Location = new Point(16, 148);
-            lblSelectedStockValue.Name = "lblSelectedStockValue";
-            lblSelectedStockValue.Size = new Size(288, 36);
-            lblSelectedStockValue.TabIndex = 3;
-            lblSelectedStockValue.Text = "—";
-            // 
-            // lblMovementQuantityCaption
-            // 
-            lblMovementQuantityCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblMovementQuantityCaption.Location = new Point(16, 204);
-            lblMovementQuantityCaption.Name = "lblMovementQuantityCaption";
-            lblMovementQuantityCaption.Size = new Size(288, 24);
-            lblMovementQuantityCaption.TabIndex = 4;
-            lblMovementQuantityCaption.Text = "İşlem Miktarı";
-            // 
-            // lblMovementReferenceCaption
-            // 
-            lblMovementReferenceCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblMovementReferenceCaption.Location = new Point(16, 272);
-            lblMovementReferenceCaption.Name = "lblMovementReferenceCaption";
-            lblMovementReferenceCaption.Size = new Size(288, 24);
-            lblMovementReferenceCaption.TabIndex = 5;
-            lblMovementReferenceCaption.Text = "Açıklama / Belge No";
-            // 
-            // lookUpStockPart
-            // 
-            lookUpStockPart.Location = new Point(16, 80);
-            lookUpStockPart.Name = "lookUpStockPart";
-            lookUpStockPart.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            lookUpStockPart.Size = new Size(288, 20);
-            lookUpStockPart.TabIndex = 6;
-            // 
-            // spinMovementQuantity
-            // 
-            spinMovementQuantity.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            spinMovementQuantity.Location = new Point(16, 228);
-            spinMovementQuantity.Name = "spinMovementQuantity";
-            spinMovementQuantity.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            spinMovementQuantity.Size = new Size(288, 20);
-            spinMovementQuantity.TabIndex = 7;
-            // 
-            // memoMovementReference
-            // 
-            memoMovementReference.Location = new Point(16, 296);
-            memoMovementReference.Name = "memoMovementReference";
-            memoMovementReference.Size = new Size(288, 80);
-            memoMovementReference.TabIndex = 8;
-            // 
-            // btnReceiveStock
-            // 
-            btnReceiveStock.Location = new Point(16, 408);
-            btnReceiveStock.Name = "btnReceiveStock";
-            btnReceiveStock.Size = new Size(136, 40);
-            btnReceiveStock.TabIndex = 9;
-            btnReceiveStock.Text = "Stok Girişi";
-            // 
-            // btnIssueStock
-            // 
-            btnIssueStock.Location = new Point(168, 408);
-            btnIssueStock.Name = "btnIssueStock";
-            btnIssueStock.Size = new Size(136, 40);
-            btnIssueStock.TabIndex = 10;
-            btnIssueStock.Text = "Stok Çıkışı";
-            // 
-            // grdStockMovements
-            // 
-            grdStockMovements.Dock = DockStyle.Fill;
-            grdStockMovements.Location = new Point(0, 52);
-            grdStockMovements.MainView = gridView2;
-            grdStockMovements.Name = "grdStockMovements";
-            grdStockMovements.Size = new Size(926, 699);
-            grdStockMovements.TabIndex = 2;
-            grdStockMovements.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView2 });
-            // 
-            // gridView2
-            // 
-            gridView2.GridControl = grdStockMovements;
-            gridView2.Name = "gridView2";
+            gridView3.GridControl = grdContacts;
+            gridView3.Name = "gridView3";
             // 
             // MainForm
             // 
@@ -808,8 +1032,29 @@
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).EndInit();
             pnlContent.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlContacts).EndInit();
+            pnlContacts.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlContactEditor).EndInit();
+            pnlContactEditor.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)txtContactEmail.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactPhone.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactName.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtContactCode.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlContactsToolbar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)searchContacts.Properties).EndInit();
+            pnlContactsToolbar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlStock).EndInit();
             pnlStock.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grdStockMovements).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlStockEditor).EndInit();
+            pnlStockEditor.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)memoMovementReference.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)spinMovementQuantity.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpStockPart.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlStockToolbar).EndInit();
+            pnlStockToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)searchStockMovements.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlCatalog).EndInit();
             pnlCatalog.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)grdParts).EndInit();
@@ -832,16 +1077,8 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlStockToolbar).EndInit();
-            pnlStockToolbar.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlStockEditor).EndInit();
-            pnlStockEditor.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)searchStockMovements.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpStockPart.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)spinMovementQuantity.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)memoMovementReference.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)grdStockMovements).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdContacts).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView3).EndInit();
             ResumeLayout(false);
         }
 
@@ -850,6 +1087,21 @@
         private DevExpress.XtraEditors.PanelControl pnlNavigation;
         private DevExpress.XtraEditors.PanelControl pnlHeader;
         private DevExpress.XtraEditors.PanelControl pnlContent;
+        private DevExpress.XtraEditors.PanelControl pnlContacts;
+        private DevExpress.XtraEditors.PanelControl pnlContactsToolbar;
+        private DevExpress.XtraEditors.SearchControl searchContacts;
+        private DevExpress.XtraEditors.SimpleButton btnNewContact;
+        private DevExpress.XtraEditors.SimpleButton btnRefreshContacts;
+        private DevExpress.XtraEditors.PanelControl pnlContactEditor;
+        private DevExpress.XtraEditors.LabelControl lblContactEditorTitle;
+        private DevExpress.XtraEditors.LabelControl lblContactCodeCaption;
+        private DevExpress.XtraEditors.LabelControl lblContactNameCaption;
+        private DevExpress.XtraEditors.LabelControl lblContactPhoneCaption;
+        private DevExpress.XtraEditors.LabelControl lblContactEmailCaption;
+        private DevExpress.XtraEditors.TextEdit txtContactCode;
+        private DevExpress.XtraEditors.TextEdit txtContactName;
+        private DevExpress.XtraEditors.TextEdit txtContactPhone;
+        private DevExpress.XtraEditors.TextEdit txtContactEmail;
         private DevExpress.XtraEditors.LabelControl lblTagline;
         private DevExpress.XtraEditors.LabelControl lblBrand;
         private DevExpress.XtraEditors.LabelControl lblPageTitle;
@@ -912,5 +1164,9 @@
         private DevExpress.XtraGrid.Views.Grid.GridView gridView2;
         private DevExpress.XtraEditors.SimpleButton btnIssueStock;
         private DevExpress.XtraEditors.SimpleButton btnReceiveStock;
+        private DevExpress.XtraEditors.SimpleButton btnDeleteContact;
+        private DevExpress.XtraEditors.SimpleButton btnSaveContact;
+        private DevExpress.XtraGrid.GridControl grdContacts;
+        private DevExpress.XtraGrid.Views.Grid.GridView gridView3;
     }
 }
