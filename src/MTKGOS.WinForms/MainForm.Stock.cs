@@ -20,6 +20,12 @@ public partial class MainForm
     private IReadOnlyList<StockMovementRow> _stockRows = [];
     private bool _rebindingStock;
 
+    private void grdStockMovements_Click(object? sender, EventArgs e)
+    {
+        // Designer'da kalmış Click bağlantısını destekler. Geçmiş tablosuna
+        // tıklamak stok değiştirmez; giriş ve çıkış işlemleri düğmelerden yapılır.
+    }
+
     private void InitializeStock()
     {
         var button = FindControl<SimpleButton>("btnStockMovements");
