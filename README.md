@@ -4,7 +4,7 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 
 ## Durum
 
-Öğrenci Windows'ta DevExpress ana formunu, parça kataloğunu, stok, müşteri/tedarikçi ve çok satırlı satış ekranlarını tasarladı ve temel görevleri tamamladığını bildirdi. Gerçek liste, 400 TL sepet/satış detayı ve stok uyarısı görüntüleri doğrulama kaydındadır. Araç modeli ve motor/yıl aralığıyla parça uyumluluğunun kodları, migration'ı ve UI bağlantıları hazır; 4. gün rehberine göre Designer kontrolleri ve canlı kabul denemeleri öğrenci tarafından yapılacak. Canlı AI entegrasyonu, rapor ve son teslim kontrolleri henüz tamamlanmadı. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
+Öğrenci Windows'ta DevExpress ana formunu, parça kataloğunu, stok, müşteri/tedarikçi ve çok satırlı satış ekranlarını tasarladı ve temel akışları doğruladığını bildirdi. Gerçek liste, 400 TL sepet/satış detayı ve stok uyarısı görüntüleri doğrulama kaydındadır. Araç modeli ve motor/yıl aralığıyla parça uyumluluğunun kodları, migration'ı ve UI bağlantıları hazır; Designer ekranı ve canlı kabul denemeleri henüz tamamlanmadı. Canlı AI entegrasyonu, rapor ve son teslim kontrolleri henüz tamamlanmadı. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
 
 ## Teknolojiler
 
@@ -19,7 +19,6 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 2. Depoyu klonla veya mevcut depoda kendi tasarımını commit ettikten sonra Git → Pull yap.
 3. MTKGOS.sln dosyasını aç; NuGet paketlerinin yüklenmesini bekle.
 4. MTKGOS.WinForms → Set as Startup Project → F5.
-5. Mevcut tasarımları koru. Yeni klonda ilgili günlerin rehberlerindeki kontrolleri Designer ile ekle; güncel görev [4. gün araç uyumluluğu](docs/09-dorduncu-gun-arac-uyumlulugu.md). Kontrol adları kodun beklediği adlarla aynı olmalı. Hazır iş kodunu tekrar yapıştırma.
 
 Veritabanı `%LOCALAPPDATA%\MTKGOS\mtkgos.db` yolunda oluşur. İlk katalog yüklemesi migration'ı uygular ve dört kategori ekler. Parçalar başlangıçta boş olabilir. UI tasarımı tamamlanmadan katalog düğmesi eksik kontrolleri bildirebilir. Anahtar veya sunucu bağlantı dizesi girilmesi gerekmez.
 
@@ -40,14 +39,14 @@ Hazırlık doğrulaması: **9/9 alan modeli ve 40/40 SQLite senaryosu başarıl�
 ## Belgeler
 
 - [Föy gereksinimleri ve kabul ölçütleri](docs/01-gereksinimler.md)
-- [Beş günlük kapsam ve mimari planı](docs/02-plan-ve-mimari.md)
-- [Tasarım ölçüleri ve ilk Designer adımı](docs/03-tasarim-rehberi.md)
-- [Kod açıklamaları, rapor ve sunum hazırlığı](docs/04-ogrenme-ve-sunum.md)
-- [İkinci gün: nereye tıklayacağın, kontrol ölçüleri, CRUD denemeleri ve nedenleri](docs/05-ikinci-gun-adim-adim.md)
-- [Stok hareketleri: toplu tasarım görevleri ve 10 giriş / 3 çıkış denemesi](docs/06-stok-hareketleri-adim-adim.md)
+- [Proje kapsamı ve mimari](docs/02-plan-ve-mimari.md)
+- [Ana ekran tasarım özellikleri](docs/03-tasarim-rehberi.md)
+- [Sınıf yapısı, OOP ve rapor kapsamı](docs/04-ogrenme-ve-sunum.md)
+- [Parça kataloğu: teknik tasarım ve doğrulama](docs/05-ikinci-gun-adim-adim.md)
+- [Stok hareketleri: teknik tasarım ve doğrulama](docs/06-stok-hareketleri-adim-adim.md)
 - [Gerçek katalog ekran görüntüleri ve doğrulama kaydı](docs/07-dogrulama-kaydi.md)
-- [Müşteri/tedarikçi ve satış: toplu tasarım görevleri, ölçüler ve kabul denemeleri](docs/08-musteri-tedarikci-ve-satis-gorevleri.md)
-- [4. gün: araç uyumluluğu; bütün tıklamalar, kontrol tabloları, denemeler ve föy uyumu](docs/09-dorduncu-gun-arac-uyumlulugu.md)
+- [Müşteri, tedarikçi ve satış: teknik tasarım](docs/08-musteri-tedarikci-ve-satis-gorevleri.md)
+- [Araç modelleri ve uyumluluk: teknik tasarım](docs/09-dorduncu-gun-arac-uyumlulugu.md)
 
 ## Şimdiki veri modeli
 

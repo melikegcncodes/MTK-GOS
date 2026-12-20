@@ -1,6 +1,6 @@
-# Ana ekranı Toolbox ve Properties ile hazırlama
+# Ana ekran tasarım özellikleri
 
-Bu belge hedef yerleşimdir. Görsel kavramsal referanstır; kesin ölçüler bu tablodur. Henüz çalışan DevExpress ekranının görüntüsü değildir. Ölçüler 100% ekran ölçeklendirmesinde, 1360 × 840 istemci alanına göredir. Daha küçük ekran için pencereyi büyüt; Windows DPI ayarını değiştirmeden önce hangi ölçekte çalıştığını kaydet. İlk turda sadece ana formun iskeletini yapacağız.
+Bu belge hedef yerleşimdir. Görsel kavramsal referanstır; kesin ölçüler bu tablodur. Henüz çalışan DevExpress ekranının görüntüsü değildir. Ölçüler 100% ekran ölçeklendirmesinde, 1360 × 840 istemci alanına göredir.
 
 ![Ana ekran tasarım referansı](design/ana-ekran-referans.png)
 
@@ -8,7 +8,7 @@ Bu belge hedef yerleşimdir. Görsel kavramsal referanstır; kesin ölçüler bu
 
 - `(Name)`: Kodun kontrolü bulduğu ad; örneğin pnlNavigation. `Text` ise kullanıcıya görünen yazıdır.
 - `ClientSize`: Başlık çubuğu/kenarlık hariç formun iç alanı. `Size`: Kontrolün genişlik ve yüksekliği, piksel.
-- `Location`: İçinde bulunduğu üst kontrolün sol üst köşesine göre X ve Y. Form koordinatı ile panel içi koordinatı karıştırma.
+- `Location`: İçinde bulunduğu üst kontrolün sol üst köşesine göre X ve Y.
 - `Font`: Yazı tipi, punto ve kalınlık. DevExpress'te çoğunlukla `Appearance.Font` altındadır; gerekirse `Appearance.Options.UseFont = True`.
 - `BackColor` / `ForeColor`: Zemin / yazı rengi. DevExpress'te Appearance altında olabilir ve skin bazı renkleri yönetebilir.
 - `Dock`: Kontrolün üst öğenin bir kenarına yerleşip alanı takip etmesi. Dock kullanılan eksende Location/Size yerine yerleşim sistemi belirleyicidir.
@@ -18,9 +18,7 @@ Bu belge hedef yerleşimdir. Görsel kavramsal referanstır; kesin ölçüler bu
 
 ## 1. Proje ve form
 
-Windows'ta Visual Studio 2026 → Create a new project → DevExpress WinForms proje şablonu. Şablon ismi sürüme göre değişebilir; form tabanı `XtraForm` olmalı. Depodaki mevcut solution'a `MTKGOS.WinForms` adlı proje olarak, `src/MTKGOS.WinForms` altına eklenecek. DevExpress sürümünü görmeden özel paket veya feed adresi paylaşma. .NET 10 için DevExpress 25.2 veya sonrası uyumluluğu resmi tablodan doğrulanmalı.
-
-Form dosya adı `MainForm.cs`. Solution Explorer → form → View Designer. Properties F4; Toolbox Ctrl+Alt+X. C# iş kodları ilerleyen adımlarda `MainForm.cs` ve servis sınıflarına yazılacak; Designer'ın ürettiği `InitializeComponent` içine yapıştırılmayacak.
+Proje: `src/MTKGOS.WinForms`. Ana form: `MainForm.cs`; taban sınıfı DevExpress `XtraForm`. İş akışı kodu partial sınıf dosyalarında, kontrol yerleşimi Designer dosyasındadır.
 
 | Form özelliği | Değer |
 | --- | --- |
@@ -33,9 +31,9 @@ Form dosya adı `MainForm.cs`. Solution Explorer → form → View Designer. Pro
 | AutoScaleMode | Font |
 | WindowState | Normal |
 
-## 2. İlk turda ekleyeceğin kontroller
+## Ana yerleşim kontrolleri
 
-İlk üç kontrolü forma sürükle. Dock ve ekleme sırasına göre Fill alanını Document Outline ile kontrol et.
+Dock sırası, Fill alanının diğer panellerden sonra kalan alanı kullanmasını belirler.
 
 | Toolbox kontrolü | (Name) | Üst öğe | Properties |
 | --- | --- | --- | --- |
@@ -48,13 +46,13 @@ Form dosya adı `MainForm.cs`. Solution Explorer → form → View Designer. Pro
 | LabelControl | lblPageTitle | pnlHeader | Location=24;22; Text=Genel Bakış; Font=Segoe UI 18 Bold |
 | LabelControl | lblWorkspace | pnlHeader | Location=690;26; Text=Demo çalışma alanı; Font=Segoe UI 10 |
 
-AccordionControl smart tag → element düzenleyicisi ile bir grup ve şu Item türündeki öğeleri ekle: Genel Bakış, Parça Kataloğu, Araç Uyumluluğu, Stok Hareketleri, Satışlar, Müşteriler, Tedarikçiler, Yapay Zekâ Asistanı. Menü tıklama olayları sonraki adımda bağlanacak; ilk turda görünüş yeterli.
+Menü başlıkları: Genel Bakış, Parça Kataloğu, Araç Uyumluluğu, Stok Hareketleri, Satışlar, Müşteriler, Tedarikçiler, Yapay Zekâ Asistanı.
 
 18 Aralık düzeltmesi: Mevcut arayüz açık renkli gezinme alanı ve SimpleButton menüsü kullanıyor. Başlıkların üstünü kapatan, kullanılmayan `panelControl2` kaldırıldı; yazılar açık zemin için siyah yapıldı. İleride lacivert zemin uygulanırsa başlık rengi beyaz, alt açıklama açık renk yapılmalı. `lblBrand` ve `lblTagline`, doğrudan `pnlNavigation` altında kalmalı; üstlerine boş panel eklenmemeli.
 
-## 3. İç alan hedefi (ikinci tasarım turu)
+## İç alan yerleşimi
 
-Aşağıdaki Location değerlerinin tamamı `pnlContent` içindir; panel formda (220,72) noktasında başlar. Kontrolün pnlContent içine düştüğünü Document Outline ile kontrol et.
+Aşağıdaki Location değerlerinin tamamı `pnlContent` içindir; panel formda (220,72) noktasında başlar.
 
 | Kontrol / ad | Location | Size | Yazı |
 | --- | --- | --- | --- |
@@ -70,7 +68,7 @@ Aşağıdaki Location değerlerinin tamamı `pnlContent` içindir; panel formda 
 
 Kart içindeki başlık LabelControl: Location=16;16, Font=Segoe UI 10. Değer LabelControl: Location=16;44, Font=Segoe UI 25 Bold. Görseldeki sayılar temsili; gerçek değerler DB'den gelecek. İç kart kontrolleri için Location karta göredir.
 
-`pnlAi` içinde LabelControl `lblAiTitle`: Location=20;20, Text=Stok Asistanı, Font=Segoe UI 15 Bold. MemoEdit `memoAiResponse`: Location=20;64, Size=280;380, Properties.ReadOnly=True. SimpleButton `btnAnalyzeStock`: Location=20;464, Size=280;40, Text=Stokları Yorumla. MemoEdit için WordWrap ve çok satır görünümünü açık tut.
+`pnlAi` içinde LabelControl `lblAiTitle`: Location=20;20, Text=Stok Asistanı, Font=Segoe UI 15 Bold. MemoEdit `memoAiResponse`: Location=20;64, Size=280;380, Properties.ReadOnly=True. SimpleButton `btnAnalyzeStock`: Location=20;464, Size=280;40, Text=Stokları Yorumla. MemoEdit çok satırlı ve WordWrap etkin görünüm kullanır.
 
 GridView: OptionsBehavior.Editable=False; OptionsView.ShowGroupPanel=False; satır seçimi açık. CRUD düzenleme ayrı formda yapılacak. Sonradan genişleyen pencere için GridControl Anchor=Top,Bottom,Left,Right; pnlAi Anchor=Top,Bottom,Right. Sabit koordinatlarla başlayan yerleşim, küçük ekran desteği gerektiğinde LayoutControl ile düzenlenecek.
 

@@ -13,5 +13,5 @@ kopyaların SHA-256 özeti kaynaklarla doğrulandı.
 | `05-yetersiz-stok-uyarisi.png` | Son kayıt sırasında DEMO-B için mevcut 0 / istenen 1 uyarısı | Mevcut |
 
 Kaynak saatleri sırasıyla 00:32:36, 00:32:51, 00:36:07, 00:33:17 ve 00:34:41'dir.
-Gözlenen sonuçlar, yanlış alandaki deneme verisinin düzeltme adımı ve görüntülerin
+Gözlenen sonuçlar, yanlış alandaki deneme verisi ve görüntülerin
 kanıtlayamadığı davranışlar [doğrulama kaydında](../../07-dogrulama-kaydi.md) açıklanır.

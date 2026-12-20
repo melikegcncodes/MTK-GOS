@@ -18,7 +18,7 @@ Görüntü, mevcut FLT-001 koduyla yeni kayıt ekleme denemesinde anlamlı uyar�
 
 ## Stok hareketleri — 18 Aralık 2026
 
-Öğrenci stok görevlerini tamamladığını bildirdi. Gerçek görüntülerde katalogdaki stok 7 ve mevcut 7 iken 8 çıkış isteğinin reddedilmesi görülür. 10 giriş / 3 çıkışın bütün adımları tek bir görüntüden çıkarılamaz; kalan stok ve uyarı doğrudan gözlenebilir.
+Stok modülü denemelerinin tamamlandığı öğrenci tarafından bildirildi. Gerçek görüntülerde katalogdaki stok 7 ve mevcut 7 iken 8 çıkış isteğinin reddedilmesi görülür. 10 giriş / 3 çıkışın bütün adımları tek bir görüntüden çıkarılamaz; kalan stok ve uyarı doğrudan gözlenebilir.
 
 ![Genel bakışın stok denemesi sonrası hali](screenshots/stok-genel-bakis.png)
 
@@ -36,7 +36,7 @@ Görüntü, mevcut FLT-001 koduyla yeni kayıt ekleme denemesinde anlamlı uyar�
 
 ![T001 / Demo Tedarikçi kaydı](screenshots/satis-ve-kayitlar/02-tedarikci-listesi.png)
 
-Müşteri görüntüsünde `demo@example.test` Telefon alanına yazılmış, E-posta alanı boştur. Bu deneme verisi sonraki düzenlemede e-posta alanına taşınmalıdır: Müşteriler → M001 satırı → sağdaki Telefon'u boşalt → E-posta'ya `demo@example.test` yaz → Güncelle. Mevcut görüntü e-posta doğrulamasının geçtiğini göstermez. Listeler ekleme ve görüntülemeyi gösterir; bütün CRUD/yeniden açma sonuçları öğrencinin bildirimine dayanır.
+Müşteri görüntüsünde `demo@example.test` Telefon alanına yazılmış, E-posta alanı boştur. Mevcut görüntü e-posta doğrulamasının geçtiğini göstermez. Listeler ekleme ve görüntülemeyi gösterir; bütün CRUD/yeniden açma sonuçları öğrencinin bildirimine dayanır.
 
 ### İki satırlı sepet
 
@@ -56,9 +56,9 @@ Görüntüde iki farklı parça, satır toplamları 300 ve 100 TL, genel toplam 
 
 Gerçek uyarı: “DEMO-B: Yetersiz stok. Mevcut: 0, istenen: 1.” Arkada iki satırlı 170 TL'lik yeni deneme sepeti ve geçmişteki 400 TL satış görünür. Görüntü son kayıt sırasında anlamlı uyarı gösterildiğini kanıtlar; DB'nin bütün alanlarında kısmi değişiklik olmadığını tek başına kanıtlamaz. Bu özellik otomatik SQLite transaction senaryolarıyla ayrıca doğrulandı.
 
-3. günün temel müşteri/tedarikçi ve satış akışı, öğrencinin denemeleri ve bu kanıtlarla tamamlandı. Yanlış alandaki e-posta deneme verisi düzeltilecektir. Yeni araç uyumluluğu için henüz canlı Windows ekran görüntüsü yoktur.
+Temel müşteri/tedarikçi ve satış akışı, öğrencinin denemeleri ve bu kanıtlarla tamamlandı. Yeni araç uyumluluğu için henüz canlı Windows ekran görüntüsü yoktur.
 
-## 4. gün kod doğrulaması
+## Araç uyumluluğu kod doğrulaması
 
 - Alan modeli: 9/9 senaryo geçti.
 - Gerçek geçici SQLite: 40/40 senaryo geçti; önceki 26 senaryo da korunuyor.
@@ -67,4 +67,4 @@ Gerçek uyarı: “DEMO-B: Yetersiz stok. Mevcut: 0, istenen: 1.” Arkada iki s
 - `dotnet ef migrations has-pending-model-changes`: model ile migration arasında bekleyen fark yok.
 - Mac üzerinde Windows hedefli WinForms derlemesi: 0 hata, iki DevExpress değerlendirme/lisans uyarısı.
 
-Bu testler öğrencinin çalışan SQLite dosyası yerine geçici dosyalarda yapıldı. Yeni Designer ekranının kabul denemeleri [4. gün rehberinde](09-dorduncu-gun-arac-uyumlulugu.md); henüz geçmiş sayılmıyor. Canlı AI, rapor ve teslim kontrolü de bekliyor.
+Bu testler öğrencinin çalışan SQLite dosyası yerine geçici dosyalarda yapıldı. Yeni Designer ekranının kabul ölçütleri [araç uyumluluğu teknik belgesinde](09-dorduncu-gun-arac-uyumlulugu.md); henüz geçmiş sayılmıyor. Canlı AI, rapor ve teslim kontrolü de bekliyor.

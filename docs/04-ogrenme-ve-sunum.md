@@ -1,14 +1,14 @@
-# Kodları anlama ve teslim hazırlığı
+# Sınıf yapısı, OOP ve rapor kapsamı
 
-## İlk kod dosyaları nereye yerleşecek?
+## Alan modeli dosyaları
 
-`src/MTKGOS.Domain` bir Class Library projesidir; form değildir. Entity.cs temel kimliği, Part.cs parça bilgisi ve stok kurallarını, StockMovement.cs hareket geçmişinin tek kaydını tanımlar. Exceptions/BusinessRuleException.cs kullanıcıya gösterilebilecek iş kuralı ihlalini temsil eder. Solution'a eklenmişlerdir; aynı kodu form içine tekrar yapıştırma.
+`src/MTKGOS.Domain` bir Class Library projesidir; form değildir. Entity.cs temel kimliği, Part.cs parça bilgisi ve stok kurallarını, StockMovement.cs hareket geçmişinin tek kaydını tanımlar. Exceptions/BusinessRuleException.cs kullanıcıya gösterilebilecek iş kuralı ihlalini temsil eder. Solution'a eklenmişlerdir.
 
 `tests/MTKGOS.Domain.Scenarios` arayüz gerektirmeyen doğrulama programıdır. Gerçek veritabanı testinin veya Windows UI demosunun yerine geçmez. Parça kodu, fiyat ve stok kurallarını sınar.
 
-## İlk aşamada açıklayabilmen gerekenler
+## OOP kavramları
 
-| Kavram | Örnek | Nasıl açıklarsın? |
+| Kavram | Örnek | Açıklama |
 | --- | --- | --- |
 | Sınıf/nesne | Part ve new Part(...) | Parçanın ortak özelliklerini sınıf, tek parçayı nesne temsil eder |
 | Kapsülleme | StockQuantity private set | Stok doğrudan değişmez; kurallı metotlardan geçer |
@@ -33,27 +33,4 @@ Interface'ler ve EF uygulamaları kullanımdadır; AI model sağlayıcısı hen�
 7. Karşılaşılan gerçek zorluklar ve çözümleri.
 8. Sonuç, GitHub bağlantısı ve kaynaklar.
 
-Geliştirmede kullanılan kod yardımını ve uygulama içi AI özelliğini ayrı ayrı açıkla. Hazır raporda yapılmamış test veya özellik varmış gibi yazma.
-
-## Önerilen canlı demo (hocanın süre sınırı verilmemiştir)
-
-1. Ana ekranı ve mimariyi kısa tanıt.
-2. Yeni bir parça ekle; kategori/araç uyumluluğunu göster.
-3. Hatalı fiyat veya boş kodla doğrulamayı göster.
-4. Stoğa 10 adet al, 3 adet sat; stokta 7 kaldığını göster.
-5. 8 adet satmayı dene; satışın ve stoğun değişmediğini göster.
-6. Uygulamayı yeniden aç; kayıtların korunduğunu göster.
-7. Kritik stok listesinden canlı AI önerisi al; modelin sadece öneri verdiğini açıkla.
-8. GitHub geçmişini, ER şemasını ve bir kapsülleme örneğini göster.
-
-Hazırlık soruları: Neden SQLite? Stok setter'ı neden private? Foreign key ne sağlar? Transaction neden gerekir? AI yanılırsa ne olur? Anahtar nerede saklanır? Formdan doğrudan SQL yazmak neden tercih edilmedi? Bunlar uyguladığımız adımlarla birlikte açıklanacak.
-
-## Son kontrol
-
-- Konu seçimi en fazla üç kişi sınırına uyuyor mu?
-- DevExpress trial teslim ve sunum gününde kullanılabilir mi?
-- Öğretmen özel depoya erişebiliyor mu?
-- Temiz Windows ortamında kurulum adımları denenmiş mi?
-- Repo, commit geçmişi, rapor ve demo aynı özellikleri anlatıyor mu?
-- Canlı AI bağlantısı çalışıyor mu, bağlantı hatası anlaşılır mı?
-- Kişisel veri ve gizli anahtarlar depodan uzak tutulmuş mu?
+Föy, geliştirmedeki kod yardımının ve uygulama içi AI özelliğinin raporda belirtilmesini gerektirir. Raporun özellik ve test bilgileri uygulamanın doğrulanmış durumuyla tutarlı olmalıdır.

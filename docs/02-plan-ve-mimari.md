@@ -1,4 +1,4 @@
-# Beş günlük uygulama planı
+# Proje kapsamı ve mimari
 
 ## Öncelikli özellikler
 
@@ -15,15 +15,6 @@
 | İlave özellikler | Barkod okuyucu, satın alma siparişi, iadeler, kullanıcı rolleri, birden fazla depo | Sonraki sürüm |
 
 Beş gün içinde tam ERP hedeflenmez. Temel akış tamamlanmadan ek modüllere geçilmez. Satış belgesi eğitim amaçlıdır; resmi e-fatura değildir.
-
-## Günlere göre sonuç — güncellenen sıra
-
-1. Gün: Gereksinimler, GitHub, Windows/DevExpress sürüm kontrolü, alan modeli, ana form tasarımı. Bitirme ölçütü: Windows'ta DevExpress form açılması; stok kurallarının doğrulanması.
-2. Gün: EF Core/SQLite, migration, sentetik kategori seed'i, parça CRUD ve arama. Bitirme ölçütü: kapatıp açınca kayıt korunur; benzersiz kod ve kategori doğrulaması çalışır. Araç uyumluluğu öğrencinin güncel isteğiyle 4. güne ayrıldı.
-3. Gün: Müşteri/tedarikçi, stok hareketleri, çok satırlı satış. Bitirme ölçütü: yetersiz stoklu sepet tamamen reddedilir; hiçbir kısmi stok düşüşü oluşmaz.
-4. Gün: Araç modeli CRUD; motor/yıl aralığıyla parça ilişkisi; araç/yıl/arama filtresi; çakışma, ilişkili silme ve kalıcılık. Kod ve DB testleri hazır; öğrenci Designer ve canlı kabul denemelerini yapacak. Ayrıntılar: [4. gün rehberi](09-dorduncu-gun-arac-uyumlulugu.md).
-5. Gün / sonraki paket: Canlı AI çağrısı, zaman aşımı/iptal/hata yönetimi ve stok değerlendirmesi. Bitirme ölçütü: gerçek yanıt gösterilir; internet yokken açıklayıcı mesaj çıkar.
-Teslim aşaması: Temiz kurulum denemesi, hata düzeltmeleri, sekiz başlıklı rapor, ekran görüntüleri, demo provası ve hoca erişimi. İlk beş günlük planın sırası güncellendi; teslim işleri AI gününe sığmazsa ayrıca zaman ayrılacak. Son aşamada yeni büyük modül eklenmez.
 
 ## Mimari
 
