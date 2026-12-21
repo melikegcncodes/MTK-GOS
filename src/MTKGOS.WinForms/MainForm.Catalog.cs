@@ -284,7 +284,6 @@ public partial class MainForm
             {
                 UseWaitCursor = false;
                 SetDataPagesEnabled(true);
-                UpdateFeatureActions();
             }
         }
     }

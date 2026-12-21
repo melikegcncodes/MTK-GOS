@@ -1,13 +1,9 @@
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using DevExpress.XtraGrid;
-using DevExpress.XtraGrid.Views.Grid;
-using System.IO;
 using MTKGOS.Application.Appearance;
 using MTKGOS.Infrastructure.Appearance;
 using MTKGOS.WinForms.Appearance;
-using MTKGOS.WinForms.Export;
 
 namespace MTKGOS.WinForms;
 
@@ -15,175 +11,102 @@ public partial class MainForm
 {
     private readonly AppearanceStore _appearanceStore;
     private AppAppearance _appearance = new();
-    private SimpleButton? _excelButton, _pdfButton;
-    private PictureEdit? _brandLogo;
-    private bool _userFeaturesReady;
-    private Font? _brandFont;
+    private SimpleButton? _themeButton;
+    private PanelControl? _themeActions;
+    private bool _userFeaturesReady, _arrangingTheme;
 
-    private void InitializeUserFeatures()
-    {
-        // Designer'da dosya açılmaz veya dinamik kontrol oluşturulmaz.
-        Shown += (_, _) => SetupUserFeatures();
-        FormClosed += (_, _) => { var image = _brandLogo?.Image; if (_brandLogo is not null) _brandLogo.Image = null; image?.Dispose(); _brandFont?.Dispose(); };
-    }
+    private void InitializeUserFeatures() => Shown += (_, _) => SetupUserFeatures();
 
     internal void SetupUserFeatures()
     {
         if (_userFeaturesReady) return;
         _userFeaturesReady = true;
-        var header = FindControl<PanelControl>("pnlHeader");
-        if (header is null) return;
-        var scale = FindControl<PanelControl>("pnlNavigation")?.Width / 220f ?? 1f;
-        Rectangle Scaled(int x, int y, int width, int height) => Rectangle.Round(new RectangleF(x * scale, y * scale, width * scale, height * scale));
-        var actions = new PanelControl { Name = "pnlHeaderActions", Dock = DockStyle.Right, Width = (int)(364 * scale), BorderStyle = BorderStyles.NoBorder };
-        header.Controls.Add(actions); actions.BringToFront();
-        var settingsButton = new SimpleButton { Name = "btnAppearance", Text = "Görünüm", Bounds = Scaled(8, 20, 110, 32) };
-        _excelButton = new SimpleButton { Name = "btnExportExcel", Text = "Excel'e Aktar", Bounds = Scaled(126, 20, 110, 32) };
-        _pdfButton = new SimpleButton { Name = "btnExportPdf", Text = "PDF'ye Aktar", Bounds = Scaled(244, 20, 110, 32) };
-        actions.Controls.AddRange([settingsButton, _excelButton, _pdfButton]);
-        if (FindControl<PanelControl>("pnlNavigation") is { } navigation)
-        {
-            _brandLogo = new PictureEdit { Name = "picApplicationLogo", Bounds = Scaled(12, 22, 48, 48), Visible = false };
-            _brandLogo.Properties.BorderStyle = BorderStyles.NoBorder;
-            _brandLogo.Properties.SizeMode = PictureSizeMode.Zoom;
-            _brandLogo.Properties.ShowMenu = false;
-            navigation.Controls.Add(_brandLogo); _brandLogo.BringToFront();
-        }
-        settingsButton.Click += (_, _) =>
+        if (FindControl<PanelControl>("pnlHeader") is not { } header) return;
+        _themeActions = new PanelControl { Name = "pnlThemeActions", Dock = DockStyle.Right, BorderStyle = BorderStyles.NoBorder };
+        _themeButton = new SimpleButton { Name = "btnTheme", Text = "Tema" };
+        _themeActions.Controls.Add(_themeButton);
+        header.Controls.Add(_themeActions); _themeActions.BringToFront();
+        // Ölçüler her yerleşimde gerçek istemci alanından hesaplanır. DPI ikinci kez çarpılmaz.
+        header.Layout += (_, _) => LayoutThemeActions();
+        _themeActions.SizeChanged += (_, _) => LayoutThemeActions();
+        _themeButton.FontChanged += (_, _) => LayoutThemeActions();
+        _themeButton.Click += (_, _) =>
         {
             using var dialog = new AppearanceDialog(_appearance, _appearanceStore);
-            if (dialog.ShowDialog(this) == DialogResult.OK && dialog.SavedSettings is { } saved) ApplyAppearance(saved);
+            if (dialog.ShowDialog(this) == DialogResult.OK && dialog.SavedSettings is { } saved) ApplyTheme(saved);
         };
-        _excelButton.Click += (_, _) => ExportVisibleGrid(pdf: false);
-        _pdfButton.Click += (_, _) => ExportVisibleGrid(pdf: true);
-        foreach (var grid in Descendants(this).OfType<GridControl>())
-            if (grid.MainView is GridView view)
-            { view.RowCountChanged += (_, _) => UpdateFeatureActions(); view.ColumnFilterChanged += (_, _) => UpdateFeatureActions(); }
         var loaded = _appearanceStore.Load();
-        ApplyAppearance(loaded.Settings);
-        UpdateFeatureActions();
-        if (loaded.Warning is not null) XtraMessageBox.Show(this, loaded.Warning, "Görünüm", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        ApplyTheme(loaded.Settings);
+        if (loaded.Warning is not null) XtraMessageBox.Show(this, loaded.Warning, "Tema", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    private void ApplyAppearance(AppAppearance settings)
+    internal void LayoutThemeActions()
+    {
+        if (_arrangingTheme || _themeButton is null || _themeActions?.Parent is not Control header) return;
+        _arrangingTheme = true;
+        try
+        {
+            var gap = Math.Max(6, _themeButton.Font.Height / 2);
+            var height = Math.Max(1, Math.Min(header.ClientSize.Height - 2 * gap, _themeButton.Font.Height * 2));
+            var width = Math.Max(80, TextRenderer.MeasureText(_themeButton.Text, _themeButton.Font).Width + 4 * gap);
+            _themeActions.Width = width + 2 * gap;
+            _themeButton.Bounds = new Rectangle(gap, Math.Max(0, (header.ClientSize.Height - height) / 2), width, height);
+            if (FindControl<LabelControl>("lblPageTitle") is { } title)
+            {
+                title.AutoSizeMode = LabelAutoSizeMode.None; title.AutoEllipsis = true;
+                var titleHeight = title.Font.Height + gap;
+                title.Bounds = new Rectangle(title.Left, Math.Max(0, (header.ClientSize.Height - titleHeight) / 2),
+                    Math.Max(1, header.ClientSize.Width - _themeActions.Width - title.Left - gap), titleHeight);
+            }
+        }
+        finally { _arrangingTheme = false; }
+    }
+
+    private void ApplyTheme(AppAppearance settings)
     {
         _appearance = settings;
+        var dark = settings.Theme == AppTheme.Dark;
         UserLookAndFeel.Default.SetSkinStyle(settings.Theme switch
         { AppTheme.Dark => "Office 2019 Black", AppTheme.Blue => "Office 2016 Colorful", _ => "Office 2019 Colorful" });
-        // Eski Designer'daki siyah metin/beyaz kart zorlamaları koyu temayı örtmesin.
         foreach (var control in Descendants(this))
         {
             if (control is LabelControl label) label.Appearance.Options.UseForeColor = false;
             if (control is PanelControl panel) panel.Appearance.Options.UseBackColor = false;
         }
-        Text = settings.ApplicationName + " · Araç Yedek Parça Yönetimi";
-        SetLabel("lblBrand", settings.ApplicationName);
-        SetLabel("lblTagline", settings.Tagline);
-        if (_brandLogo is { } picture)
+        var background = dark ? Color.FromArgb(27, 32, 39) : settings.Theme == AppTheme.Blue ? Color.FromArgb(235, 242, 251) : Color.FromArgb(245, 247, 250);
+        var sidebar = dark ? Color.FromArgb(35, 41, 50) : settings.Theme == AppTheme.Blue ? Color.FromArgb(222, 233, 248) : Color.FromArgb(235, 240, 246);
+        var card = dark ? Color.FromArgb(43, 51, 63) : Color.White;
+        var foreground = dark ? Color.FromArgb(232, 238, 246) : Color.FromArgb(28, 42, 60);
+        var accent = dark ? Color.FromArgb(96, 165, 250) : Color.FromArgb(37, 99, 235);
+        void PaintPanel(string name, Color color)
         {
-            var previous = picture.Image; picture.Image = null; previous?.Dispose();
-            if (settings.LogoFileName.Length > 0)
-                try { picture.Image = LogoImages.Load(_appearanceStore.LogoPath(settings.LogoFileName)); }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or OutOfMemoryException) { }
-            picture.Visible = picture.Image is not null;
+            if (FindControl<PanelControl>(name) is { } panel)
+            { panel.Appearance.BackColor = color; panel.Appearance.Options.UseBackColor = true; }
         }
-        if (FindControl<LabelControl>("lblBrand") is { } brand)
-        {
-            var scale = brand.Parent!.Width / 220f;
-            brand.Left = (int)((_brandLogo?.Visible == true ? 72 : 24) * scale);
-            brand.Width = brand.Parent.Width - brand.Left - (int)(12 * scale);
-            brand.AutoEllipsis = true;
-            brand.ToolTip = settings.ApplicationName;
-            var size = 20f;
-            while (size > 11)
-            {
-                using var font = new Font("Segoe UI", size, FontStyle.Bold);
-                if (TextRenderer.MeasureText(settings.ApplicationName, font).Width <= brand.Width) break;
-                size--;
-            }
-            var oldFont = _brandFont;
-            _brandFont = new Font("Segoe UI", size, FontStyle.Bold);
-            brand.Appearance.Font = _brandFont; brand.Appearance.Options.UseFont = true;
-            oldFont?.Dispose();
-        }
-        if (FindControl<LabelControl>("lblTagline") is { } tagline)
-        { tagline.AutoSizeMode = LabelAutoSizeMode.None; tagline.Size = new Size(tagline.Parent!.Width - tagline.Left - 12, 28); tagline.AutoEllipsis = true; }
-        var accent = Color.FromArgb(settings.AccentArgb);
-        foreach (var button in new[] { _excelButton, _pdfButton })
-            if (button is not null)
-            {
-                button.ButtonStyle = BorderStyles.Simple;
-                button.Appearance.BackColor = accent;
-                button.Appearance.ForeColor = accent.GetBrightness() > .6 ? Color.Black : Color.White;
-                button.Appearance.Options.UseBackColor = button.Appearance.Options.UseForeColor = true;
-            }
+        Appearance.BackColor = background; Appearance.Options.UseBackColor = true;
+        foreach (var name in new[] { "pnlHeader", "pnlContent", "pnlThemeActions" }) PaintPanel(name, background);
+        PaintPanel("pnlNavigation", sidebar);
+        foreach (var name in new[] { "pnlPartsMetric", "pnlCriticalMetric", "pnlSalesMetric", "pnlMovementMetric" }) PaintPanel(name, card);
+        foreach (var name in new[] { "lblBrand", "lblTagline", "lblPageTitle", "labelControl1", "lblCriticalCaption", "lblSalesCaption", "lblMovementCaption" })
+            if (FindControl<LabelControl>(name) is { } label)
+            { label.Appearance.ForeColor = foreground; label.Appearance.Options.UseForeColor = true; }
         foreach (var name in new[] { "lblPartsValue", "lblCriticalValue", "lblSalesValue", "lblMovementValue" })
-            if (FindControl<LabelControl>(name) is { } metric)
-            { metric.Appearance.ForeColor = accent; metric.Appearance.Options.UseForeColor = true; }
+            if (FindControl<LabelControl>(name) is { } value)
+            { value.Appearance.ForeColor = accent; value.Appearance.Options.UseForeColor = true; }
+        Text = "MTK-GOS · Araç Yedek Parça Yönetimi";
+        SetLabel("lblBrand", "MTK-GOS"); SetLabel("lblTagline", "YEDEK PARÇA YÖNETİMİ");
+        if (_themeButton is { } button)
+        {
+            button.ButtonStyle = BorderStyles.Simple;
+            button.Appearance.BackColor = Color.FromArgb(37, 99, 235); button.Appearance.ForeColor = Color.White;
+            button.Appearance.Options.UseBackColor = button.Appearance.Options.UseForeColor = true;
+        }
+        LayoutThemeActions();
     }
 
     private static IEnumerable<Control> Descendants(Control parent)
     {
         foreach (Control child in parent.Controls)
         { yield return child; foreach (var nested in Descendants(child)) yield return nested; }
-    }
-
-    private List<(GridControl Grid, string Caption)> VisibleExportGrids()
-    {
-        string Caption(string name) => name switch
-        {
-            "grdParts" => "Parça Kataloğu", "grdStockMovements" => "Stok Hareketleri",
-            "grdContacts" => FindControl<LabelControl>("lblPageTitle")?.Text ?? "Kayıtlar",
-            "grdCompatibility" => "Parça Araç Uyumluluğu", "grdVehicles" => "Araç Modelleri",
-            "grdSaleCart" => "Satış Sepeti", "grdSalesHistory" => "Satış Geçmişi", "grdAiStock" => "Kritik Stok",
-            _ => name
-        };
-        return Descendants(this).OfType<GridControl>().Where(x => x.Visible && x.MainView is GridView)
-            .Select(x => (x, Caption(x.Name))).ToList();
-    }
-
-    private void UpdateFeatureActions()
-    {
-        var enabled = !_catalogBusy && VisibleExportGrids().Any(x => ((GridView)x.Grid.MainView).DataRowCount > 0);
-        if (_excelButton is not null) _excelButton.Enabled = enabled;
-        if (_pdfButton is not null) _pdfButton.Enabled = enabled;
-    }
-
-    private void ExportVisibleGrid(bool pdf)
-    {
-        if (_catalogBusy) return;
-        var targets = VisibleExportGrids().Where(x => ((GridView)x.Grid.MainView).DataRowCount > 0).ToList();
-        if (targets.Count == 0)
-        { XtraMessageBox.Show(this, "Açık tabloda dışa aktarılacak kayıt yok.", "Dışa aktarım"); return; }
-        var selected = 0;
-        if (targets.Count > 1)
-        {
-            using var picker = new XtraForm { Text = "Dışa aktarılacak tablo", ClientSize = new Size(430, 115),
-                FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, StartPosition = FormStartPosition.CenterParent };
-            var list = new ComboBoxEdit { Bounds = new Rectangle(16, 16, 398, 30) };
-            list.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
-            list.Properties.Items.AddRange(targets.Select(x => (object)x.Caption).ToArray()); list.SelectedIndex = 0;
-            var ok = new SimpleButton { Text = "Devam", Bounds = new Rectangle(304, 65, 110, 32), DialogResult = DialogResult.OK };
-            picker.Controls.AddRange([list, ok]); picker.AcceptButton = ok;
-            picker.AutoScaleDimensions = new SizeF(96, 96); picker.AutoScaleMode = AutoScaleMode.Dpi;
-            if (picker.ShowDialog(this) != DialogResult.OK) return;
-            selected = list.SelectedIndex;
-        }
-        var target = targets[selected];
-        var ext = pdf ? "pdf" : "xlsx";
-        using var save = new SaveFileDialog { Title = target.Caption + " dışa aktar", Filter = pdf ? "PDF belgesi|*.pdf" : "Excel çalışma kitabı|*.xlsx",
-            DefaultExt = ext, AddExtension = true, OverwritePrompt = true, CheckPathExists = true,
-            FileName = target.Caption + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "." + ext };
-        if (save.ShowDialog(this) != DialogResult.OK) return;
-        try
-        {
-            UseWaitCursor = true;
-            GridExportService.Export(target.Grid, target.Caption, _appearance.ApplicationName, save.FileName, pdf);
-            XtraMessageBox.Show(this, "Dosya kaydedildi:\n" + save.FileName, "Dışa aktarım", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-        catch (ArgumentException ex) { XtraMessageBox.Show(this, ex.Message, "Dışa aktarım", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
-        catch (Exception)
-        { XtraMessageBox.Show(this, "Dosya kaydedilemedi. Hedef dosya başka programda açıksa kapatıp yazma izni olan bir klasörde yeniden deneyiniz.", "Dışa aktarım", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
-        finally { UseWaitCursor = false; }
     }
 }
