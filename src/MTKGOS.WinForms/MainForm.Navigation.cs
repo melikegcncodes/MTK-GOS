@@ -16,6 +16,7 @@ public partial class MainForm
         }
         page?.BringToFront();
         SetLabel("lblPageTitle", title);
+        UpdateFeatureActions();
     }
     private void SetDataPagesEnabled(bool enabled)
     {
