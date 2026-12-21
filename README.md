@@ -4,14 +4,14 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 
 ## Durum
 
-Öğrenci Windows'ta DevExpress ana formunu, parça kataloğunu, stok, müşteri/tedarikçi ve çok satırlı satış ekranlarını tasarladı ve temel akışları doğruladığını bildirdi. Gerçek liste, 400 TL sepet/satış detayı ve stok uyarısı görüntüleri doğrulama kaydındadır. Araç uyumluluğunun Designer ekranı tamamlandı: 21 gerekli kontrol, panel hiyerarşisi ve Dock sırası doğrulandı. Windows veritabanı kopyasında 3 araç/3 ilişki ve eski satış kayıtları görüldü; bütün canlı UI kabul senaryoları henüz bağımsız olarak gözlenmedi. OpenAI stok asistanının HTTP kodu ve ekran bağlantıları hazır; AI tasarımı, gerçek model yanıtı, rapor ve teslim kontrolleri bekliyor. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
+DevExpress ana formu, katalog, stok, müşteri/tedarikçi, çok satırlı satış, araç uyumluluğu ve AI stok asistanı ekranları hazırdır. Öğrenci temel iş akışlarını, gerçek AI yanıtını ve bağlantı hatasını denediğini bildirdi; katalog/satış görüntüleri doğrulama kaydındadır. Araç uyumluluğunun 21 kontrolü, panel hiyerarşisi ve Dock sırası doğrulandı; bütün canlı UI kabul senaryoları bağımsız olarak gözlenmiş sayılmaz. Tema/renk, uygulama adı/logo ve Excel/PDF dışa aktarma eklendi. Raporun bu yeni özelliklere göre son güncellemesi ve teslim kontrolleri ayrıca yapılmalıdır. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
 
 ## Teknolojiler
 
 - Hedef: Windows, Visual Studio 2026, C#, WinForms ve DevExpress.
 - .NET 10; DevExpress WinForms 26.1.7 (kurulu 26.1 serisiyle derlendi).
 - Veri erişimi: Entity Framework Core 10.0.16 ve SQLite.
-- Yapay zekâ bağlantısı: HttpClient ile OpenAI Responses API; ortamdan model seçimi, varsayılan gpt-6-luna. Canlı hesap/model erişimi henüz doğrulanmadı.
+- Yapay zekâ bağlantısı: HttpClient ile OpenAI Responses API; ortamdan model seçimi, varsayılan gpt-6-luna. Öğrenci canlı yanıt ve bağlantı kesintisi denemesini bildirdi.
 
 ## Windows'ta çalıştırma
 
@@ -34,7 +34,7 @@ dotnet run --project tests/MTKGOS.Infrastructure.Scenarios
 
 Bu komutlar alan modelini ve gerçek geçici SQLite dosyasıyla veri erişimini doğrular. Öğrencinin çalışma veritabanını değiştirmez. Formlar öğrenci tarafından Visual Studio Designer, Toolbox ve Properties ile tasarlanır; iş kodu ayrı dosyalarda tutulur.
 
-Hazırlık doğrulaması: **9/9 alan modeli, 40/40 SQLite ve 15/15 ağsız AI HTTP senaryosu başarılı.** Windows hedefli WinForms projesi Mac'te `dotnet build src/MTKGOS.WinForms -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; hazırlık makinesinde iki DevExpress değerlendirme/lisans uyarısı var. Kontroller arasında transaction arızası, çakışma, eski şemadan veri koruyarak yükseltme, çok satırlı satış, tekrar isteğinde çift kayıt oluşmaması, geçmiş satış fiyatı, araç CRUD, ilişki silme koruması, inclusive yıl filtresi ve eşzamanlı çakışan uyumluluğun DB tarafından reddedilmesi bulunur. Araç uyumluluğunun bütün canlı UI kabul denemeleri ve gerçek bulut yanıtıyla AI doğrulaması henüz gözlenmedi. HTTP senaryoları taklit yanıtlarla çalışır, gerçek API isteği veya harcama oluşturmaz. Öğrencinin önceki UI sonuçları kendi bildirimine ve sağladığı görüntülere dayanır.
+Hazırlık doğrulaması: **9/9 alan modeli, 40/40 SQLite ve 15/15 ağsız AI HTTP senaryosu başarılı.** Windows hedefli WinForms projesi Mac'te `dotnet build src/MTKGOS.WinForms -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; hazırlık makinesinde iki DevExpress değerlendirme/lisans uyarısı var. Kontroller arasında transaction arızası, çakışma, eski şemadan veri koruyarak yükseltme, çok satırlı satış, tekrar isteğinde çift kayıt oluşmaması, geçmiş satış fiyatı, araç CRUD, ilişki silme koruması, inclusive yıl filtresi ve eşzamanlı çakışan uyumluluğun DB tarafından reddedilmesi bulunur. Araç uyumluluğunun bütün canlı UI kabul denemeleri henüz bağımsız olarak gözlenmedi. Canlı AI yanıtı ve bağlantı kesintisi denemesi öğrencinin bildirimine ve sağladığı görüntülere dayanır. HTTP senaryoları taklit yanıtlarla çalışır, gerçek API isteği veya harcama oluşturmaz. Öğrencinin önceki UI sonuçları kendi bildirimine ve sağladığı görüntülere dayanır.
 
 ## Belgeler
 
@@ -49,11 +49,13 @@ Hazırlık doğrulaması: **9/9 alan modeli, 40/40 SQLite ve 15/15 ağsız AI HT
 - [Araç modelleri ve uyumluluk: teknik tasarım](docs/09-dorduncu-gun-arac-uyumlulugu.md)
 - [AI stok asistanı: yapılandırma, veri sınırları ve kontrol sözleşmesi](docs/10-yapay-zeka-stok-asistani.md)
 
+- [Görünüm tercihleri, logo ve Excel/PDF dışa aktarma](docs/11-gorunum-ve-disa-aktarma.md)
+
 ## Şimdiki veri modeli
 
 Categories → Parts → StockMovements; Customer → Sales → SaleLines ve Part → SaleLines ilişkileri vardır. BusinessContact temel sınıfından Customer/Supplier türetilir; EF tür ayrımıyla ortak Contacts tablosunda saklanır. Parts ve VehicleModels, motor ve ilk/son yıl içeren PartVehicleCompatibilities ile çoktan çoğa bağlanır. Aynı parça/araç/motorda çakışan yıl aralıkları servis ve DB trigger'ıyla reddedilir; bağlı araç/parça silinemez. Uyumluluk ilişkisini silmek kartları veya stoğu değiştirmez. Araç ve ilişki güncellemeleri Version ile korunur.
 
-Parça kodu benzersizdir; müşteri/tedarikçi kodu kendi türünde benzersizdir. Para C# tarafında decimal, SQLite'ta tam sayı kuruştur. Satış anındaki ad ve fiyat snapshot olarak saklanır. Satış başlığı, bütün satırlar, stok ve hareketler tek SaveChanges transaction'ında kaydedilir. Yetersiz bir satır bütün sepeti reddeder. RequestId tekrar isteğinde çift kayıt oluşmasını, Part.Version kayıt anındaki çakışmayı önler. Genel depo çıkışı satış geliri oluşturmaz. Geçmişi olan müşteri/parça silinemez. AI servis kodu yalnız stok anlık görüntüsünden öneri ister; stok/satış yazmaz. OPENAI_API_KEY kullanıcı ortam değişkeninde, MTKGOS_AI_MODEL model seçimi içindir; anahtar repoya eklenmez. AI canlı denemesi bekliyor. Tedarikçi kartları CRUD içindir, satın alma/cari hesap modülü yoktur.
+Parça kodu benzersizdir; müşteri/tedarikçi kodu kendi türünde benzersizdir. Para C# tarafında decimal, SQLite'ta tam sayı kuruştur. Satış anındaki ad ve fiyat snapshot olarak saklanır. Satış başlığı, bütün satırlar, stok ve hareketler tek SaveChanges transaction'ında kaydedilir. Yetersiz bir satır bütün sepeti reddeder. RequestId tekrar isteğinde çift kayıt oluşmasını, Part.Version kayıt anındaki çakışmayı önler. Genel depo çıkışı satış geliri oluşturmaz. Geçmişi olan müşteri/parça silinemez. AI servis kodu yalnız stok anlık görüntüsünden öneri ister; stok/satış yazmaz. OPENAI_API_KEY kullanıcı ortam değişkeninde, MTKGOS_AI_MODEL model seçimi içindir; anahtar repoya eklenmez. Öğrenci AI canlı yanıt ve bağlantı hatası denemelerini bildirdi. Tedarikçi kartları CRUD içindir, satın alma/cari hesap modülü yoktur.
 
 ## Sürüm kontrolü ve gizli bilgiler
 

@@ -80,9 +80,14 @@ internal static class Program
         {
             foreach (var pair in new[] { (AppTheme.Light, "Office 2019 Colorful"), (AppTheme.Dark, "Office 2019 Black"), (AppTheme.Blue, "Office 2016 Colorful") })
             {
+                Console.WriteLine("CHECK: tema " + pair.Item2);
                 Check(SkinManager.Default.Skins.Cast<SkinContainer>().Any(x => x.SkinName == pair.Item2));
                 store.Save(new AppAppearance { ApplicationName = "Melike Otomotiv", Theme = pair.Item1, LogoFileName = logo, AccentArgb = Color.Teal.ToArgb() });
-                using var form = new MainForm(store); form.SetupUserFeatures();
+                Console.WriteLine("CHECK: form oluşturuluyor");
+                using var form = new MainForm(store);
+                Console.WriteLine("CHECK: görünüm bağlanıyor");
+                form.SetupUserFeatures();
+                Console.WriteLine("CHECK: görünüm bağlandı");
                 Check(form.Text.StartsWith("Melike Otomotiv") && UserLookAndFeel.Default.ActiveSkinName == pair.Item2);
                 Check(form.Controls.Find("lblBrand", true).OfType<LabelControl>().Single().Text == "Melike Otomotiv");
                 Check(form.Controls.Find("picApplicationLogo", true).OfType<PictureEdit>().Single().Image is not null);
