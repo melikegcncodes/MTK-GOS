@@ -42,6 +42,14 @@
             pnlHeader = new DevExpress.XtraEditors.PanelControl();
             lblPageTitle = new DevExpress.XtraEditors.LabelControl();
             pnlContent = new DevExpress.XtraEditors.PanelControl();
+            pnlAiAssistant = new DevExpress.XtraEditors.PanelControl();
+            pnlAiOutput = new DevExpress.XtraEditors.PanelControl();
+            pnlAiData = new DevExpress.XtraEditors.PanelControl();
+            pnlAiToolbar = new DevExpress.XtraEditors.PanelControl();
+            lblAiStatus = new DevExpress.XtraEditors.LabelControl();
+            btnCancelAi = new DevExpress.XtraEditors.SimpleButton();
+            btnAskAi = new DevExpress.XtraEditors.SimpleButton();
+            btnRefreshAiData = new DevExpress.XtraEditors.SimpleButton();
             pnlCompatibility = new DevExpress.XtraEditors.PanelControl();
             pnlCompatibilityBody = new DevExpress.XtraEditors.PanelControl();
             grdCompatibility = new DevExpress.XtraGrid.GridControl();
@@ -181,28 +189,25 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            pnlAiAssistant = new DevExpress.XtraEditors.PanelControl();
-            pnlAiToolbar = new DevExpress.XtraEditors.PanelControl();
-            pnlAiData = new DevExpress.XtraEditors.PanelControl();
-            pnlAiOutput = new DevExpress.XtraEditors.PanelControl();
-            btnRefreshAiData = new DevExpress.XtraEditors.SimpleButton();
-            btnAskAi = new DevExpress.XtraEditors.SimpleButton();
-            btnCancelAi = new DevExpress.XtraEditors.SimpleButton();
-            lblAiStatus = new DevExpress.XtraEditors.LabelControl();
-            ((System.ComponentModel.ISupportInitialize)pnlAiAssistant).BeginInit();
-            pnlAiAssistant.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlAiToolbar).BeginInit();
-            pnlAiToolbar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlAiData).BeginInit();
-            pnlAiData.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pnlAiOutput).BeginInit();
-            pnlAiOutput.SuspendLayout();
+            lblAiDataTime = new DevExpress.XtraEditors.LabelControl();
+            grdAiStock = new DevExpress.XtraGrid.GridControl();
+            gridView8 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            lblAiOutputCaption = new DevExpress.XtraEditors.LabelControl();
+            memoAiResult = new DevExpress.XtraEditors.MemoEdit();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).BeginInit();
             pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiAssistant).BeginInit();
+            pnlAiAssistant.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiOutput).BeginInit();
+            pnlAiOutput.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiData).BeginInit();
+            pnlAiData.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiToolbar).BeginInit();
+            pnlAiToolbar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibility).BeginInit();
             pnlCompatibility.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityBody).BeginInit();
@@ -295,6 +300,9 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdAiStock).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)memoAiResult.Properties).BeginInit();
             SuspendLayout();
             // 
             // pnlNavigation
@@ -445,9 +453,9 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1246, 751);
             pnlContent.TabIndex = 3;
-            //
+            // 
             // pnlAiAssistant
-            //
+            // 
             pnlAiAssistant.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlAiAssistant.Controls.Add(pnlAiOutput);
             pnlAiAssistant.Controls.Add(pnlAiData);
@@ -457,9 +465,31 @@
             pnlAiAssistant.Name = "pnlAiAssistant";
             pnlAiAssistant.Size = new Size(1246, 751);
             pnlAiAssistant.TabIndex = 7;
-            //
+            // 
+            // pnlAiOutput
+            // 
+            pnlAiOutput.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAiOutput.Controls.Add(memoAiResult);
+            pnlAiOutput.Controls.Add(lblAiOutputCaption);
+            pnlAiOutput.Dock = DockStyle.Fill;
+            pnlAiOutput.Location = new Point(460, 64);
+            pnlAiOutput.Name = "pnlAiOutput";
+            pnlAiOutput.Size = new Size(786, 687);
+            pnlAiOutput.TabIndex = 0;
+            // 
+            // pnlAiData
+            // 
+            pnlAiData.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAiData.Controls.Add(grdAiStock);
+            pnlAiData.Controls.Add(lblAiDataTime);
+            pnlAiData.Dock = DockStyle.Left;
+            pnlAiData.Location = new Point(0, 64);
+            pnlAiData.Name = "pnlAiData";
+            pnlAiData.Size = new Size(460, 687);
+            pnlAiData.TabIndex = 1;
+            // 
             // pnlAiToolbar
-            //
+            // 
             pnlAiToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlAiToolbar.Controls.Add(lblAiStatus);
             pnlAiToolbar.Controls.Add(btnCancelAi);
@@ -470,52 +500,9 @@
             pnlAiToolbar.Name = "pnlAiToolbar";
             pnlAiToolbar.Size = new Size(1246, 64);
             pnlAiToolbar.TabIndex = 2;
-            //
-            // pnlAiData
-            //
-            pnlAiData.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlAiData.Dock = DockStyle.Left;
-            pnlAiData.Location = new Point(0, 64);
-            pnlAiData.Name = "pnlAiData";
-            pnlAiData.Size = new Size(460, 687);
-            pnlAiData.TabIndex = 1;
-            //
-            // pnlAiOutput
-            //
-            pnlAiOutput.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            pnlAiOutput.Dock = DockStyle.Fill;
-            pnlAiOutput.Location = new Point(460, 64);
-            pnlAiOutput.Name = "pnlAiOutput";
-            pnlAiOutput.Size = new Size(786, 687);
-            pnlAiOutput.TabIndex = 0;
-            //
-            // btnRefreshAiData
-            //
-            btnRefreshAiData.Location = new Point(16, 16);
-            btnRefreshAiData.Name = "btnRefreshAiData";
-            btnRefreshAiData.Size = new Size(144, 32);
-            btnRefreshAiData.TabIndex = 0;
-            btnRefreshAiData.Text = "Verileri Yenile";
-            //
-            // btnAskAi
-            //
-            btnAskAi.Location = new Point(176, 16);
-            btnAskAi.Name = "btnAskAi";
-            btnAskAi.Size = new Size(144, 32);
-            btnAskAi.TabIndex = 1;
-            btnAskAi.Text = "Öneri Al";
-            //
-            // btnCancelAi
-            //
-            btnCancelAi.Enabled = false;
-            btnCancelAi.Location = new Point(336, 16);
-            btnCancelAi.Name = "btnCancelAi";
-            btnCancelAi.Size = new Size(120, 32);
-            btnCancelAi.TabIndex = 2;
-            btnCancelAi.Text = "İptal";
-            //
+            // 
             // lblAiStatus
-            //
+            // 
             lblAiStatus.Appearance.Options.UseTextOptions = true;
             lblAiStatus.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             lblAiStatus.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
@@ -524,6 +511,31 @@
             lblAiStatus.Size = new Size(758, 48);
             lblAiStatus.TabIndex = 3;
             lblAiStatus.Text = "Hazır";
+            // 
+            // btnCancelAi
+            // 
+            btnCancelAi.Enabled = false;
+            btnCancelAi.Location = new Point(336, 16);
+            btnCancelAi.Name = "btnCancelAi";
+            btnCancelAi.Size = new Size(120, 32);
+            btnCancelAi.TabIndex = 2;
+            btnCancelAi.Text = "İptal";
+            // 
+            // btnAskAi
+            // 
+            btnAskAi.Location = new Point(176, 16);
+            btnAskAi.Name = "btnAskAi";
+            btnAskAi.Size = new Size(144, 32);
+            btnAskAi.TabIndex = 1;
+            btnAskAi.Text = "Öneri Al";
+            // 
+            // btnRefreshAiData
+            // 
+            btnRefreshAiData.Location = new Point(16, 16);
+            btnRefreshAiData.Name = "btnRefreshAiData";
+            btnRefreshAiData.Size = new Size(144, 32);
+            btnRefreshAiData.TabIndex = 0;
+            btnRefreshAiData.Text = "Verileri Yenile";
             // 
             // pnlCompatibility
             // 
@@ -1872,6 +1884,52 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
+            // lblAiDataTime
+            // 
+            lblAiDataTime.Appearance.Options.UseTextOptions = true;
+            lblAiDataTime.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblAiDataTime.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblAiDataTime.Dock = DockStyle.Top;
+            lblAiDataTime.Location = new Point(0, 0);
+            lblAiDataTime.Name = "lblAiDataTime";
+            lblAiDataTime.Size = new Size(460, 64);
+            lblAiDataTime.TabIndex = 0;
+            lblAiDataTime.Text = "Veri Zamanı";
+            // 
+            // grdAiStock
+            // 
+            grdAiStock.Dock = DockStyle.Fill;
+            grdAiStock.Location = new Point(0, 64);
+            grdAiStock.MainView = gridView8;
+            grdAiStock.Name = "grdAiStock";
+            grdAiStock.Size = new Size(460, 623);
+            grdAiStock.TabIndex = 1;
+            grdAiStock.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView8 });
+            // 
+            // gridView8
+            // 
+            gridView8.GridControl = grdAiStock;
+            gridView8.Name = "gridView8";
+            // 
+            // lblAiOutputCaption
+            // 
+            lblAiOutputCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblAiOutputCaption.Dock = DockStyle.Top;
+            lblAiOutputCaption.Location = new Point(0, 0);
+            lblAiOutputCaption.Name = "lblAiOutputCaption";
+            lblAiOutputCaption.Size = new Size(786, 44);
+            lblAiOutputCaption.TabIndex = 0;
+            lblAiOutputCaption.Text = "AI Önerisi — karar öncesi güncel stokları kontrol edin.";
+            // 
+            // memoAiResult
+            // 
+            memoAiResult.Dock = DockStyle.Fill;
+            memoAiResult.Location = new Point(0, 44);
+            memoAiResult.Name = "memoAiResult";
+            memoAiResult.Properties.ReadOnly = true;
+            memoAiResult.Size = new Size(786, 643);
+            memoAiResult.TabIndex = 1;
+            // 
             // MainForm
             // 
             Appearance.Options.UseFont = true;
@@ -1897,12 +1955,12 @@
             pnlContent.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlAiAssistant).EndInit();
             pnlAiAssistant.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlAiToolbar).EndInit();
-            pnlAiToolbar.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pnlAiData).EndInit();
-            pnlAiData.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlAiOutput).EndInit();
             pnlAiOutput.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlAiData).EndInit();
+            pnlAiData.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlAiToolbar).EndInit();
+            pnlAiToolbar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCompatibility).EndInit();
             pnlCompatibility.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityBody).EndInit();
@@ -1996,6 +2054,9 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grdAiStock).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView8).EndInit();
+            ((System.ComponentModel.ISupportInitialize)memoAiResult.Properties).EndInit();
             ResumeLayout(false);
         }
 
@@ -2162,5 +2223,10 @@
         private DevExpress.XtraEditors.SimpleButton btnAskAi;
         private DevExpress.XtraEditors.SimpleButton btnCancelAi;
         private DevExpress.XtraEditors.LabelControl lblAiStatus;
+        private DevExpress.XtraEditors.LabelControl lblAiDataTime;
+        private DevExpress.XtraGrid.GridControl grdAiStock;
+        private DevExpress.XtraGrid.Views.Grid.GridView gridView8;
+        private DevExpress.XtraEditors.LabelControl lblAiOutputCaption;
+        private DevExpress.XtraEditors.MemoEdit memoAiResult;
     }
 }
