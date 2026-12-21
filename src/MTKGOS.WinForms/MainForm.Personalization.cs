@@ -165,6 +165,7 @@ public partial class MainForm
             list.Properties.Items.AddRange(targets.Select(x => (object)x.Caption).ToArray()); list.SelectedIndex = 0;
             var ok = new SimpleButton { Text = "Devam", Bounds = new Rectangle(304, 65, 110, 32), DialogResult = DialogResult.OK };
             picker.Controls.AddRange([list, ok]); picker.AcceptButton = ok;
+            picker.AutoScaleDimensions = new SizeF(96, 96); picker.AutoScaleMode = AutoScaleMode.Dpi;
             if (picker.ShowDialog(this) != DialogResult.OK) return;
             selected = list.SelectedIndex;
         }

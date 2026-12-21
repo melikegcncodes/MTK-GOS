@@ -72,6 +72,8 @@ public sealed class AppearanceDialog : XtraForm
         defaults.Click += (_, _) => { Fill(new AppAppearance()); ClearLogo(); _message.Text = "Varsayılanlar seçildi. Uygulamak için Kaydet'e basınız."; };
         save.Click += (_, _) => Save();
         FormClosed += (_, _) => { var image = _preview.Image; _preview.Image = null; image?.Dispose(); };
+        AutoScaleDimensions = new SizeF(96, 96);
+        AutoScaleMode = AutoScaleMode.Dpi;
     }
 
     private void Fill(AppAppearance settings)

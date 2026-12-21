@@ -93,6 +93,11 @@ internal static class Program
                 Check(form.Controls.Find("picApplicationLogo", true).OfType<PictureEdit>().Single().Image is not null);
                 Check(form.Controls.Find("btnExportExcel", true).OfType<SimpleButton>().Single().Appearance.BackColor.ToArgb() == Color.Teal.ToArgb());
             }
+            using var dialog = new AppearanceDialog(store.Load().Settings, store);
+            dialog.CreateControl();
+            using var preview = new Bitmap(dialog.Width, dialog.Height);
+            dialog.DrawToBitmap(preview, new Rectangle(Point.Empty, preview.Size));
+            preview.Save(Path.Combine(folder, "appearance-dialog.png"), ImageFormat.Png);
         });
         using var host = new XtraForm { ClientSize = new Size(900, 400), Text = "Dışa aktarma doğrulaması" };
         using var grid = new GridControl { Dock = DockStyle.Fill, BindingContext = new BindingContext() };

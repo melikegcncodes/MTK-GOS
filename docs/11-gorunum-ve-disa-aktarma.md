@@ -22,6 +22,8 @@ Ad/tema/renk ve yönetilen logo adı doğrulanır. Ayarlar önce geçici dosyaya
 
 ## Doğrulama
 
+21 Aralık 2026: 12/12 Windows görünüm/dışa aktarma, 9/9 alan modeli, 40/40 SQLite ve 15/15 ağsız AI HTTP senaryosu geçti. Windows derlemesi 0 hata ile tamamlandı. Sentetik iki satırlı PDF sayfası render edilerek başlık, Türkçe karakterler, filtre sonucu ve sütunların sayfaya sığması da incelendi. DevExpress değerlendirme lisansı uyarısı PDF altında yer alır; uygulama bu lisans davranışını değiştirmez.
+
 Windows'ta `dotnet run --project tests/MTKGOS.WinForms.Scenarios` ayrı geçici klasörde görünüm ve çıktı senaryolarını çalıştırır. Çalışan kullanıcı veritabanını veya gerçek tercih dosyasını kullanmaz; gerçek API isteği göndermez. Senaryolar kalıcılık, bozuk ayarlar, hatalı girdiler, kaynak logo silindikten sonra kopya, eksik/büyük/bozuk resim, üç tema, form markası ve filtreli XLSX/PDF çıktısını kapsar. Sentetik tablodaki formül benzeri metin, sayısal fiyat, gizli kimlik ve filtre dışında kalan satır ayrıca kontrol edilir.
 
 Bu otomatik kontroller, öğrencinin kendi verileriyle tema ve çıktı dosyalarını açıp değerlendirmesinden ayrıdır. Yeni özelliklerin canlı kullanıcı ekran görüntüleri ayrıca arşivlenmelidir.
