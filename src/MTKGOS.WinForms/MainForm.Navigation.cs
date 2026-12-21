@@ -4,10 +4,11 @@ namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales", "pnlCompatibility"];
+    private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales", "pnlCompatibility", "pnlAiAssistant"];
 
     private void ShowDataPage(PanelControl? page, string title)
     {
+        CancelAiIfLeaving(page);
         foreach (var name in DataPageNames)
         {
             var panel = FindControl<PanelControl>(name);

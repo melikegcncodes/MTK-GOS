@@ -12,6 +12,7 @@ namespace MTKGOS.WinForms
             InitializeContacts();
             InitializeSales();
             InitializeCompatibility();
+            InitializeAi();
         }
     }
 }

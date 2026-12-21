@@ -109,7 +109,9 @@ finally
     if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true);
 }
 Console.WriteLine($"{passed}/{passed + failed} veritabanı senaryosu başarılı.");
-return failed == 0 ? 0 : 1;
+var advisorResults = await AdvisorScenarios.RunAsync();
+Console.WriteLine($"{advisorResults.Passed}/{advisorResults.Passed + advisorResults.Failed} AI HTTP senaryosu başarılı (gerçek API isteği gönderilmedi).");
+return failed == 0 && advisorResults.Failed == 0 ? 0 : 1;
 
 static void Check(bool condition)
 {
