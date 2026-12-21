@@ -1,6 +1,6 @@
 # Araç modelleri ve parça uyumluluğu: teknik tasarım
 
-Araç kartları marka/model bilgisini, uyumluluk ilişkileri parça/araç/motor ve yıl aralığını saklar. Domain, EF eşlemeleri, migration ve form olayları kodda bulunur. Mevcut stok ve satış verileri korunur. Yeni araç uyumluluğu ekranının canlı kabul denemeleri henüz doğrulanmış sayılmaz. Sentetik eşleştirmeler gerçek üretici uyumluluk kataloğu değildir.
+Araç kartları marka/model bilgisini, uyumluluk ilişkileri parça/araç/motor ve yıl aralığını saklar. Domain, EF eşlemeleri, migration ve form olayları kodda bulunur. Mevcut stok ve satış verileri korunur. Designer ekranındaki 21 gerekli kontrol, ebeveynler ve Dock sırası 21 Aralık 2026'da doğrulandı; kalıcı DB'de 3 araç ve 3 ilişki görüldü. Bütün canlı UI kabul senaryoları henüz bağımsız olarak gözlenmedi. Sentetik eşleştirmeler gerçek üretici uyumluluk kataloğu değildir.
 
 ## Proje gereksinimleri ve durum
 
@@ -12,7 +12,7 @@ Araç kartları marka/model bilgisini, uyumluluk ilişkileri parça/araç/motor 
 | CRUD ve birden fazla ilişkili tablo | Parça, müşteri/tedarikçi; stok/satış; araç ve uyumluluk | Uygulanıyor |
 | OOP, interface, soyut sınıf, koleksiyon, hata yönetimi | `Entity`, `BusinessContact → Customer/Supplier`, `IPartCatalog`, `ICompatibilityService`, sepet ve iş kuralları | Kullanılıyor; somut kod örnekleri mevcut |
 | GitHub, düzenli commit, README | Gerçek geliştirme geçmişi ve çalıştırma belgesi | Geliştirme geçmişi mevcut; öğretmen erişimi teslim gereksinimi |
-| Uygulama içi yapay zekâ | Gerçek model çağrısı, yanıt gösterimi ve bağlantı hatası yönetimi | **Henüz tamamlanmadı; zorunlu özellik** |
+| Uygulama içi yapay zekâ | Gerçek model çağrısı, yanıt gösterimi ve bağlantı hatası yönetimi | HTTP kodu hazır; AI ekranı ve canlı model doğrulaması bekliyor |
 | Yazılı rapor, sunum/demo | Föyün sekiz rapor başlığı, gerçek görüntüler, canlı anlatım | Son aşamada tamamlanacak |
 | Bireysel çalışma ve konu başına en fazla 3 kişi | Konu listesi ve öğrencinin kodu açıklaması | Sınıf konu listesiyle doğrulanır |
 | AI yardımını belirtme | README'de kod yardımı beyanı; raporda da belirtilecek | Sürdürülüyor |

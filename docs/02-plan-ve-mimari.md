@@ -46,7 +46,7 @@ Uyumluluk ara tablosu yıl başlangıcı/bitişi ve motor bilgisini taşır. Yı
 
 ## AI sınırları ve demo
 
-İlk model girdisi: parça kodu, stok, kritik eşik ve varsa satış özeti. İsim/telefon gibi müşteri verileri gönderilmez. Stok değeri uygulamada hesaplanır; AI yorum ve öneri üretir, doğrudan satış veya stok kaydı yapmaz. Öneride kullanılan veri zamanı ekranda gösterilecek. İnternet kesilince geçmiş/sentetik cevap canlı model yanıtı gibi sunulmaz.
+Uygulanan model girdisi: en fazla 30 kritik parçanın kodu/adı, stok, kritik eşik, eşiğe farkı ve veri zamanı/sayımları. Satış özeti gönderilmez. İsim/telefon gibi müşteri verileri gönderilmez. Stok değeri uygulamada hesaplanır; AI yorum ve öneri üretir, doğrudan satış veya stok kaydı yapmaz. Öneride kullanılan veri zamanı ekranda gösterilir. OpenAI Responses API bağlantısı kodlanmış ve ağsız HTTP senaryolarıyla doğrulanmıştır; Designer ve gerçek model kabul denemesi bekliyor. İnternet kesilince geçmiş/sentetik cevap canlı model yanıtı gibi sunulmaz.
 
 Sağlayıcı, model adı, maliyet ve API sözleşmesi entegrasyon gününde güncel resmi belgelerden doğrulanır. Anahtar sohbet üzerinden istenmez; Windows'ta yerel ortam değişkeninden okunur. Dağıtılacak gerçek bir üründe merkezi servis üzerinden anahtar korunması ayrıca tasarlanmalıdır.
 

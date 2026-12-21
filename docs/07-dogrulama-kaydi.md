@@ -68,3 +68,22 @@ Temel müşteri/tedarikçi ve satış akışı, öğrencinin denemeleri ve bu ka
 - Mac üzerinde Windows hedefli WinForms derlemesi: 0 hata, iki DevExpress değerlendirme/lisans uyarısı.
 
 Bu testler öğrencinin çalışan SQLite dosyası yerine geçici dosyalarda yapıldı. Yeni Designer ekranının kabul ölçütleri [araç uyumluluğu teknik belgesinde](09-dorduncu-gun-arac-uyumlulugu.md); henüz geçmiş sayılmıyor. Canlı AI, rapor ve teslim kontrolü de bekliyor.
+
+
+## Araç uyumluluğu tasarım ve kayıt incelemesi — 21 Aralık 2026
+
+`33c5f97` tasarım sürümündeki 21 zorunlu kontrolün türü/adı, tek ebeveyne bağlı olması, 7 panelin hiyerarşisi, ölçüleri, Dock sırası ve iki GridView doğrulandı. Derleme 0 hata ve iki DevExpress değerlendirme/lisans uyarısıyla tamamlandı. Alan modeli 9/9, SQLite 40/40 senaryo yeniden geçti.
+
+Çalışan Windows SQLite dosyasının inceleme kopyasında `integrity_check=ok`, foreign key hatası 0 bulundu. Kaynak DB'deki deneme verileri değiştirilmedi. Kayıt sayıları: 3 parça, 2 müşteri/tedarikçi kartı, 1 satış, 2 satış satırı, 10 stok hareketi, 3 araç ve 3 uyumluluk. VehicleCompatibility migration'ı uygulanmıştı.
+
+| Parça | Araç | Motor | Yıllar |
+|---|---|---|---|
+| DEMO-A | DEMO / Araç-A | Demo 1.6 | 2015–2020 |
+| DEMO-B | DEMO / Araç-B | Demo 1.6 | 2015–2020 |
+| FLT-001 | DEMO / Geçici Araç | Demo 1.6 | 2015–2020 |
+
+Bu kayıtlar kalıcı eşleştirmeyi gösterir. Mevcut örnek veri, bir parçanın iki araca ve bir aracın iki parçaya bağlanmasını henüz aynı anda göstermez. Geçici Araç ilişkisiz değildir; FLT-001 bağı nedeniyle silme koruması beklenir. Güncelleme/silme/filtre/çakışma gibi bütün canlı UI adımları bu incelemede gözlenmedi; yeni uyumluluk görüntüsü arşivde bulunmadı. M001 için Telefon içinde @ bulunmuyor ve E-posta dolu; önceki alan karışıklığı düzelmiş.
+
+## AI hazırlık doğrulaması — 21 Aralık 2026
+
+IStockAdvisor, veri anlık görüntüsü, OpenAiStockAdvisor ve MainForm.AI bağlantıları eklendi. 15/15 ağsız HTTP senaryosu geçti: veri kapsamı, çok parçalı metin yanıtı, boş veri/anahtar, HTTP 400/401/403/404/429/500, bağlantı, bozuk/boş/kısmi yanıt, zaman aşımı ve iptal. Gerçek sağlayıcıya istek gönderilmedi, ödeme/anahtar kurulumu yapılmadı. Windows hedefli yeni WinForms kodu 0 hatayla derlendi; Designer ve canlı model yanıtı bekliyor.
