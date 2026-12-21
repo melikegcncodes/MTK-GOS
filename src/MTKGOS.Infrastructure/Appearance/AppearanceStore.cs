@@ -18,7 +18,7 @@ public sealed class AppearanceStore(string directory)
                 ?? throw new InvalidDataException()).Validate();
             return (settings, null);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException or ArgumentException)
         { return (new AppAppearance(), "Görünüm ayarları okunamadı; varsayılan görünüm açıldı. Mevcut ayar dosyası değiştirilmedi."); }
     }
 

@@ -79,7 +79,7 @@ internal static class Program
             using (var locked = File.Open(store.SettingsPath, FileMode.Open, FileAccess.Read, FileShare.None))
             {
                 try { store.Save(new AppAppearance { Theme = AppTheme.Dark }); throw new InvalidOperationException("Ret bekleniyordu."); }
-                catch (IOException) { }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             }
             Check(before.SequenceEqual(File.ReadAllBytes(store.SettingsPath)) && Directory.GetFiles(folder, "*.tmp").Length == 0);
         });
