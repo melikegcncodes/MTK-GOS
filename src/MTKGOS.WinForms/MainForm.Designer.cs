@@ -44,11 +44,46 @@
             pnlContent = new DevExpress.XtraEditors.PanelControl();
             pnlCompatibility = new DevExpress.XtraEditors.PanelControl();
             pnlCompatibilityBody = new DevExpress.XtraEditors.PanelControl();
+            grdCompatibility = new DevExpress.XtraGrid.GridControl();
+            gridView7 = new DevExpress.XtraGrid.Views.Grid.GridView();
             pnlCompatibilityEditor = new DevExpress.XtraEditors.PanelControl();
+            btnDeleteCompatibility = new DevExpress.XtraEditors.SimpleButton();
+            btnSaveCompatibility = new DevExpress.XtraEditors.SimpleButton();
+            spinCompatibilityYearTo = new DevExpress.XtraEditors.SpinEdit();
+            spinCompatibilityYearFrom = new DevExpress.XtraEditors.SpinEdit();
+            txtCompatibilityEngine = new DevExpress.XtraEditors.TextEdit();
+            lookUpCompatibilityVehicle = new DevExpress.XtraEditors.LookUpEdit();
+            lookUpCompatibilityPart = new DevExpress.XtraEditors.LookUpEdit();
+            lblCompatibilityHint = new DevExpress.XtraEditors.LabelControl();
+            lblCompatibilityYearToCaption = new DevExpress.XtraEditors.LabelControl();
+            lblCompatibilityYearFromCaption = new DevExpress.XtraEditors.LabelControl();
+            lblCompatibilityEngineCaption = new DevExpress.XtraEditors.LabelControl();
+            lblCompatibilityVehicleCaption = new DevExpress.XtraEditors.LabelControl();
+            lblCompatibilityPartCaption = new DevExpress.XtraEditors.LabelControl();
+            lblCompatibilityEditorTitle = new DevExpress.XtraEditors.LabelControl();
             pnlVehicleCatalog = new DevExpress.XtraEditors.PanelControl();
             pnlVehicleList = new DevExpress.XtraEditors.PanelControl();
+            grdVehicles = new DevExpress.XtraGrid.GridControl();
+            gridView6 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            lblVehicleListTitle = new DevExpress.XtraEditors.LabelControl();
             pnlVehicleEditor = new DevExpress.XtraEditors.PanelControl();
+            btnDeleteVehicle = new DevExpress.XtraEditors.SimpleButton();
+            btnSaveVehicle = new DevExpress.XtraEditors.SimpleButton();
+            btnNewVehicle = new DevExpress.XtraEditors.SimpleButton();
+            txtVehicleModel = new DevExpress.XtraEditors.TextEdit();
+            txtVehicleBrand = new DevExpress.XtraEditors.TextEdit();
+            lblVehicleEditorHint = new DevExpress.XtraEditors.LabelControl();
+            lblVehicleModelCaption = new DevExpress.XtraEditors.LabelControl();
+            lblVehicleBrandCaption = new DevExpress.XtraEditors.LabelControl();
+            lblVehicleEditorTitle = new DevExpress.XtraEditors.LabelControl();
             pnlCompatibilityToolbar = new DevExpress.XtraEditors.PanelControl();
+            btnClearCompatibilityFilters = new DevExpress.XtraEditors.SimpleButton();
+            btnRefreshCompatibility = new DevExpress.XtraEditors.SimpleButton();
+            btnNewCompatibility = new DevExpress.XtraEditors.SimpleButton();
+            spinCompatibilityFilterYear = new DevExpress.XtraEditors.SpinEdit();
+            lblCompatibilityYearFilterCaption = new DevExpress.XtraEditors.LabelControl();
+            lookUpVehicleFilter = new DevExpress.XtraEditors.LookUpEdit();
+            searchCompatibility = new DevExpress.XtraEditors.SearchControl();
             pnlSales = new DevExpress.XtraEditors.PanelControl();
             pnlSalesLists = new DevExpress.XtraEditors.PanelControl();
             grdSaleCart = new DevExpress.XtraGrid.GridControl();
@@ -146,41 +181,22 @@
             pnlPartsMetric = new DevExpress.XtraEditors.PanelControl();
             lblPartsValue = new DevExpress.XtraEditors.LabelControl();
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            searchCompatibility = new DevExpress.XtraEditors.SearchControl();
-            lookUpVehicleFilter = new DevExpress.XtraEditors.LookUpEdit();
-            lblCompatibilityYearFilterCaption = new DevExpress.XtraEditors.LabelControl();
-            spinCompatibilityFilterYear = new DevExpress.XtraEditors.SpinEdit();
-            btnNewCompatibility = new DevExpress.XtraEditors.SimpleButton();
-            btnRefreshCompatibility = new DevExpress.XtraEditors.SimpleButton();
-            btnClearCompatibilityFilters = new DevExpress.XtraEditors.SimpleButton();
-            lblCompatibilityEditorTitle = new DevExpress.XtraEditors.LabelControl();
-            lblCompatibilityPartCaption = new DevExpress.XtraEditors.LabelControl();
-            lblCompatibilityVehicleCaption = new DevExpress.XtraEditors.LabelControl();
-            lblCompatibilityEngineCaption = new DevExpress.XtraEditors.LabelControl();
-            lblCompatibilityYearFromCaption = new DevExpress.XtraEditors.LabelControl();
-            lblCompatibilityYearToCaption = new DevExpress.XtraEditors.LabelControl();
-            lblCompatibilityHint = new DevExpress.XtraEditors.LabelControl();
-            lookUpCompatibilityPart = new DevExpress.XtraEditors.LookUpEdit();
-            lookUpCompatibilityVehicle = new DevExpress.XtraEditors.LookUpEdit();
-            txtCompatibilityEngine = new DevExpress.XtraEditors.TextEdit();
-            spinCompatibilityYearFrom = new DevExpress.XtraEditors.SpinEdit();
-            spinCompatibilityYearTo = new DevExpress.XtraEditors.SpinEdit();
-            btnSaveCompatibility = new DevExpress.XtraEditors.SimpleButton();
-            btnDeleteCompatibility = new DevExpress.XtraEditors.SimpleButton();
-            lblVehicleEditorTitle = new DevExpress.XtraEditors.LabelControl();
-            lblVehicleBrandCaption = new DevExpress.XtraEditors.LabelControl();
-            lblVehicleModelCaption = new DevExpress.XtraEditors.LabelControl();
-            lblVehicleEditorHint = new DevExpress.XtraEditors.LabelControl();
-            txtVehicleBrand = new DevExpress.XtraEditors.TextEdit();
-            txtVehicleModel = new DevExpress.XtraEditors.TextEdit();
-            btnNewVehicle = new DevExpress.XtraEditors.SimpleButton();
-            btnSaveVehicle = new DevExpress.XtraEditors.SimpleButton();
-            btnDeleteVehicle = new DevExpress.XtraEditors.SimpleButton();
-            lblVehicleListTitle = new DevExpress.XtraEditors.LabelControl();
-            grdVehicles = new DevExpress.XtraGrid.GridControl();
-            gridView6 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            grdCompatibility = new DevExpress.XtraGrid.GridControl();
-            gridView7 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            pnlAiAssistant = new DevExpress.XtraEditors.PanelControl();
+            pnlAiToolbar = new DevExpress.XtraEditors.PanelControl();
+            pnlAiData = new DevExpress.XtraEditors.PanelControl();
+            pnlAiOutput = new DevExpress.XtraEditors.PanelControl();
+            btnRefreshAiData = new DevExpress.XtraEditors.SimpleButton();
+            btnAskAi = new DevExpress.XtraEditors.SimpleButton();
+            btnCancelAi = new DevExpress.XtraEditors.SimpleButton();
+            lblAiStatus = new DevExpress.XtraEditors.LabelControl();
+            ((System.ComponentModel.ISupportInitialize)pnlAiAssistant).BeginInit();
+            pnlAiAssistant.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiToolbar).BeginInit();
+            pnlAiToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiData).BeginInit();
+            pnlAiData.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pnlAiOutput).BeginInit();
+            pnlAiOutput.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlNavigation).BeginInit();
             pnlNavigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlHeader).BeginInit();
@@ -191,16 +207,30 @@
             pnlCompatibility.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityBody).BeginInit();
             pnlCompatibilityBody.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdCompatibility).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityEditor).BeginInit();
             pnlCompatibilityEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearTo.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearFrom.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtCompatibilityEngine.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityVehicle.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityPart.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlVehicleCatalog).BeginInit();
             pnlVehicleCatalog.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlVehicleList).BeginInit();
             pnlVehicleList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdVehicles).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlVehicleEditor).BeginInit();
             pnlVehicleEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)txtVehicleModel.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtVehicleBrand.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityToolbar).BeginInit();
             pnlCompatibilityToolbar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)spinCompatibilityFilterYear.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpVehicleFilter.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)searchCompatibility.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pnlSales).BeginInit();
             pnlSales.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlSalesLists).BeginInit();
@@ -265,20 +295,6 @@
             pnlCriticalMetric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).BeginInit();
             pnlPartsMetric.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)searchCompatibility.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpVehicleFilter.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)spinCompatibilityFilterYear.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityPart.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityVehicle.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtCompatibilityEngine.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearFrom.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearTo.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtVehicleBrand.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtVehicleModel.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)grdVehicles).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView6).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)grdCompatibility).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView7).BeginInit();
             SuspendLayout();
             // 
             // pnlNavigation
@@ -414,6 +430,7 @@
             // pnlContent
             // 
             pnlContent.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlContent.Controls.Add(pnlAiAssistant);
             pnlContent.Controls.Add(pnlCompatibility);
             pnlContent.Controls.Add(pnlSales);
             pnlContent.Controls.Add(pnlContacts);
@@ -428,6 +445,85 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1246, 751);
             pnlContent.TabIndex = 3;
+            //
+            // pnlAiAssistant
+            //
+            pnlAiAssistant.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAiAssistant.Controls.Add(pnlAiOutput);
+            pnlAiAssistant.Controls.Add(pnlAiData);
+            pnlAiAssistant.Controls.Add(pnlAiToolbar);
+            pnlAiAssistant.Dock = DockStyle.Fill;
+            pnlAiAssistant.Location = new Point(0, 0);
+            pnlAiAssistant.Name = "pnlAiAssistant";
+            pnlAiAssistant.Size = new Size(1246, 751);
+            pnlAiAssistant.TabIndex = 7;
+            //
+            // pnlAiToolbar
+            //
+            pnlAiToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAiToolbar.Controls.Add(lblAiStatus);
+            pnlAiToolbar.Controls.Add(btnCancelAi);
+            pnlAiToolbar.Controls.Add(btnAskAi);
+            pnlAiToolbar.Controls.Add(btnRefreshAiData);
+            pnlAiToolbar.Dock = DockStyle.Top;
+            pnlAiToolbar.Location = new Point(0, 0);
+            pnlAiToolbar.Name = "pnlAiToolbar";
+            pnlAiToolbar.Size = new Size(1246, 64);
+            pnlAiToolbar.TabIndex = 2;
+            //
+            // pnlAiData
+            //
+            pnlAiData.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAiData.Dock = DockStyle.Left;
+            pnlAiData.Location = new Point(0, 64);
+            pnlAiData.Name = "pnlAiData";
+            pnlAiData.Size = new Size(460, 687);
+            pnlAiData.TabIndex = 1;
+            //
+            // pnlAiOutput
+            //
+            pnlAiOutput.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlAiOutput.Dock = DockStyle.Fill;
+            pnlAiOutput.Location = new Point(460, 64);
+            pnlAiOutput.Name = "pnlAiOutput";
+            pnlAiOutput.Size = new Size(786, 687);
+            pnlAiOutput.TabIndex = 0;
+            //
+            // btnRefreshAiData
+            //
+            btnRefreshAiData.Location = new Point(16, 16);
+            btnRefreshAiData.Name = "btnRefreshAiData";
+            btnRefreshAiData.Size = new Size(144, 32);
+            btnRefreshAiData.TabIndex = 0;
+            btnRefreshAiData.Text = "Verileri Yenile";
+            //
+            // btnAskAi
+            //
+            btnAskAi.Location = new Point(176, 16);
+            btnAskAi.Name = "btnAskAi";
+            btnAskAi.Size = new Size(144, 32);
+            btnAskAi.TabIndex = 1;
+            btnAskAi.Text = "Öneri Al";
+            //
+            // btnCancelAi
+            //
+            btnCancelAi.Enabled = false;
+            btnCancelAi.Location = new Point(336, 16);
+            btnCancelAi.Name = "btnCancelAi";
+            btnCancelAi.Size = new Size(120, 32);
+            btnCancelAi.TabIndex = 2;
+            btnCancelAi.Text = "İptal";
+            //
+            // lblAiStatus
+            //
+            lblAiStatus.Appearance.Options.UseTextOptions = true;
+            lblAiStatus.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblAiStatus.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblAiStatus.Location = new Point(472, 8);
+            lblAiStatus.Name = "lblAiStatus";
+            lblAiStatus.Size = new Size(758, 48);
+            lblAiStatus.TabIndex = 3;
+            lblAiStatus.Text = "Hazır";
             // 
             // pnlCompatibility
             // 
@@ -440,6 +536,7 @@
             pnlCompatibility.Name = "pnlCompatibility";
             pnlCompatibility.Size = new Size(1246, 751);
             pnlCompatibility.TabIndex = 6;
+            pnlCompatibility.Visible = false;
             // 
             // pnlCompatibilityBody
             // 
@@ -451,6 +548,21 @@
             pnlCompatibilityBody.Name = "pnlCompatibilityBody";
             pnlCompatibilityBody.Size = new Size(1246, 459);
             pnlCompatibilityBody.TabIndex = 0;
+            // 
+            // grdCompatibility
+            // 
+            grdCompatibility.Dock = DockStyle.Fill;
+            grdCompatibility.Location = new Point(0, 0);
+            grdCompatibility.MainView = gridView7;
+            grdCompatibility.Name = "grdCompatibility";
+            grdCompatibility.Size = new Size(886, 459);
+            grdCompatibility.TabIndex = 1;
+            grdCompatibility.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView7 });
+            // 
+            // gridView7
+            // 
+            gridView7.GridControl = grdCompatibility;
+            gridView7.Name = "gridView7";
             // 
             // pnlCompatibilityEditor
             // 
@@ -475,6 +587,131 @@
             pnlCompatibilityEditor.Size = new Size(360, 459);
             pnlCompatibilityEditor.TabIndex = 0;
             // 
+            // btnDeleteCompatibility
+            // 
+            btnDeleteCompatibility.Location = new Point(192, 302);
+            btnDeleteCompatibility.Name = "btnDeleteCompatibility";
+            btnDeleteCompatibility.Size = new Size(152, 40);
+            btnDeleteCompatibility.TabIndex = 13;
+            btnDeleteCompatibility.Text = "Sil";
+            // 
+            // btnSaveCompatibility
+            // 
+            btnSaveCompatibility.Location = new Point(16, 302);
+            btnSaveCompatibility.Name = "btnSaveCompatibility";
+            btnSaveCompatibility.Size = new Size(152, 40);
+            btnSaveCompatibility.TabIndex = 12;
+            btnSaveCompatibility.Text = "Kaydet";
+            // 
+            // spinCompatibilityYearTo
+            // 
+            spinCompatibilityYearTo.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinCompatibilityYearTo.Location = new Point(192, 246);
+            spinCompatibilityYearTo.Name = "spinCompatibilityYearTo";
+            spinCompatibilityYearTo.Properties.AutoHeight = false;
+            spinCompatibilityYearTo.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinCompatibilityYearTo.Size = new Size(152, 30);
+            spinCompatibilityYearTo.TabIndex = 11;
+            // 
+            // spinCompatibilityYearFrom
+            // 
+            spinCompatibilityYearFrom.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinCompatibilityYearFrom.Location = new Point(16, 246);
+            spinCompatibilityYearFrom.Name = "spinCompatibilityYearFrom";
+            spinCompatibilityYearFrom.Properties.AutoHeight = false;
+            spinCompatibilityYearFrom.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinCompatibilityYearFrom.Size = new Size(152, 30);
+            spinCompatibilityYearFrom.TabIndex = 10;
+            // 
+            // txtCompatibilityEngine
+            // 
+            txtCompatibilityEngine.Location = new Point(16, 186);
+            txtCompatibilityEngine.Name = "txtCompatibilityEngine";
+            txtCompatibilityEngine.Properties.AutoHeight = false;
+            txtCompatibilityEngine.Size = new Size(328, 30);
+            txtCompatibilityEngine.TabIndex = 9;
+            // 
+            // lookUpCompatibilityVehicle
+            // 
+            lookUpCompatibilityVehicle.Location = new Point(16, 126);
+            lookUpCompatibilityVehicle.Name = "lookUpCompatibilityVehicle";
+            lookUpCompatibilityVehicle.Properties.AutoHeight = false;
+            lookUpCompatibilityVehicle.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lookUpCompatibilityVehicle.Size = new Size(328, 30);
+            lookUpCompatibilityVehicle.TabIndex = 8;
+            // 
+            // lookUpCompatibilityPart
+            // 
+            lookUpCompatibilityPart.Location = new Point(16, 66);
+            lookUpCompatibilityPart.Name = "lookUpCompatibilityPart";
+            lookUpCompatibilityPart.Properties.AutoHeight = false;
+            lookUpCompatibilityPart.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lookUpCompatibilityPart.Size = new Size(328, 30);
+            lookUpCompatibilityPart.TabIndex = 7;
+            // 
+            // lblCompatibilityHint
+            // 
+            lblCompatibilityHint.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityHint.Location = new Point(16, 356);
+            lblCompatibilityHint.Name = "lblCompatibilityHint";
+            lblCompatibilityHint.Size = new Size(328, 24);
+            lblCompatibilityHint.TabIndex = 6;
+            lblCompatibilityHint.Text = "İlk ve son yıl aralığa dahildir.";
+            // 
+            // lblCompatibilityYearToCaption
+            // 
+            lblCompatibilityYearToCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityYearToCaption.Location = new Point(192, 224);
+            lblCompatibilityYearToCaption.Name = "lblCompatibilityYearToCaption";
+            lblCompatibilityYearToCaption.Size = new Size(152, 22);
+            lblCompatibilityYearToCaption.TabIndex = 5;
+            lblCompatibilityYearToCaption.Text = "Son Yıl";
+            // 
+            // lblCompatibilityYearFromCaption
+            // 
+            lblCompatibilityYearFromCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityYearFromCaption.Location = new Point(16, 224);
+            lblCompatibilityYearFromCaption.Name = "lblCompatibilityYearFromCaption";
+            lblCompatibilityYearFromCaption.Size = new Size(152, 22);
+            lblCompatibilityYearFromCaption.TabIndex = 4;
+            lblCompatibilityYearFromCaption.Text = "İlk Yıl";
+            // 
+            // lblCompatibilityEngineCaption
+            // 
+            lblCompatibilityEngineCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityEngineCaption.Location = new Point(16, 164);
+            lblCompatibilityEngineCaption.Name = "lblCompatibilityEngineCaption";
+            lblCompatibilityEngineCaption.Size = new Size(328, 22);
+            lblCompatibilityEngineCaption.TabIndex = 3;
+            lblCompatibilityEngineCaption.Text = "Motor Bilgisi";
+            // 
+            // lblCompatibilityVehicleCaption
+            // 
+            lblCompatibilityVehicleCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityVehicleCaption.Location = new Point(16, 104);
+            lblCompatibilityVehicleCaption.Name = "lblCompatibilityVehicleCaption";
+            lblCompatibilityVehicleCaption.Size = new Size(328, 22);
+            lblCompatibilityVehicleCaption.TabIndex = 2;
+            lblCompatibilityVehicleCaption.Text = "Araç Modeli";
+            // 
+            // lblCompatibilityPartCaption
+            // 
+            lblCompatibilityPartCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityPartCaption.Location = new Point(16, 44);
+            lblCompatibilityPartCaption.Name = "lblCompatibilityPartCaption";
+            lblCompatibilityPartCaption.Size = new Size(328, 22);
+            lblCompatibilityPartCaption.TabIndex = 1;
+            lblCompatibilityPartCaption.Text = "Parça";
+            // 
+            // lblCompatibilityEditorTitle
+            // 
+            lblCompatibilityEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityEditorTitle.Location = new Point(16, 10);
+            lblCompatibilityEditorTitle.Name = "lblCompatibilityEditorTitle";
+            lblCompatibilityEditorTitle.Size = new Size(328, 28);
+            lblCompatibilityEditorTitle.TabIndex = 0;
+            lblCompatibilityEditorTitle.Text = "Parça - Araç Eşleştirme";
+            // 
             // pnlVehicleCatalog
             // 
             pnlVehicleCatalog.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -497,6 +734,31 @@
             pnlVehicleList.Size = new Size(886, 240);
             pnlVehicleList.TabIndex = 1;
             // 
+            // grdVehicles
+            // 
+            grdVehicles.Dock = DockStyle.Fill;
+            grdVehicles.Location = new Point(0, 28);
+            grdVehicles.MainView = gridView6;
+            grdVehicles.Name = "grdVehicles";
+            grdVehicles.Size = new Size(886, 212);
+            grdVehicles.TabIndex = 1;
+            grdVehicles.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView6 });
+            // 
+            // gridView6
+            // 
+            gridView6.GridControl = grdVehicles;
+            gridView6.Name = "gridView6";
+            // 
+            // lblVehicleListTitle
+            // 
+            lblVehicleListTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblVehicleListTitle.Dock = DockStyle.Top;
+            lblVehicleListTitle.Location = new Point(0, 0);
+            lblVehicleListTitle.Name = "lblVehicleListTitle";
+            lblVehicleListTitle.Size = new Size(886, 28);
+            lblVehicleListTitle.TabIndex = 0;
+            lblVehicleListTitle.Text = "Araç Modelleri";
+            // 
             // pnlVehicleEditor
             // 
             pnlVehicleEditor.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -515,6 +777,82 @@
             pnlVehicleEditor.Size = new Size(360, 240);
             pnlVehicleEditor.TabIndex = 0;
             // 
+            // btnDeleteVehicle
+            // 
+            btnDeleteVehicle.Location = new Point(240, 176);
+            btnDeleteVehicle.Name = "btnDeleteVehicle";
+            btnDeleteVehicle.Size = new Size(104, 36);
+            btnDeleteVehicle.TabIndex = 8;
+            btnDeleteVehicle.Text = "Sil";
+            // 
+            // btnSaveVehicle
+            // 
+            btnSaveVehicle.Location = new Point(128, 176);
+            btnSaveVehicle.Name = "btnSaveVehicle";
+            btnSaveVehicle.Size = new Size(104, 36);
+            btnSaveVehicle.TabIndex = 7;
+            btnSaveVehicle.Text = "Kaydet";
+            // 
+            // btnNewVehicle
+            // 
+            btnNewVehicle.Location = new Point(16, 176);
+            btnNewVehicle.Name = "btnNewVehicle";
+            btnNewVehicle.Size = new Size(104, 36);
+            btnNewVehicle.TabIndex = 6;
+            btnNewVehicle.Text = "Yeni Araç";
+            // 
+            // txtVehicleModel
+            // 
+            txtVehicleModel.Location = new Point(16, 124);
+            txtVehicleModel.Name = "txtVehicleModel";
+            txtVehicleModel.Properties.AutoHeight = false;
+            txtVehicleModel.Size = new Size(328, 30);
+            txtVehicleModel.TabIndex = 5;
+            // 
+            // txtVehicleBrand
+            // 
+            txtVehicleBrand.Location = new Point(16, 64);
+            txtVehicleBrand.Name = "txtVehicleBrand";
+            txtVehicleBrand.Properties.AutoHeight = false;
+            txtVehicleBrand.Size = new Size(328, 30);
+            txtVehicleBrand.TabIndex = 4;
+            // 
+            // lblVehicleEditorHint
+            // 
+            lblVehicleEditorHint.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblVehicleEditorHint.Location = new Point(16, 216);
+            lblVehicleEditorHint.Name = "lblVehicleEditorHint";
+            lblVehicleEditorHint.Size = new Size(328, 20);
+            lblVehicleEditorHint.TabIndex = 3;
+            lblVehicleEditorHint.Text = "Yeni kart için Yeni Araç düğmesini kullan.";
+            // 
+            // lblVehicleModelCaption
+            // 
+            lblVehicleModelCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblVehicleModelCaption.Location = new Point(16, 100);
+            lblVehicleModelCaption.Name = "lblVehicleModelCaption";
+            lblVehicleModelCaption.Size = new Size(328, 22);
+            lblVehicleModelCaption.TabIndex = 2;
+            lblVehicleModelCaption.Text = "Model";
+            // 
+            // lblVehicleBrandCaption
+            // 
+            lblVehicleBrandCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblVehicleBrandCaption.Location = new Point(16, 40);
+            lblVehicleBrandCaption.Name = "lblVehicleBrandCaption";
+            lblVehicleBrandCaption.Size = new Size(328, 22);
+            lblVehicleBrandCaption.TabIndex = 1;
+            lblVehicleBrandCaption.Text = "Marka";
+            // 
+            // lblVehicleEditorTitle
+            // 
+            lblVehicleEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblVehicleEditorTitle.Location = new Point(16, 8);
+            lblVehicleEditorTitle.Name = "lblVehicleEditorTitle";
+            lblVehicleEditorTitle.Size = new Size(328, 28);
+            lblVehicleEditorTitle.TabIndex = 0;
+            lblVehicleEditorTitle.Text = "Araç Modeli";
+            // 
             // pnlCompatibilityToolbar
             // 
             pnlCompatibilityToolbar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -530,6 +868,67 @@
             pnlCompatibilityToolbar.Name = "pnlCompatibilityToolbar";
             pnlCompatibilityToolbar.Size = new Size(1246, 52);
             pnlCompatibilityToolbar.TabIndex = 0;
+            // 
+            // btnClearCompatibilityFilters
+            // 
+            btnClearCompatibilityFilters.Location = new Point(1092, 10);
+            btnClearCompatibilityFilters.Name = "btnClearCompatibilityFilters";
+            btnClearCompatibilityFilters.Size = new Size(138, 32);
+            btnClearCompatibilityFilters.TabIndex = 6;
+            btnClearCompatibilityFilters.Text = "Filtreleri Temizle";
+            // 
+            // btnRefreshCompatibility
+            // 
+            btnRefreshCompatibility.Location = new Point(966, 10);
+            btnRefreshCompatibility.Name = "btnRefreshCompatibility";
+            btnRefreshCompatibility.Size = new Size(110, 32);
+            btnRefreshCompatibility.TabIndex = 5;
+            btnRefreshCompatibility.Text = "Yenile";
+            // 
+            // btnNewCompatibility
+            // 
+            btnNewCompatibility.Location = new Point(800, 10);
+            btnNewCompatibility.Name = "btnNewCompatibility";
+            btnNewCompatibility.Size = new Size(150, 32);
+            btnNewCompatibility.TabIndex = 4;
+            btnNewCompatibility.Text = "Yeni Uyumluluk";
+            // 
+            // spinCompatibilityFilterYear
+            // 
+            spinCompatibilityFilterYear.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spinCompatibilityFilterYear.Location = new Point(700, 10);
+            spinCompatibilityFilterYear.Name = "spinCompatibilityFilterYear";
+            spinCompatibilityFilterYear.Properties.AutoHeight = false;
+            spinCompatibilityFilterYear.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spinCompatibilityFilterYear.Size = new Size(80, 32);
+            spinCompatibilityFilterYear.TabIndex = 3;
+            // 
+            // lblCompatibilityYearFilterCaption
+            // 
+            lblCompatibilityYearFilterCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblCompatibilityYearFilterCaption.Location = new Point(598, 14);
+            lblCompatibilityYearFilterCaption.Name = "lblCompatibilityYearFilterCaption";
+            lblCompatibilityYearFilterCaption.Size = new Size(96, 24);
+            lblCompatibilityYearFilterCaption.TabIndex = 2;
+            lblCompatibilityYearFilterCaption.Text = "Yıl (0=tümü)";
+            // 
+            // lookUpVehicleFilter
+            // 
+            lookUpVehicleFilter.Location = new Point(332, 10);
+            lookUpVehicleFilter.Name = "lookUpVehicleFilter";
+            lookUpVehicleFilter.Properties.AutoHeight = false;
+            lookUpVehicleFilter.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lookUpVehicleFilter.Size = new Size(250, 32);
+            lookUpVehicleFilter.TabIndex = 1;
+            // 
+            // searchCompatibility
+            // 
+            searchCompatibility.Location = new Point(16, 10);
+            searchCompatibility.Name = "searchCompatibility";
+            searchCompatibility.Properties.AutoHeight = false;
+            searchCompatibility.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchCompatibility.Size = new Size(300, 32);
+            searchCompatibility.TabIndex = 0;
             // 
             // pnlSales
             // 
@@ -1473,308 +1872,6 @@
             labelControl1.TabIndex = 0;
             labelControl1.Text = "Toplam Parça";
             // 
-            // searchCompatibility
-            // 
-            searchCompatibility.Location = new Point(16, 10);
-            searchCompatibility.Name = "searchCompatibility";
-            searchCompatibility.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
-            searchCompatibility.Properties.AutoHeight = false;
-            searchCompatibility.Size = new Size(300, 32);
-            searchCompatibility.TabIndex = 0;
-            // 
-            // lookUpVehicleFilter
-            // 
-            lookUpVehicleFilter.Location = new Point(332, 10);
-            lookUpVehicleFilter.Name = "lookUpVehicleFilter";
-            lookUpVehicleFilter.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            lookUpVehicleFilter.Properties.AutoHeight = false;
-            lookUpVehicleFilter.Size = new Size(250, 32);
-            lookUpVehicleFilter.TabIndex = 1;
-            // 
-            // lblCompatibilityYearFilterCaption
-            // 
-            lblCompatibilityYearFilterCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityYearFilterCaption.Location = new Point(598, 14);
-            lblCompatibilityYearFilterCaption.Name = "lblCompatibilityYearFilterCaption";
-            lblCompatibilityYearFilterCaption.Size = new Size(96, 24);
-            lblCompatibilityYearFilterCaption.TabIndex = 2;
-            lblCompatibilityYearFilterCaption.Text = "Yıl (0=tümü)";
-            // 
-            // spinCompatibilityFilterYear
-            // 
-            spinCompatibilityFilterYear.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            spinCompatibilityFilterYear.Location = new Point(700, 10);
-            spinCompatibilityFilterYear.Name = "spinCompatibilityFilterYear";
-            spinCompatibilityFilterYear.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            spinCompatibilityFilterYear.Properties.AutoHeight = false;
-            spinCompatibilityFilterYear.Size = new Size(80, 32);
-            spinCompatibilityFilterYear.TabIndex = 3;
-            // 
-            // btnNewCompatibility
-            // 
-            btnNewCompatibility.Location = new Point(800, 10);
-            btnNewCompatibility.Name = "btnNewCompatibility";
-            btnNewCompatibility.Size = new Size(150, 32);
-            btnNewCompatibility.TabIndex = 4;
-            btnNewCompatibility.Text = "Yeni Uyumluluk";
-            // 
-            // btnRefreshCompatibility
-            // 
-            btnRefreshCompatibility.Location = new Point(966, 10);
-            btnRefreshCompatibility.Name = "btnRefreshCompatibility";
-            btnRefreshCompatibility.Size = new Size(110, 32);
-            btnRefreshCompatibility.TabIndex = 5;
-            btnRefreshCompatibility.Text = "Yenile";
-            // 
-            // btnClearCompatibilityFilters
-            // 
-            btnClearCompatibilityFilters.Location = new Point(1092, 10);
-            btnClearCompatibilityFilters.Name = "btnClearCompatibilityFilters";
-            btnClearCompatibilityFilters.Size = new Size(138, 32);
-            btnClearCompatibilityFilters.TabIndex = 6;
-            btnClearCompatibilityFilters.Text = "Filtreleri Temizle";
-            // 
-            // lblCompatibilityEditorTitle
-            // 
-            lblCompatibilityEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityEditorTitle.Location = new Point(16, 10);
-            lblCompatibilityEditorTitle.Name = "lblCompatibilityEditorTitle";
-            lblCompatibilityEditorTitle.Size = new Size(328, 28);
-            lblCompatibilityEditorTitle.TabIndex = 0;
-            lblCompatibilityEditorTitle.Text = "Parça - Araç Eşleştirme";
-            // 
-            // lblCompatibilityPartCaption
-            // 
-            lblCompatibilityPartCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityPartCaption.Location = new Point(16, 44);
-            lblCompatibilityPartCaption.Name = "lblCompatibilityPartCaption";
-            lblCompatibilityPartCaption.Size = new Size(328, 22);
-            lblCompatibilityPartCaption.TabIndex = 1;
-            lblCompatibilityPartCaption.Text = "Parça";
-            // 
-            // lblCompatibilityVehicleCaption
-            // 
-            lblCompatibilityVehicleCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityVehicleCaption.Location = new Point(16, 104);
-            lblCompatibilityVehicleCaption.Name = "lblCompatibilityVehicleCaption";
-            lblCompatibilityVehicleCaption.Size = new Size(328, 22);
-            lblCompatibilityVehicleCaption.TabIndex = 2;
-            lblCompatibilityVehicleCaption.Text = "Araç Modeli";
-            // 
-            // lblCompatibilityEngineCaption
-            // 
-            lblCompatibilityEngineCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityEngineCaption.Location = new Point(16, 164);
-            lblCompatibilityEngineCaption.Name = "lblCompatibilityEngineCaption";
-            lblCompatibilityEngineCaption.Size = new Size(328, 22);
-            lblCompatibilityEngineCaption.TabIndex = 3;
-            lblCompatibilityEngineCaption.Text = "Motor Bilgisi";
-            // 
-            // lblCompatibilityYearFromCaption
-            // 
-            lblCompatibilityYearFromCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityYearFromCaption.Location = new Point(16, 224);
-            lblCompatibilityYearFromCaption.Name = "lblCompatibilityYearFromCaption";
-            lblCompatibilityYearFromCaption.Size = new Size(152, 22);
-            lblCompatibilityYearFromCaption.TabIndex = 4;
-            lblCompatibilityYearFromCaption.Text = "İlk Yıl";
-            // 
-            // lblCompatibilityYearToCaption
-            // 
-            lblCompatibilityYearToCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityYearToCaption.Location = new Point(192, 224);
-            lblCompatibilityYearToCaption.Name = "lblCompatibilityYearToCaption";
-            lblCompatibilityYearToCaption.Size = new Size(152, 22);
-            lblCompatibilityYearToCaption.TabIndex = 5;
-            lblCompatibilityYearToCaption.Text = "Son Yıl";
-            // 
-            // lblCompatibilityHint
-            // 
-            lblCompatibilityHint.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCompatibilityHint.Location = new Point(16, 356);
-            lblCompatibilityHint.Name = "lblCompatibilityHint";
-            lblCompatibilityHint.Size = new Size(328, 24);
-            lblCompatibilityHint.TabIndex = 6;
-            lblCompatibilityHint.Text = "İlk ve son yıl aralığa dahildir.";
-            // 
-            // lookUpCompatibilityPart
-            // 
-            lookUpCompatibilityPart.Location = new Point(16, 66);
-            lookUpCompatibilityPart.Name = "lookUpCompatibilityPart";
-            lookUpCompatibilityPart.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            lookUpCompatibilityPart.Properties.AutoHeight = false;
-            lookUpCompatibilityPart.Size = new Size(328, 30);
-            lookUpCompatibilityPart.TabIndex = 7;
-            // 
-            // lookUpCompatibilityVehicle
-            // 
-            lookUpCompatibilityVehicle.Location = new Point(16, 126);
-            lookUpCompatibilityVehicle.Name = "lookUpCompatibilityVehicle";
-            lookUpCompatibilityVehicle.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            lookUpCompatibilityVehicle.Properties.AutoHeight = false;
-            lookUpCompatibilityVehicle.Size = new Size(328, 30);
-            lookUpCompatibilityVehicle.TabIndex = 8;
-            // 
-            // txtCompatibilityEngine
-            // 
-            txtCompatibilityEngine.Location = new Point(16, 186);
-            txtCompatibilityEngine.Name = "txtCompatibilityEngine";
-            txtCompatibilityEngine.Properties.AutoHeight = false;
-            txtCompatibilityEngine.Size = new Size(328, 30);
-            txtCompatibilityEngine.TabIndex = 9;
-            // 
-            // spinCompatibilityYearFrom
-            // 
-            spinCompatibilityYearFrom.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            spinCompatibilityYearFrom.Location = new Point(16, 246);
-            spinCompatibilityYearFrom.Name = "spinCompatibilityYearFrom";
-            spinCompatibilityYearFrom.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            spinCompatibilityYearFrom.Properties.AutoHeight = false;
-            spinCompatibilityYearFrom.Size = new Size(152, 30);
-            spinCompatibilityYearFrom.TabIndex = 10;
-            // 
-            // spinCompatibilityYearTo
-            // 
-            spinCompatibilityYearTo.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            spinCompatibilityYearTo.Location = new Point(192, 246);
-            spinCompatibilityYearTo.Name = "spinCompatibilityYearTo";
-            spinCompatibilityYearTo.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            spinCompatibilityYearTo.Properties.AutoHeight = false;
-            spinCompatibilityYearTo.Size = new Size(152, 30);
-            spinCompatibilityYearTo.TabIndex = 11;
-            // 
-            // btnSaveCompatibility
-            // 
-            btnSaveCompatibility.Location = new Point(16, 302);
-            btnSaveCompatibility.Name = "btnSaveCompatibility";
-            btnSaveCompatibility.Size = new Size(152, 40);
-            btnSaveCompatibility.TabIndex = 12;
-            btnSaveCompatibility.Text = "Kaydet";
-            // 
-            // btnDeleteCompatibility
-            // 
-            btnDeleteCompatibility.Location = new Point(192, 302);
-            btnDeleteCompatibility.Name = "btnDeleteCompatibility";
-            btnDeleteCompatibility.Size = new Size(152, 40);
-            btnDeleteCompatibility.TabIndex = 13;
-            btnDeleteCompatibility.Text = "Sil";
-            // 
-            // lblVehicleEditorTitle
-            // 
-            lblVehicleEditorTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblVehicleEditorTitle.Location = new Point(16, 8);
-            lblVehicleEditorTitle.Name = "lblVehicleEditorTitle";
-            lblVehicleEditorTitle.Size = new Size(328, 28);
-            lblVehicleEditorTitle.TabIndex = 0;
-            lblVehicleEditorTitle.Text = "Araç Modeli";
-            // 
-            // lblVehicleBrandCaption
-            // 
-            lblVehicleBrandCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblVehicleBrandCaption.Location = new Point(16, 40);
-            lblVehicleBrandCaption.Name = "lblVehicleBrandCaption";
-            lblVehicleBrandCaption.Size = new Size(328, 22);
-            lblVehicleBrandCaption.TabIndex = 1;
-            lblVehicleBrandCaption.Text = "Marka";
-            // 
-            // lblVehicleModelCaption
-            // 
-            lblVehicleModelCaption.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblVehicleModelCaption.Location = new Point(16, 100);
-            lblVehicleModelCaption.Name = "lblVehicleModelCaption";
-            lblVehicleModelCaption.Size = new Size(328, 22);
-            lblVehicleModelCaption.TabIndex = 2;
-            lblVehicleModelCaption.Text = "Model";
-            // 
-            // lblVehicleEditorHint
-            // 
-            lblVehicleEditorHint.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblVehicleEditorHint.Location = new Point(16, 216);
-            lblVehicleEditorHint.Name = "lblVehicleEditorHint";
-            lblVehicleEditorHint.Size = new Size(328, 20);
-            lblVehicleEditorHint.TabIndex = 3;
-            lblVehicleEditorHint.Text = "Yeni kart için Yeni Araç düğmesini kullan.";
-            // 
-            // txtVehicleBrand
-            // 
-            txtVehicleBrand.Location = new Point(16, 64);
-            txtVehicleBrand.Name = "txtVehicleBrand";
-            txtVehicleBrand.Properties.AutoHeight = false;
-            txtVehicleBrand.Size = new Size(328, 30);
-            txtVehicleBrand.TabIndex = 4;
-            // 
-            // txtVehicleModel
-            // 
-            txtVehicleModel.Location = new Point(16, 124);
-            txtVehicleModel.Name = "txtVehicleModel";
-            txtVehicleModel.Properties.AutoHeight = false;
-            txtVehicleModel.Size = new Size(328, 30);
-            txtVehicleModel.TabIndex = 5;
-            // 
-            // btnNewVehicle
-            // 
-            btnNewVehicle.Location = new Point(16, 176);
-            btnNewVehicle.Name = "btnNewVehicle";
-            btnNewVehicle.Size = new Size(104, 36);
-            btnNewVehicle.TabIndex = 6;
-            btnNewVehicle.Text = "Yeni Araç";
-            // 
-            // btnSaveVehicle
-            // 
-            btnSaveVehicle.Location = new Point(128, 176);
-            btnSaveVehicle.Name = "btnSaveVehicle";
-            btnSaveVehicle.Size = new Size(104, 36);
-            btnSaveVehicle.TabIndex = 7;
-            btnSaveVehicle.Text = "Kaydet";
-            // 
-            // btnDeleteVehicle
-            // 
-            btnDeleteVehicle.Location = new Point(240, 176);
-            btnDeleteVehicle.Name = "btnDeleteVehicle";
-            btnDeleteVehicle.Size = new Size(104, 36);
-            btnDeleteVehicle.TabIndex = 8;
-            btnDeleteVehicle.Text = "Sil";
-            // 
-            // lblVehicleListTitle
-            // 
-            lblVehicleListTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblVehicleListTitle.Dock = DockStyle.Top;
-            lblVehicleListTitle.Location = new Point(0, 0);
-            lblVehicleListTitle.Name = "lblVehicleListTitle";
-            lblVehicleListTitle.Size = new Size(886, 28);
-            lblVehicleListTitle.TabIndex = 0;
-            lblVehicleListTitle.Text = "Araç Modelleri";
-            // 
-            // grdVehicles
-            // 
-            grdVehicles.Dock = DockStyle.Fill;
-            grdVehicles.Location = new Point(0, 28);
-            grdVehicles.MainView = gridView6;
-            grdVehicles.Name = "grdVehicles";
-            grdVehicles.Size = new Size(886, 212);
-            grdVehicles.TabIndex = 1;
-            grdVehicles.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView6 });
-            // 
-            // gridView6
-            // 
-            gridView6.GridControl = grdVehicles;
-            gridView6.Name = "gridView6";
-            // 
-            // grdCompatibility
-            // 
-            grdCompatibility.Dock = DockStyle.Fill;
-            grdCompatibility.Location = new Point(0, 0);
-            grdCompatibility.MainView = gridView7;
-            grdCompatibility.Name = "grdCompatibility";
-            grdCompatibility.Size = new Size(886, 459);
-            grdCompatibility.TabIndex = 1;
-            grdCompatibility.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView7 });
-            // 
-            // gridView7
-            // 
-            gridView7.GridControl = grdCompatibility;
-            gridView7.Name = "gridView7";
-            // 
             // MainForm
             // 
             Appearance.Options.UseFont = true;
@@ -1798,20 +1895,42 @@
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pnlContent).EndInit();
             pnlContent.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlAiAssistant).EndInit();
+            pnlAiAssistant.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlAiToolbar).EndInit();
+            pnlAiToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlAiData).EndInit();
+            pnlAiData.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pnlAiOutput).EndInit();
+            pnlAiOutput.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCompatibility).EndInit();
             pnlCompatibility.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityBody).EndInit();
             pnlCompatibilityBody.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grdCompatibility).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityEditor).EndInit();
             pnlCompatibilityEditor.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearTo.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearFrom.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtCompatibilityEngine.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityVehicle.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityPart.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlVehicleCatalog).EndInit();
             pnlVehicleCatalog.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlVehicleList).EndInit();
             pnlVehicleList.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grdVehicles).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlVehicleEditor).EndInit();
             pnlVehicleEditor.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)txtVehicleModel.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtVehicleBrand.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlCompatibilityToolbar).EndInit();
             pnlCompatibilityToolbar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)spinCompatibilityFilterYear.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lookUpVehicleFilter.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)searchCompatibility.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)pnlSales).EndInit();
             pnlSales.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlSalesLists).EndInit();
@@ -1877,20 +1996,6 @@
             pnlCriticalMetric.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pnlPartsMetric).EndInit();
             pnlPartsMetric.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)searchCompatibility.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpVehicleFilter.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)spinCompatibilityFilterYear.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityPart.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)lookUpCompatibilityVehicle.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtCompatibilityEngine.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearFrom.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)spinCompatibilityYearTo.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtVehicleBrand.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtVehicleModel.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)grdVehicles).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView6).EndInit();
-            ((System.ComponentModel.ISupportInitialize)grdCompatibility).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView7).EndInit();
             ResumeLayout(false);
         }
 
@@ -2049,5 +2154,13 @@
         private DevExpress.XtraEditors.SimpleButton btnNewVehicle;
         private DevExpress.XtraGrid.GridControl grdCompatibility;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView7;
+        private DevExpress.XtraEditors.PanelControl pnlAiAssistant;
+        private DevExpress.XtraEditors.PanelControl pnlAiToolbar;
+        private DevExpress.XtraEditors.PanelControl pnlAiData;
+        private DevExpress.XtraEditors.PanelControl pnlAiOutput;
+        private DevExpress.XtraEditors.SimpleButton btnRefreshAiData;
+        private DevExpress.XtraEditors.SimpleButton btnAskAi;
+        private DevExpress.XtraEditors.SimpleButton btnCancelAi;
+        private DevExpress.XtraEditors.LabelControl lblAiStatus;
     }
 }
