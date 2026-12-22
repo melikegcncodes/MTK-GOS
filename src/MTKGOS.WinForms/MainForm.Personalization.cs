@@ -24,6 +24,9 @@ public partial class MainForm
         if (FindControl<PanelControl>("pnlHeader") is not { } header) return;
         _themeActions = new PanelControl { Name = "pnlThemeActions", Dock = DockStyle.Right, BorderStyle = BorderStyles.NoBorder };
         _themeButton = new SimpleButton { Name = "btnTheme", Text = "Tema" };
+        _pdfButton = new SimpleButton { Name = "btnExportPdf", Text = "PDF" };
+        _pdfButton.Click += (_, _) => ExportPdfReport();
+        _themeActions.Controls.Add(_pdfButton);
         _themeActions.Controls.Add(_themeButton);
         header.Controls.Add(_themeActions); _themeActions.BringToFront();
         // Ölçüler her yerleşimde gerçek istemci alanından hesaplanır. DPI ikinci kez çarpılmaz.
@@ -49,8 +52,10 @@ public partial class MainForm
             var gap = Math.Max(6, _themeButton.Font.Height / 2);
             var height = Math.Max(1, Math.Min(header.ClientSize.Height - 2 * gap, _themeButton.Font.Height * 2));
             var width = Math.Max(80, TextRenderer.MeasureText(_themeButton.Text, _themeButton.Font).Width + 4 * gap);
-            _themeActions.Width = width + 2 * gap;
-            _themeButton.Bounds = new Rectangle(gap, Math.Max(0, (header.ClientSize.Height - height) / 2), width, height);
+            _themeActions.Width = 2 * width + 3 * gap;
+            var top = Math.Max(0, (header.ClientSize.Height - height) / 2);
+            if (_pdfButton is not null) _pdfButton.Bounds = new Rectangle(gap, top, width, height);
+            _themeButton.Bounds = new Rectangle(width + 2 * gap, top, width, height);
             if (FindControl<LabelControl>("lblPageTitle") is { } title)
             {
                 title.AutoSizeMode = LabelAutoSizeMode.None; title.AutoEllipsis = true;

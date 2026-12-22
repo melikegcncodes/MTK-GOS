@@ -10,10 +10,11 @@ using MTKGOS.WinForms.Appearance;
 internal static class Program
 {
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
         System.Windows.Forms.Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         System.Windows.Forms.Application.EnableVisualStyles();
+        if (args.Length == 2 && args[0] == "--evidence") return ReportEvidence.Run(args[1]);
         var folder = Path.Combine(Path.GetTempPath(), "mtkgos-theme-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var store = new AppearanceStore(folder);
@@ -47,7 +48,7 @@ internal static class Program
             foreach (var bad in new[] { "{broken", new string('x', 70000), "{\"Theme\":999}" })
             { File.WriteAllText(store.SettingsPath, bad); var loaded = store.Load(); Check(loaded.Warning is not null && loaded.Settings.Theme == AppTheme.Light && File.ReadAllText(store.SettingsPath) == bad); }
         });
-        Test("Üç temada kartlar belirgin, üst düğme farklı ölçeklerde kesilmez ve kaldırılan araçlar yoktur", () =>
+        Test("Üç temada kartlar belirgin, Tema ve PDF düğmeleri farklı ölçeklerde kesilmez", () =>
         {
             foreach (var pair in new[] { (AppTheme.Light, "Office 2019 Colorful"), (AppTheme.Dark, "Office 2019 Black"), (AppTheme.Blue, "Office 2016 Colorful") })
             {
@@ -59,12 +60,14 @@ internal static class Program
                 var card = form.Controls.Find("pnlPartsMetric", true).OfType<PanelControl>().Single();
                 var content = form.Controls.Find("pnlContent", true).OfType<PanelControl>().Single();
                 Check(card.Appearance.Options.UseBackColor && card.Appearance.BackColor.ToArgb() != content.Appearance.BackColor.ToArgb());
-                Check(form.Controls.Find("btnExportExcel", true).Length == 0 && form.Controls.Find("btnExportPdf", true).Length == 0 && form.Controls.Find("picApplicationLogo", true).Length == 0);
+                var pdfButton = form.Controls.Find("btnExportPdf", true).OfType<SimpleButton>().Single();
+                Check(form.Controls.Find("btnExportExcel", true).Length == 0 && form.Controls.Find("picApplicationLogo", true).Length == 0);
                 void CheckLayout()
                 {
                     form.LayoutThemeActions();
                     Check(button.Height > button.Font.Height && button.Top >= 0 && button.Bottom <= header.ClientSize.Height);
                     Check(button.Left >= 0 && button.Right <= button.Parent!.ClientSize.Width);
+                    Check(pdfButton.Top >= 0 && pdfButton.Bottom <= header.ClientSize.Height && pdfButton.Right <= button.Left);
                 }
                 CheckLayout(); form.Scale(new SizeF(2, 2)); form.PerformLayout(); CheckLayout();
                 form.Scale(new SizeF(.75f, .75f)); form.PerformLayout(); CheckLayout();
@@ -72,6 +75,30 @@ internal static class Program
                 Check(dialog.Controls.OfType<ComboBoxEdit>().Single().Properties.Items.Count == 3);
                 Check(!dialog.Controls.OfType<PictureEdit>().Any() && !dialog.Controls.OfType<ColorPickEdit>().Any());
             }
+        });
+        Test("PDF geçerli filtreyi uygular, boş tabloyu reddeder ve kilitli hedefi korur", () =>
+        {
+            using var grid = new DevExpress.XtraGrid.GridControl();
+            using var view = new DevExpress.XtraGrid.Views.Grid.GridView(grid);
+            using var host = new XtraForm(); host.Controls.Add(grid);
+            grid.MainView = view; grid.Size = new Size(900, 400);
+            grid.DataSource = new[] { new { Kod = "DEMO-A", Stok = 7, Esik = 10 }, new { Kod = "DEMO-B", Stok = 5, Esik = 2 } };
+            host.Show(); System.Windows.Forms.Application.DoEvents();
+            grid.CreateControl(); grid.ForceInitialize(); view.PopulateColumns();
+            view.ActiveFilterString = "[Stok] < [Esik]";
+            var path = Path.Combine(folder, "kritik-stok.pdf");
+            MTKGOS.WinForms.Export.PdfReportExporter.Export(grid, "Kritik Stok", path);
+            var before = File.ReadAllBytes(path); Check(System.Text.Encoding.ASCII.GetString(before, 0, 5) == "%PDF-" && view.DataRowCount == 1);
+            using (var locked = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                try { MTKGOS.WinForms.Export.PdfReportExporter.Export(grid, "Kritik Stok", path); throw new InvalidOperationException("Ret bekleniyordu."); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+            Check(before.SequenceEqual(File.ReadAllBytes(path)) && Directory.GetFiles(folder, ".mtkgos-report-*").Length == 0);
+            view.ActiveFilterString = "[Stok] < 0";
+            try { MTKGOS.WinForms.Export.PdfReportExporter.Export(grid, "Boş", path); throw new InvalidOperationException("Ret bekleniyordu."); }
+            catch (ArgumentException) { }
+            Check(before.SequenceEqual(File.ReadAllBytes(path)));
         });
         Test("Yazma kilidinde eski tercih kaybolmaz ve geçici dosya temizlenir", () =>
         {

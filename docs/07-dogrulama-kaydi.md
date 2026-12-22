@@ -102,3 +102,11 @@ Dört kartta toplam 3 parça, 1 kritik parça, bugünkü satış 0 TL ve bugünk
 ![Mavi temada Parça Kataloğu](screenshots/tema/parca-katalogu-mavi.png)
 
 DEMO-A stok 7/eşik 10 ile kritik; DEMO-B 5/2 ve FLT-001 7/5 ile kritik değildir. Bu görüntüler yeni tema görünümünü belgeler; bütün iş akışlarının yeniden canlı denenmesi anlamına gelmez. Yeni resimler raporun güncel sürümüne eklenmiştir.
+
+## PDF raporu ve kurulum doğrulaması - 22 Aralık 2026
+
+Rapor şablonundaki PDF ve setup koşulları için `PdfReportExporter`, ortak PDF düğmesi ve `installer/MTKGOS.iss` eklendi. Bu ekleme önceki Excel/PDF kapsamının kaldırılmasından sonraki ayrı çalışmadır; Excel, ad/logo ve serbest renk özelliği eklenmedi.
+
+Alan modeli 9/9, geçici SQLite 40/40, ağsız AI HTTP 15/15 ve Windows tema/PDF 8/8 senaryo geçti. PDF senaryosu geçerli filtreyi, boş tablonun reddini ve kilitli hedef dosyasının korunmasını doğruladı. Gerçek katalog tablosundan 3 kayıtlı PDF oluşturulup metni ve görünümü incelendi; DevExpress değerlendirme yazısı korunuyor.
+
+Windows x64 self-contained yayın ve Inno Setup 6.7.4 kurulumu tamamlandı. Windows 11 ARM64 üzerinde x64 emülasyonuyla kurulum çıkış kodu 0; kurulu DLL ile yayın DLL'sinin SHA-256 değerleri eşleşti ve kurulu uygulama açıldı. Kurulum adımları ile gerçek tema penceresi ve modül görüntüleri yazılı raporda yer alıyor. Fiziksel x64 ve farklı Windows sürümleri denenmiş sayılmaz. Değerlendirme lisansı uyarısı devam ediyor; lisanslı dağıtım hakkı verilmiş değildir.

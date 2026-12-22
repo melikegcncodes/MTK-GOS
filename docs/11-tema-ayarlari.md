@@ -1,6 +1,6 @@
 # Tema ayarları
 
-Son kapsamda yalnız Açık, Koyu ve Mavi tema seçimi bulunur. Sağ üstteki Tema düğmesi seçim penceresini açar. Kaydet uygular ve kalıcılaştırır; Vazgeç mevcut tercihi korur. Uygulama adı MTK-GOS olarak sabittir. Logo, serbest renk, Excel ve PDF dışa aktarma kaldırılmıştır; dışa aktarma föyde isteğe bağlıdır.
+Görünüm kapsamında Açık, Koyu ve Mavi tema seçimi bulunur. Sağ üstteki Tema düğmesi seçim penceresini açar. Kaydet uygular ve kalıcılaştırır; Vazgeç mevcut tercihi korur. Uygulama adı MTK-GOS olarak sabittir. Logo, serbest renk ve Excel dışa aktarma yoktur. Rapor şablonunun PDF koşulu için dışa aktarma ayrı özellik olarak yeniden eklenmiştir; teknik sözleşmesi [PDF ve kurulum belgesindedir](12-pdf-ve-kurulum.md).
 
 ## Kalıcılık ve uyumluluk
 
