@@ -35,10 +35,20 @@ internal static class VisualPreview
             foreach (var (field, caption) in new[] { ("Code", "Parça Kodu"), ("Name", "Parça Adı"), ("Quantity", "Adet"), ("UnitPrice", "Birim Fiyat (TL)"), ("LineTotal", "Satır Toplamı (TL)") }) view.Columns[field].Caption = caption;
             view.OptionsBehavior.Editable = false;
             view.OptionsView.ShowGroupPanel = false;
+            foreach (var field in new[] { "UnitPrice", "LineTotal" })
+            {
+                view.Columns[field].DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+                view.Columns[field].DisplayFormat.FormatString = "n2";
+            }
             var history = Get<GridControl>("grdSalesHistory");
             history.DataSource = new[] { new { SatisNo = "S-DEMO-400", Musteri = "Demo Müşteri", Toplam = 400m, Tarih = new DateTime(2026, 12, 22, 10, 0, 0) } };
             history.ForceInitialize(); ((GridView)history.MainView).PopulateColumns(); ((GridView)history.MainView).OptionsBehavior.Editable = false;
             ((GridView)history.MainView).OptionsView.ShowGroupPanel = false;
+            var historyView = (GridView)history.MainView;
+            historyView.Columns["Toplam"].DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            historyView.Columns["Toplam"].DisplayFormat.FormatString = "n2";
+            historyView.Columns["Tarih"].DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            historyView.Columns["Tarih"].DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
             foreach (var name in new[] { "lookUpSaleCustomer", "lookUpSalePart" })
             {
                 var lookup = Get<LookUpEdit>(name);
@@ -49,6 +59,7 @@ internal static class VisualPreview
             Get<LabelControl>("lblSaleUnitPriceValue").Text = "100,00 TL";
             Get<LabelControl>("lblSaleTotalValue").Text = "200,00 TL";
             form.ShowDataPage(Get<PanelControl>("pnlSales"), "Satışlar");
+            form.ActiveControl = grid;
             System.Windows.Forms.Application.DoEvents();
             form.Text = "MTK-GOS · Görsel kontrol · Sentetik veriler";
             using var image = new Bitmap(form.Width, form.Height);
