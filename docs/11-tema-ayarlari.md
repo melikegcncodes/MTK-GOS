@@ -14,4 +14,6 @@ DevExpress skin uygulamasına ek olarak başlık, gezinme, içerik ve dört öze
 
 ## Doğrulama
 
+22 Aralık 2026: Windows'ta 7/7 tema senaryosu geçti. 9/9 alan modeli, 40/40 SQLite ve 15/15 ağsız AI HTTP senaryosu da başarılıdır. Ayrı yerel klondan çözüm 0 hatayla derlendi. DevExpress değerlendirme lisansı uyarısı bulunur. Görsel son kontrol, düzeltilmiş uygulamadan alınan gerçek ekran görüntüleriyle ayrıca yapılır.
+
 `dotnet run --project tests/MTKGOS.WinForms.Scenarios` ayrı geçici tercih dosyasında varsayılanı, kalıcılığı, eski ayar uyumluluğunu, geçersiz/bozuk/aşırı büyük JSON'u, üç temayı, kart ayrımını, farklı ölçeklerde üst düğmenin sınırlarını, kaldırılan kontrollerin yokluğunu ve yazma kilidinde dosya korunmasını denetler. Kullanıcının çalışma veritabanını ve gerçek tema dosyasını değiştirmez.

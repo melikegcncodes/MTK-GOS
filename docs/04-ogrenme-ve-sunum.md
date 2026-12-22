@@ -20,7 +20,7 @@
 | Çoktan çoğa ilişki | PartVehicleCompatibility | Parça ve aracı motor/yıl ayrıntısıyla bağlar; bir ilişkiyi silmek kartları silmez |
 | Katmanlar | Domain/Application/Infrastructure/WinForms | İş kuralı form görünümünden ve veritabanından ayrılır |
 
-Interface'ler ve EF uygulamaları kullanımdadır. IStockAdvisor ve HttpClient kullanan OpenAiStockAdvisor uygulanmıştır; canlı model yanıtı henüz doğrulanmadı. AI önerisi stok yazmaz ve müşteri iletişim bilgisi göndermez. Her adımda belge gerçek kod durumuyla güncellenir. EF için parametresiz private constructor ve private setter, ORM'nin veriyi yüklemesine olanak tanır; kullanıcı kodu açık constructor/metotlarla kurallara uyar. DB foreign key, benzersizlik, CHECK, transaction ve uyumluluk çakışma trigger'larıyla ayrıca korunur.
+Interface'ler ve EF uygulamaları kullanımdadır. IStockAdvisor ve HttpClient kullanan OpenAiStockAdvisor uygulanmıştır; öğrencinin sağladığı canlı yanıt ve bağlantı hatası ekranları raporda yer alır. AI önerisi stok yazmaz ve müşteri iletişim bilgisi göndermez. Her adımda belge gerçek kod durumuyla güncellenir. EF için parametresiz private constructor ve private setter, ORM'nin veriyi yüklemesine olanak tanır; kullanıcı kodu açık constructor/metotlarla kurallara uyar. DB foreign key, benzersizlik, CHECK, transaction ve uyumluluk çakışma trigger'larıyla ayrıca korunur.
 
 ## Raporun zorunlu başlıkları
 

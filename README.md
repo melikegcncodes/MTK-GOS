@@ -4,7 +4,7 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 
 ## Durum
 
-DevExpress ana formu, katalog, stok, müşteri/tedarikçi, çok satırlı satış, araç uyumluluğu ve AI stok asistanı ekranları hazırdır. Öğrenci temel iş akışlarını, gerçek AI yanıtını ve bağlantı hatasını denediğini bildirdi; katalog/satış görüntüleri doğrulama kaydındadır. Araç uyumluluğunun 21 kontrolü, panel hiyerarşisi ve Dock sırası doğrulandı; bütün canlı UI kabul senaryoları bağımsız olarak gözlenmiş sayılmaz. Açık, Koyu ve Mavi tema seçimi eklendi. Son kapsamda uygulama adı/logo ve Excel/PDF dışa aktarma bulunmaz. Raporun bu yeni özelliklere göre son güncellemesi ve teslim kontrolleri ayrıca yapılmalıdır. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
+DevExpress ana formu, katalog, stok, müşteri/tedarikçi, çok satırlı satış, araç uyumluluğu ve AI stok asistanı ekranları hazırdır. Öğrenci temel iş akışlarını, gerçek AI yanıtını ve bağlantı hatasını denediğini bildirdi; katalog/satış görüntüleri doğrulama kaydındadır. Araç uyumluluğunun 21 kontrolü, panel hiyerarşisi ve Dock sırası doğrulandı; bütün canlı UI kabul senaryoları bağımsız olarak gözlenmiş sayılmaz. Açık, Koyu ve Mavi tema seçimi eklendi. Son kapsamda uygulama adı/logo ve Excel/PDF dışa aktarma bulunmaz. Yazılı rapor son tema kapsamı ve gerçek Mavi tema görüntüleriyle güncellendi. Öğretmenin depo erişimi ve canlı demo provası teslim aşamasında kontrol edilmelidir. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
 
 ## Teknolojiler
 
@@ -34,7 +34,7 @@ dotnet run --project tests/MTKGOS.Infrastructure.Scenarios
 
 Bu komutlar alan modelini ve gerçek geçici SQLite dosyasıyla veri erişimini doğrular. Öğrencinin çalışma veritabanını değiştirmez. Formlar öğrenci tarafından Visual Studio Designer, Toolbox ve Properties ile tasarlanır; iş kodu ayrı dosyalarda tutulur.
 
-Tema için Windows'ta `dotnet run --project tests/MTKGOS.WinForms.Scenarios` komutu geçici ayar dosyalarıyla çalışır. Açık uygulama DLL dosyalarını kilitliyorsa önce kapatılmalı veya ayrı derleme çıktı klasörü kullanılmalıdır.
+Tema için Windows'ta `dotnet run --project tests/MTKGOS.WinForms.Scenarios`: **7/7 başarılı**. Komut geçici ayar dosyalarıyla çalışır. Ayrı yerel klondan temiz Windows derlemesi 0 hatayla tamamlandı. Açık uygulama DLL dosyalarını kilitliyorsa önce kapatılmalı veya ayrı derleme çıktı klasörü kullanılmalıdır.
 
 Hazırlık doğrulaması: **9/9 alan modeli, 40/40 SQLite ve 15/15 ağsız AI HTTP senaryosu başarılı.** Windows hedefli WinForms projesi Mac'te `dotnet build src/MTKGOS.WinForms -p:EnableWindowsTargeting=true` ile 0 hatayla derlendi; hazırlık makinesinde iki DevExpress değerlendirme/lisans uyarısı var. Kontroller arasında transaction arızası, çakışma, eski şemadan veri koruyarak yükseltme, çok satırlı satış, tekrar isteğinde çift kayıt oluşmaması, geçmiş satış fiyatı, araç CRUD, ilişki silme koruması, inclusive yıl filtresi ve eşzamanlı çakışan uyumluluğun DB tarafından reddedilmesi bulunur. Araç uyumluluğunun bütün canlı UI kabul denemeleri henüz bağımsız olarak gözlenmedi. Canlı AI yanıtı ve bağlantı kesintisi denemesi öğrencinin bildirimine ve sağladığı görüntülere dayanır. HTTP senaryoları taklit yanıtlarla çalışır, gerçek API isteği veya harcama oluşturmaz. Öğrencinin önceki UI sonuçları kendi bildirimine ve sağladığı görüntülere dayanır.
 

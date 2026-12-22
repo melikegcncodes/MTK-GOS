@@ -87,3 +87,18 @@ Bu kayıtlar kalıcı eşleştirmeyi gösterir. Mevcut örnek veri, bir parçan�
 ## AI hazırlık doğrulaması — 21 Aralık 2026
 
 IStockAdvisor, veri anlık görüntüsü, OpenAiStockAdvisor ve MainForm.AI bağlantıları eklendi. 15/15 ağsız HTTP senaryosu geçti: veri kapsamı, çok parçalı metin yanıtı, boş veri/anahtar, HTTP 400/401/403/404/429/500, bağlantı, bozuk/boş/kısmi yanıt, zaman aşımı ve iptal. Gerçek sağlayıcıya istek gönderilmedi, ödeme/anahtar kurulumu yapılmadı. Windows hedefli yeni WinForms kodu 0 hatayla derlendi; Designer ve canlı model yanıtı bekliyor.
+
+
+## Son tema kapsamı ve gerçek görüntüler 22 Aralık 2026
+
+Kullanıcının son isteğiyle yalnız Açık, Koyu ve Mavi tema seçimi bırakıldı. Ad/logo, serbest renk ve Excel/PDF dışa aktarma kaldırıldı. `16cd84b` tema düzeltmesi Windows projesine aktarıldı. Ayrı yerel klondan derleme 0 hata; 9/9 alan modeli, 40/40 SQLite, 15/15 ağsız AI HTTP ve 7/7 Windows tema kontrolü başarılıdır. Yeni kontroller eski tercih dosyasına uyumu, bozuk/aşırı büyük JSON'u, yazma kilidini ve farklı ölçeklerde düğmenin başlık sınırları içinde kalmasını kapsar. Kullanıcının çalışma DB'si değiştirilmedi.
+
+Kullanıcı masaüstüne GenelBakış ve ParçaKataloğu adlarıyla iki gerçek görüntü kaydetti. Arşiv ve depo kopyaları kaynakla aynı SHA-256 değerine sahiptir; resimler değiştirilmedi. İki görüntü de Mavi temaya aittir; Koyu temanın canlı ekran görüntüsü olarak sunulmaz.
+
+![Mavi temada Genel Bakış](screenshots/tema/genel-bakis-mavi.png)
+
+Dört kartta toplam 3 parça, 1 kritik parça, bugünkü satış 0 TL ve bugünkü hareket 0 görünür. Kartlar zeminden ayrılır. Sağ üstte yalnız Tema düğmesi vardır ve yazısı tam görünür.
+
+![Mavi temada Parça Kataloğu](screenshots/tema/parca-katalogu-mavi.png)
+
+DEMO-A stok 7/eşik 10 ile kritik; DEMO-B 5/2 ve FLT-001 7/5 ile kritik değildir. Bu görüntüler yeni tema görünümünü belgeler; bütün iş akışlarının yeniden canlı denenmesi anlamına gelmez. Yeni resimler raporun güncel sürümüne eklenmiştir.
