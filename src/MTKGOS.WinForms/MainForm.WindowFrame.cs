@@ -1,38 +1,54 @@
 using System.Runtime.InteropServices;
+using DevExpress.Skins;
+using DevExpress.Skins.XtraForm;
+using DevExpress.Utils;
+using DevExpress.Utils.Drawing;
 
 namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    // Windows başlığı korunur: sürükleme, Snap ve sistem düğmeleri Windows tarafından yönetilir.
-    private const int DwmDarkMode = 20, DwmBorderColor = 34, DwmCaptionColor = 35, DwmTextColor = 36;
+    // XtraForm başlığı skin tarafından çizilir. Yalnız arka plan ve yazı özelleştirilir;
+    // sistem düğmeleri, hit-test, sürükleme ve boyutlandırma DevExpress/Windows'ta kalır.
+    protected override FormPainter CreateFormBorderPainter() => new ThemeFormPainter(this, LookAndFeel);
 
-    [DllImport("dwmapi.dll", ExactSpelling = true)]
-    private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
+    private sealed class ThemeFormPainter(MainForm form, ISkinProvider provider) : FormPainter(form, provider)
+    {
+        protected override void DrawBackground(GraphicsCache cache)
+        {
+            base.DrawBackground(cache);
+            if (!SystemInformation.HighContrast && form._uiColors is { } p)
+                cache.FillRectangle(p.Sidebar, CaptionBounds);
+        }
+
+        protected override void DrawText(GraphicsCache cache)
+        {
+            if (SystemInformation.HighContrast || form._uiColors is not { } p)
+            { base.DrawText(cache); return; }
+            if (string.IsNullOrEmpty(Text) || TextBounds.IsEmpty) return;
+            using var appearance = new AppearanceObject(GetDefaultAppearance());
+            appearance.ForeColor = p.Text;
+            appearance.Font = form.UiFont(9.5f);
+            appearance.TextOptions.VAlignment = VertAlignment.Center;
+            appearance.TextOptions.Trimming = Trimming.EllipsisCharacter;
+            cache.DrawString(Text, appearance.Font, appearance.GetForeBrush(cache), TextBounds, appearance.GetStringFormat());
+        }
+    }
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool RedrawWindow(IntPtr window, IntPtr rectangle, IntPtr region, uint flags);
 
     private void ApplyWindowFrame()
     {
-        // Özel başlık renkleri Windows 11'den itibaren desteklenir. Eski sistemlerde doğal başlık kalır.
-        if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) || !IsHandleCreated || _uiColors is not { } p) return;
-        var caption = SystemInformation.HighContrast ? -1 : ColorTranslator.ToWin32(p.Sidebar);
-        var text = SystemInformation.HighContrast ? -1 : ColorTranslator.ToWin32(p.Text);
-        var border = SystemInformation.HighContrast ? -1 : ColorTranslator.ToWin32(p.Border);
-        var dark = !SystemInformation.HighContrast && p.Dark ? 1 : 0;
-        _ = DwmSetWindowAttribute(Handle, DwmDarkMode, ref dark, sizeof(int));
-        _ = DwmSetWindowAttribute(Handle, DwmCaptionColor, ref caption, sizeof(int));
-        _ = DwmSetWindowAttribute(Handle, DwmTextColor, ref text, sizeof(int));
-        _ = DwmSetWindowAttribute(Handle, DwmBorderColor, ref border, sizeof(int));
+        if (!IsHandleCreated) return;
+        // RDW_INVALIDATE | RDW_UPDATENOW | RDW_FRAME: istemci dışındaki başlık da yenilenir.
+        _ = RedrawWindow(Handle, IntPtr.Zero, IntPtr.Zero, 0x501);
     }
 
     protected override void OnHandleCreated(EventArgs e)
     {
         base.OnHandleCreated(e);
-        ApplyWindowFrame();
-    }
-
-    protected override void OnActivated(EventArgs e)
-    {
-        base.OnActivated(e);
         ApplyWindowFrame();
     }
 

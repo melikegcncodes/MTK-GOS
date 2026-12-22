@@ -33,7 +33,7 @@ internal static class WindowFrameScenario
                 _ = form.Handle;
                 if (form.FormBorderStyle != FormBorderStyle.Sizable || !form.ControlBox || !form.MinimizeBox || !form.MaximizeBox)
                     throw new InvalidOperationException("Doğal pencere işlemleri korunmadı.");
-                if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) || SystemInformation.HighContrast) return;
+                if (SystemInformation.HighContrast) return;
                 System.Windows.Forms.Application.DoEvents();
                 _ = DwmFlush();
                 using var image = new Bitmap(form.Width, form.Height);
