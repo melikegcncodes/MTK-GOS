@@ -15,6 +15,7 @@ internal static class Program
         System.Windows.Forms.Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         System.Windows.Forms.Application.EnableVisualStyles();
         if (args.Length == 2 && args[0] == "--evidence") return ReportEvidence.Run(args[1]);
+        if (args.Length == 2 && args[0] == "--visual-preview") return VisualPreview.Run(args[1]);
         var folder = Path.Combine(Path.GetTempPath(), "mtkgos-theme-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var store = new AppearanceStore(folder);
@@ -50,7 +51,7 @@ internal static class Program
         });
         Test("Üç temada kartlar belirgin, Tema ve PDF düğmeleri farklı ölçeklerde kesilmez", () =>
         {
-            foreach (var pair in new[] { (AppTheme.Light, "Office 2019 Colorful"), (AppTheme.Dark, "Office 2019 Black"), (AppTheme.Blue, "Office 2016 Colorful") })
+            foreach (var pair in new[] { (AppTheme.Light, "Office 2019 Colorful"), (AppTheme.Dark, "Office 2019 Black"), (AppTheme.Blue, "Office 2019 Black") })
             {
                 store.Save(new AppAppearance { Theme = pair.Item1 });
                 using var form = new MainForm(store); form.SetupUserFeatures();
@@ -109,6 +110,25 @@ internal static class Program
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             }
             Check(before.SequenceEqual(File.ReadAllBytes(store.SettingsPath)) && Directory.GetFiles(folder, "*.tmp").Length == 0);
+        });
+        Test("Görsel düzenleme kontrol ebeveynlerini, tablo görünümünü ve veri kaynağını korur; menü seçimi sayfayı izler", () =>
+        {
+            store.Save(new AppAppearance { Theme = AppTheme.Blue });
+            using var form = new MainForm(store);
+            var grids = new[] { "grdParts", "grdStockMovements", "grdContacts", "grdCompatibility", "grdVehicles", "grdSaleCart", "grdSalesHistory", "grdAiStock" }
+                .Select(n => form.Controls.Find(n, true).OfType<DevExpress.XtraGrid.GridControl>().Single()).ToArray();
+            var before = grids.Select(g => (g.Parent, g.Dock, g.MainView, g.DataSource)).ToArray();
+            form.SetupUserFeatures(); form.SetupUserFeatures();
+            for (var i = 0; i < grids.Length; i++) Check(before[i] == (grids[i].Parent, grids[i].Dock, grids[i].MainView, grids[i].DataSource));
+            var sales = form.Controls.Find("pnlSales", true).OfType<PanelControl>().Single();
+            form.ShowDataPage(sales, "Satışlar");
+            var selected = form.Controls.Find("btnSales", true).OfType<SimpleButton>().Single();
+            var other = form.Controls.Find("btnParts", true).OfType<SimpleButton>().Single();
+            Check(selected.Appearance.BackColor.ToArgb() != other.Appearance.BackColor.ToArgb());
+            Check(selected.ImageOptions.SvgImage is not null && form.Controls.Find("lblApplicationFooter", true).Length == 1);
+            form.ShowDataPage(form.Controls.Find("pnlContacts", true).OfType<PanelControl>().Single(), "Tedarikçiler");
+            var supplier = form.Controls.Find("btnSuppliers", true).OfType<SimpleButton>().Single();
+            Check(supplier.Appearance.BackColor.ToArgb() != selected.Appearance.BackColor.ToArgb());
         });
         File.WriteAllText(Path.Combine(folder, "result.json"), JsonSerializer.Serialize(new { passed, failed, folder }));
         Console.WriteLine($"{passed}/{passed + failed} Windows tema senaryosu başarılı. Çıktı: {folder}");

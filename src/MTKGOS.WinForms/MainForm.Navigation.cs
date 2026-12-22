@@ -6,7 +6,7 @@ public partial class MainForm
 {
     private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales", "pnlCompatibility", "pnlAiAssistant"];
 
-    private void ShowDataPage(PanelControl? page, string title)
+    internal void ShowDataPage(PanelControl? page, string title)
     {
         CancelAiIfLeaving(page);
         foreach (var name in DataPageNames)
@@ -16,6 +16,7 @@ public partial class MainForm
         }
         page?.BringToFront();
         SetLabel("lblPageTitle", title);
+        UpdateNavigationSelection(page, title);
     }
     private void SetDataPagesEnabled(bool enabled)
     {
