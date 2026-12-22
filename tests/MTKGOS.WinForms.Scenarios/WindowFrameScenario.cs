@@ -51,6 +51,15 @@ internal static class WindowFrameScenario
             }
             CheckFrame();
             form.RebuildHandle(); CheckFrame();
+            form.ShowDataPage(form.Controls.Find("pnlContacts", true).OfType<PanelControl>().Single(), "Müşteriler");
+            System.Windows.Forms.Application.DoEvents();
+            foreach (var name in new[] { "txtContactName", "searchContacts" })
+            {
+                var edit = form.Controls.Find(name, true).OfType<TextEdit>().Single();
+                using var graphics = edit.CreateGraphics();
+                if (edit.Height < Math.Ceiling(edit.Properties.Appearance.Font.GetHeight(graphics)) + 4 || edit.Bottom > edit.Parent!.ClientSize.Height)
+                    throw new InvalidOperationException("Tek satırlı editör yazısı kesiliyor: " + name);
+            }
         }
     }
 }

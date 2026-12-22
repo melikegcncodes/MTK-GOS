@@ -42,6 +42,11 @@ public partial class MainForm
         {
             _referenceStyleReady = true;
             foreach (var panel in Descendants(this).OfType<PanelControl>()) panel.Paint += PaintReferencePanel;
+            foreach (var edit in Descendants(this).OfType<TextEdit>().Where(x => x is not MemoEdit))
+            {
+                edit.HandleCreated += (_, _) => EnsureSingleLineHeight(edit);
+                edit.SizeChanged += (_, _) => EnsureSingleLineHeight(edit);
+            }
             if (FindControl<PanelControl>("pnlNavigation") is { } navigation)
             {
                 var footer = new LabelControl { Name = "lblApplicationFooter", Dock = DockStyle.Bottom,
@@ -87,6 +92,7 @@ public partial class MainForm
             PaintAppearance(edit.Properties.AppearanceFocused, p.Raised, p.Text, p.Accent);
             PaintAppearance(edit.Properties.AppearanceDisabled, p.Surface, p.Muted, p.Border);
             if (edit is SearchControl search) search.Properties.NullValuePrompt = "Aramak için yazınız…";
+            if (edit is TextEdit text && text is not MemoEdit) EnsureSingleLineHeight(text);
         }
         foreach (var button in Descendants(this).OfType<SimpleButton>()) StyleActionButton(button);
         foreach (var grid in Descendants(this).OfType<GridControl>())
@@ -112,6 +118,14 @@ public partial class MainForm
         (int)(first.R * (1 - amount) + second.R * amount),
         (int)(first.G * (1 - amount) + second.G * amount),
         (int)(first.B * (1 - amount) + second.B * amount));
+
+    private void EnsureSingleLineHeight(TextEdit edit)
+    {
+        if (!edit.IsHandleCreated || edit.IsDisposed || edit.Properties.AutoHeight) return;
+        using var graphics = edit.CreateGraphics();
+        var minimum = (int)Math.Ceiling(edit.Properties.Appearance.Font.GetHeight(graphics)) + (int)(6 * DeviceDpi / 96f);
+        if (edit.Height < minimum) edit.Height = minimum;
+    }
 
     private void StyleActionButton(SimpleButton button)
     {

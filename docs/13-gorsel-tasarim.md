@@ -10,12 +10,15 @@ Sol menüde açık sayfa mavi vurguyla gösterilir. Müşteriler ve Tedarikçile
 
 Tablo veri kaynakları, MainView, sütun tanımları, düzenleme izinleri ve filtreler korunur. Referanstaki ek istatistik kartları veya yeni işlev gerektiren sekmeler eklenmedi.
 
+`MainForm.WindowFrame.cs`, XtraForm'un `CreateFormBorderPainter` metodundan `ThemeFormPainter` döndürür. Çizici yalnız başlık arka planını ve yazısını aynı paletle boyar. DevExpress skin düğmeleri, standart pencere çerçevesi ve etkileşim mekanizması korunur. Tema değişiminde istemci dışı başlık da yeniden çizdirilir. Yüksek karşıtlıkta temel skin çizimi kullanılır.
+
 ## Doğrulama
 
 - Alan modeli: 9/9; gerçek geçici SQLite: 40/40; ağsız AI HTTP: 15/15 senaryo başarılı.
-- Windows: 9/9 tema/PDF/görünüm senaryosu başarılı; üç temada ölçekli başlık düğmeleri, seçili menü, mevcut tablo ebeveyni/Dock/MainView/veri kaynağının korunması kontrol edildi.
+- Windows: 10/10 tema/PDF/görünüm senaryosu başarılı; üç temada ölçekli başlık düğmeleri, seçili menü, mevcut tablo ebeveyni/Dock/MainView/veri kaynağının korunması kontrol edildi. Gerçek test penceresinin başlık çizimindeki renk, üç paletle ve handle yenilendikten sonra karşılaştırıldı.
 - Windows derlemesi: 0 hata. Hazırlık ortamında DevExpress değerlendirme/lisans uyarıları bulunur.
 - Üç temanın satış ekranı ayrı bir test formunda sentetik verilerle çizdirilerek incelendi. Bu görüntüler kullanıcının gerçek kayıtlarıyla yapılmış canlı kabul denemesi değildir. Üretim veritabanı veya gerçek AI API isteği kullanılmaz.
+- Yazılı raporun 22 Aralık modül görüntüleri `ReportEvidence` aracının açtığı uygulama formundan, mevcut kayıtlar listelenerek alınmıştır. Bu araç satış tamamlamaz veya AI yanıtı istemez. Rapor önceki gerçek AI yanıtı ve kurulum görüntülerini kendi tarihlerinde korur.
 
 Sentetik görsel kontrol komutu (Windows):
 
