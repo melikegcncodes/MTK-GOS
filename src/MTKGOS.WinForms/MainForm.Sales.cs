@@ -9,14 +9,12 @@ using MTKGOS.Application.Contacts;
 using MTKGOS.Application.Sales;
 using MTKGOS.Domain.Entities;
 using MTKGOS.Domain.Exceptions;
-using MTKGOS.Infrastructure.Data;
-using MTKGOS.Infrastructure.Sales;
 
 namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private readonly ISalesService _salesService = new EfSalesService(InventoryDatabase.DefaultPath);
+    private readonly ISalesService _salesService;
     private readonly SaleCart _saleCart = new();
     private SalesControls? _salesUi;
     private IReadOnlyList<PartRow> _saleParts = [];
@@ -27,14 +25,14 @@ public partial class MainForm
     private void InitializeSales()
     {
         var button = FindControl<SimpleButton>("btnSales");
-        if (button is not null) button.Click += async (_, _) => await RunCatalogActionAsync(OpenSalesAsync);
+        if (button is not null) button.Click += async (_, _) => await RunNavigationAsync(OpenSalesAsync);
     }
     private async Task OpenSalesAsync()
     {
         _salesUi ??= BindSalesControls();
-        await _catalog.InitializeAsync(_catalogLifetime.Token);
+        ShowDataPage(_salesUi.Panel, "Satışlar");
+        await EnsureDatabaseReadyAsync();
         await RefreshSalesDataAsync();
-        if (!IsDisposed) ShowDataPage(_salesUi.Panel, "Satışlar");
     }
     private SalesControls BindSalesControls()
     {
@@ -116,10 +114,10 @@ public partial class MainForm
         var ui = _salesUi!;
         var keepCustomer = ui.Customer.EditValue;
         var keepPart = ui.Part.EditValue;
-        var customers = await _contactService.ListAsync(ContactKind.Customer, _catalogLifetime.Token);
-        _saleParts = await _catalog.ListPartsAsync(_catalogLifetime.Token);
-        var history = await _salesService.ListAsync(_catalogLifetime.Token);
-        var revenue = await _salesService.TodayRevenueAsync(_catalogLifetime.Token);
+        var customers = await RunDatabaseAsync(() => _contactService.ListAsync(ContactKind.Customer, _catalogLifetime.Token));
+        _saleParts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
+        var history = await RunDatabaseAsync(() => _salesService.ListAsync(_catalogLifetime.Token));
+        var revenue = await RunDatabaseAsync(() => _salesService.TodayRevenueAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         _bindingSales = true;
         try
@@ -132,19 +130,18 @@ public partial class MainForm
         finally { _bindingSales = false; }
         UpdateSalePrice();
         RenderSaleCart();
-        ui.HistoryGrid.DataSource = history.ToList();
-        ui.HistoryGrid.ForceInitialize();
-        ui.HistoryView.PopulateColumns();
-        SetColumn(ui.HistoryView, nameof(SaleSummary.Id), "Kimlik", false);
-        SetColumn(ui.HistoryView, nameof(SaleSummary.OccurredAtUtc), "UTC", false);
-        SetColumn(ui.HistoryView, nameof(SaleSummary.Number), "Satış No");
-        SetColumn(ui.HistoryView, nameof(SaleSummary.CustomerName), "Müşteri");
-        SetColumn(ui.HistoryView, nameof(SaleSummary.LocalTime), "Tarih / Saat");
-        SetColumn(ui.HistoryView, nameof(SaleSummary.TotalAmount), "Toplam (TL)");
-        FormatSalesMoney(ui.HistoryView, nameof(SaleSummary.TotalAmount));
-        var date = ui.HistoryView.Columns[nameof(SaleSummary.LocalTime)];
-        if (date is not null) { date.DisplayFormat.FormatType = FormatType.DateTime; date.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm:ss"; }
-        ui.HistoryView.BestFitColumns();
+        UpdateGrid(ui.HistoryGrid, ui.HistoryView, history.ToList(), () =>
+        {
+            SetColumn(ui.HistoryView, nameof(SaleSummary.Id), "Kimlik", false);
+            SetColumn(ui.HistoryView, nameof(SaleSummary.OccurredAtUtc), "UTC", false);
+            SetColumn(ui.HistoryView, nameof(SaleSummary.Number), "Satış No");
+            SetColumn(ui.HistoryView, nameof(SaleSummary.CustomerName), "Müşteri");
+            SetColumn(ui.HistoryView, nameof(SaleSummary.LocalTime), "Tarih / Saat");
+            SetColumn(ui.HistoryView, nameof(SaleSummary.TotalAmount), "Toplam (TL)");
+            FormatSalesMoney(ui.HistoryView, nameof(SaleSummary.TotalAmount));
+            var date = ui.HistoryView.Columns[nameof(SaleSummary.LocalTime)];
+            if (date is not null) { date.DisplayFormat.FormatType = FormatType.DateTime; date.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm:ss"; }
+        });
         SetLabel("lblSalesValue", Money(revenue));
     }
     private void UpdateSalePrice()
@@ -177,17 +174,16 @@ public partial class MainForm
     private void RenderSaleCart()
     {
         if (_salesUi is not { } ui) return;
-        ui.CartGrid.DataSource = _saleCart.Items.ToList();
-        ui.CartGrid.ForceInitialize();
-        ui.CartView.PopulateColumns();
-        SetColumn(ui.CartView, nameof(CartRow.PartId), "Kimlik", false);
-        SetColumn(ui.CartView, nameof(CartRow.Code), "Parça Kodu");
-        SetColumn(ui.CartView, nameof(CartRow.Name), "Parça Adı");
-        SetColumn(ui.CartView, nameof(CartRow.Quantity), "Adet");
-        SetColumn(ui.CartView, nameof(CartRow.UnitPrice), "Birim Fiyat (TL)");
-        SetColumn(ui.CartView, nameof(CartRow.LineTotal), "Satır Toplamı (TL)");
-        FormatSalesMoney(ui.CartView, nameof(CartRow.UnitPrice), nameof(CartRow.LineTotal));
-        ui.CartView.BestFitColumns();
+        UpdateGrid(ui.CartGrid, ui.CartView, _saleCart.Items.ToList(), () =>
+        {
+            SetColumn(ui.CartView, nameof(CartRow.PartId), "Kimlik", false);
+            SetColumn(ui.CartView, nameof(CartRow.Code), "Parça Kodu");
+            SetColumn(ui.CartView, nameof(CartRow.Name), "Parça Adı");
+            SetColumn(ui.CartView, nameof(CartRow.Quantity), "Adet");
+            SetColumn(ui.CartView, nameof(CartRow.UnitPrice), "Birim Fiyat (TL)");
+            SetColumn(ui.CartView, nameof(CartRow.LineTotal), "Satır Toplamı (TL)");
+            FormatSalesMoney(ui.CartView, nameof(CartRow.UnitPrice), nameof(CartRow.LineTotal));
+        });
         ui.Total.Text = Money(_saleCart.Total);
     }
     private async Task CompleteSaleAsync()
@@ -197,7 +193,7 @@ public partial class MainForm
         if (_saleCart.Items.Count == 0) throw new BusinessRuleException("Sepet boş. Önce parça ekleyiniz.");
         if (XtraMessageBox.Show(this, $"{ui.Customer.Text}\nToplam: {Money(_saleCart.Total)}\nSatış kaydedilsin mi?", "Satış onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         var request = new CheckoutRequest(_checkoutRequestId, customerId, _saleCart.ToRequestLines());
-        var result = await _salesService.CheckoutAsync(request, _catalogLifetime.Token);
+        var result = await RunDatabaseAsync(() => _salesService.CheckoutAsync(request, _catalogLifetime.Token));
         if (IsDisposed) return;
         ClearSaleCart();
         await RefreshSalesDataAsync();
@@ -209,7 +205,7 @@ public partial class MainForm
     {
         var ui = _salesUi!;
         if (ui.HistoryView.GetFocusedRow() is not SaleSummary sale) throw new BusinessRuleException("Geçmiş tablosundan bir satış seçiniz.");
-        var rows = await _salesService.GetLinesAsync(sale.Id, _catalogLifetime.Token);
+        var rows = await RunDatabaseAsync(() => _salesService.GetLinesAsync(sale.Id, _catalogLifetime.Token));
         if (IsDisposed) return;
         var text = sale.Number + "\n" + sale.CustomerName + "\n\n" +
             string.Join("\n", rows.Select(x => $"{x.PartCode} · {x.PartName}: {x.Quantity} × {Money(x.UnitPrice)} = {Money(x.LineTotal)}")) +

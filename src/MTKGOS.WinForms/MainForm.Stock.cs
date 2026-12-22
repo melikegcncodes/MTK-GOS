@@ -7,14 +7,12 @@ using DevExpress.XtraGrid.Views.Grid;
 using MTKGOS.Application.Catalog;
 using MTKGOS.Application.Stock;
 using MTKGOS.Domain.Exceptions;
-using MTKGOS.Infrastructure.Data;
-using MTKGOS.Infrastructure.Stock;
 
 namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private readonly IStockService _stockService = new EfStockService(InventoryDatabase.DefaultPath);
+    private readonly IStockService _stockService;
     private StockControls? _stockControls;
     private IReadOnlyList<PartRow> _stockParts = [];
     private IReadOnlyList<StockMovementRow> _stockRows = [];
@@ -24,16 +22,15 @@ public partial class MainForm
     {
         var button = FindControl<SimpleButton>("btnStockMovements");
         if (button is not null)
-            button.Click += async (_, _) => await RunCatalogActionAsync(OpenStockAsync);
+            button.Click += async (_, _) => await RunNavigationAsync(OpenStockAsync);
     }
 
     private async Task OpenStockAsync()
     {
         _stockControls ??= BindStockControls();
-        await _catalog.InitializeAsync(_catalogLifetime.Token);
-        await ReloadStockAsync();
-        if (IsDisposed) return;
         ShowDataPage(_stockControls.Panel, "Stok Hareketleri");
+        await EnsureDatabaseReadyAsync();
+        await ReloadStockAsync();
     }
 
     private StockControls BindStockControls()
@@ -92,9 +89,9 @@ public partial class MainForm
     {
         var ui = _stockControls!;
         var keepId = selectedPartId ?? (ui.Part.EditValue is Guid id ? id : (Guid?)null);
-        _stockParts = await _catalog.ListPartsAsync(_catalogLifetime.Token);
-        _stockRows = await _stockService.ListMovementsAsync(_catalogLifetime.Token);
-        var today = await _stockService.CountTodayAsync(_catalogLifetime.Token);
+        _stockParts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
+        _stockRows = await RunDatabaseAsync(() => _stockService.ListMovementsAsync(_catalogLifetime.Token));
+        var today = await RunDatabaseAsync(() => _stockService.CountTodayAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         _rebindingStock = true;
         try
@@ -122,32 +119,31 @@ public partial class MainForm
         if (_stockControls is not { } ui) return;
         var text = ui.Search.Text.Trim();
         bool Contains(string value) => value.Contains(text, StringComparison.CurrentCultureIgnoreCase);
-        ui.Grid.DataSource = _stockRows.Where(x => text.Length == 0 || Contains(x.PartCode) ||
-            Contains(x.PartName) || Contains(x.Reference) || Contains(x.Operation)).ToList();
-        ui.Grid.ForceInitialize();
-        ui.View.PopulateColumns();
-        SetColumn(ui.View, nameof(StockMovementRow.Id), "Kimlik", false);
-        SetColumn(ui.View, nameof(StockMovementRow.PartId), "Parça kimliği", false);
-        SetColumn(ui.View, nameof(StockMovementRow.Type), "Tür kodu", false);
-        SetColumn(ui.View, nameof(StockMovementRow.Quantity), "Miktar", false);
-        SetColumn(ui.View, nameof(StockMovementRow.OccurredAtUtc), "UTC", false);
-        string[] order = [nameof(StockMovementRow.LocalTime), nameof(StockMovementRow.PartCode),
-            nameof(StockMovementRow.PartName), nameof(StockMovementRow.Operation),
-            nameof(StockMovementRow.Change), nameof(StockMovementRow.Reference)];
-        string[] captions = ["Tarih / Saat", "Parça Kodu", "Parça Adı", "İşlem", "Stok Değişimi", "Açıklama"];
-        for (var index = 0; index < order.Length; index++)
+        UpdateGrid(ui.Grid, ui.View, _stockRows.Where(x => text.Length == 0 || Contains(x.PartCode) ||
+            Contains(x.PartName) || Contains(x.Reference) || Contains(x.Operation)).ToList(), () =>
         {
-            SetColumn(ui.View, order[index], captions[index]);
-            var column = ui.View.Columns[order[index]];
-            if (column is not null) column.VisibleIndex = index;
-        }
-        var date = ui.View.Columns[nameof(StockMovementRow.LocalTime)];
-        if (date is not null)
-        {
-            date.DisplayFormat.FormatType = FormatType.DateTime;
-            date.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm:ss";
-        }
-        ui.View.BestFitColumns();
+            SetColumn(ui.View, nameof(StockMovementRow.Id), "Kimlik", false);
+            SetColumn(ui.View, nameof(StockMovementRow.PartId), "Parça kimliği", false);
+            SetColumn(ui.View, nameof(StockMovementRow.Type), "Tür kodu", false);
+            SetColumn(ui.View, nameof(StockMovementRow.Quantity), "Miktar", false);
+            SetColumn(ui.View, nameof(StockMovementRow.OccurredAtUtc), "UTC", false);
+            string[] order = [nameof(StockMovementRow.LocalTime), nameof(StockMovementRow.PartCode),
+                nameof(StockMovementRow.PartName), nameof(StockMovementRow.Operation),
+                nameof(StockMovementRow.Change), nameof(StockMovementRow.Reference)];
+            string[] captions = ["Tarih / Saat", "Parça Kodu", "Parça Adı", "İşlem", "Stok Değişimi", "Açıklama"];
+            for (var index = 0; index < order.Length; index++)
+            {
+                SetColumn(ui.View, order[index], captions[index]);
+                var column = ui.View.Columns[order[index]];
+                if (column is not null) column.VisibleIndex = index;
+            }
+            var date = ui.View.Columns[nameof(StockMovementRow.LocalTime)];
+            if (date is not null)
+            {
+                date.DisplayFormat.FormatType = FormatType.DateTime;
+                date.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm:ss";
+            }
+        });
     }
 
     private async Task SubmitStockAsync(bool receipt)
@@ -160,8 +156,8 @@ public partial class MainForm
             throw new BusinessRuleException("Miktar pozitif bir tam sayı olmalıdır.");
         var quantity = decimal.ToInt32(ui.Quantity.Value);
         var reference = ui.Reference.Text;
-        if (receipt) await _stockService.ReceiveAsync(partId, quantity, reference, _catalogLifetime.Token);
-        else await _stockService.IssueAsync(partId, quantity, reference, _catalogLifetime.Token);
+        if (receipt) await RunDatabaseAsync(() => _stockService.ReceiveAsync(partId, quantity, reference, _catalogLifetime.Token));
+        else await RunDatabaseAsync(() => _stockService.IssueAsync(partId, quantity, reference, _catalogLifetime.Token));
         if (IsDisposed) return;
         // Başarılı kaydın ardından güncel DB verisini okuruz; yalnız etiketi artırmayız.
         await ReloadStockAsync(partId);

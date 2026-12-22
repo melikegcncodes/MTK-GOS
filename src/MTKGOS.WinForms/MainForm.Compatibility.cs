@@ -6,14 +6,12 @@ using MTKGOS.Application.Catalog;
 using MTKGOS.Application.Compatibility;
 using MTKGOS.Domain.Entities;
 using MTKGOS.Domain.Exceptions;
-using MTKGOS.Infrastructure.Compatibility;
-using MTKGOS.Infrastructure.Data;
 
 namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private readonly ICompatibilityService _compatibilityService = new EfCompatibilityService(InventoryDatabase.DefaultPath);
+    private readonly ICompatibilityService _compatibilityService;
     private CompatibilityControls? _compatibilityUi;
     private IReadOnlyList<CompatibilityRow> _compatibilityRows = [];
     private VehicleModelRow? _selectedVehicle;
@@ -27,15 +25,15 @@ public partial class MainForm
         if (panel is not null) panel.Visible = false;
         var button = FindControl<SimpleButton>("btnCompatibility");
         if (button is not null)
-            button.Click += async (_, _) => await RunCatalogActionAsync(OpenCompatibilityAsync);
+            button.Click += async (_, _) => await RunNavigationAsync(OpenCompatibilityAsync);
     }
 
     private async Task OpenCompatibilityAsync()
     {
         _compatibilityUi ??= BindCompatibilityControls();
-        await _catalog.InitializeAsync(_catalogLifetime.Token);
+        ShowDataPage(_compatibilityUi.Panel, "Araç Uyumluluğu");
+        await EnsureDatabaseReadyAsync();
         await RefreshCompatibilityAsync();
-        if (!IsDisposed) ShowDataPage(_compatibilityUi.Panel, "Araç Uyumluluğu");
     }
 
     private CompatibilityControls BindCompatibilityControls()
@@ -120,9 +118,9 @@ public partial class MainForm
         var ui = _compatibilityUi!;
         var keepLink = linkId ?? _selectedCompatibility?.Id;
         var keepVehicle = vehicleId ?? _selectedVehicle?.Id;
-        var parts = await _catalog.ListPartsAsync(_catalogLifetime.Token);
-        var vehicles = await _compatibilityService.ListVehiclesAsync(_catalogLifetime.Token);
-        var links = await _compatibilityService.ListLinksAsync(token: _catalogLifetime.Token);
+        var parts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
+        var vehicles = await RunDatabaseAsync(() => _compatibilityService.ListVehiclesAsync(_catalogLifetime.Token));
+        var links = await RunDatabaseAsync(() => _compatibilityService.ListLinksAsync(token: _catalogLifetime.Token));
         if (IsDisposed) return;
         _compatibilityRows = links;
         _rebindingCompatibility = true;
@@ -137,15 +135,14 @@ public partial class MainForm
             ui.Vehicle.EditValue = editVehicle is Guid v && vehicles.Any(x => x.Id == v) ? v : null;
             ui.VehicleFilter.Properties.DataSource = vehicles.ToList();
             ui.VehicleFilter.EditValue = filter is Guid f && vehicles.Any(x => x.Id == f) ? f : null;
-            ui.VehicleGrid.DataSource = vehicles.ToList();
-            ui.VehicleGrid.ForceInitialize();
-            ui.VehicleView.PopulateColumns();
-            SetColumn(ui.VehicleView, nameof(VehicleModelRow.Id), "Kimlik", false);
-            SetColumn(ui.VehicleView, nameof(VehicleModelRow.Version), "Sürüm", false);
-            SetColumn(ui.VehicleView, nameof(VehicleModelRow.DisplayName), "Tam ad", false);
-            SetColumn(ui.VehicleView, nameof(VehicleModelRow.Brand), "Marka");
-            SetColumn(ui.VehicleView, nameof(VehicleModelRow.Model), "Model");
-            ui.VehicleView.BestFitColumns();
+            UpdateGrid(ui.VehicleGrid, ui.VehicleView, vehicles.ToList(), () =>
+            {
+                SetColumn(ui.VehicleView, nameof(VehicleModelRow.Id), "Kimlik", false);
+                SetColumn(ui.VehicleView, nameof(VehicleModelRow.Version), "Sürüm", false);
+                SetColumn(ui.VehicleView, nameof(VehicleModelRow.DisplayName), "Tam ad", false);
+                SetColumn(ui.VehicleView, nameof(VehicleModelRow.Brand), "Marka");
+                SetColumn(ui.VehicleView, nameof(VehicleModelRow.Model), "Model");
+            });
             _selectedCompatibility = links.SingleOrDefault(x => x.Id == keepLink);
             _selectedVehicle = vehicles.SingleOrDefault(x => x.Id == keepVehicle);
             if (_selectedVehicle is { } selectedVehicle)
@@ -167,22 +164,21 @@ public partial class MainForm
         _rebindingCompatibility = true;
         try
         {
-            ui.LinkGrid.DataSource = rows;
-            ui.LinkGrid.ForceInitialize();
-            ui.LinkView.PopulateColumns();
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.Id), "Kimlik", false);
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.PartId), "Parça kimliği", false);
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.VehicleModelId), "Araç kimliği", false);
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.Version), "Sürüm", false);
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.Brand), "Marka", false);
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.Model), "Model", false);
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.PartCode), "Parça Kodu");
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.PartName), "Parça Adı");
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.VehicleName), "Araç Modeli");
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.Engine), "Motor");
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.YearFrom), "İlk Yıl");
-            SetColumn(ui.LinkView, nameof(CompatibilityRow.YearTo), "Son Yıl");
-            ui.LinkView.BestFitColumns();
+            UpdateGrid(ui.LinkGrid, ui.LinkView, rows, () =>
+            {
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.Id), "Kimlik", false);
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.PartId), "Parça kimliği", false);
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.VehicleModelId), "Araç kimliği", false);
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.Version), "Sürüm", false);
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.Brand), "Marka", false);
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.Model), "Model", false);
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.PartCode), "Parça Kodu");
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.PartName), "Parça Adı");
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.VehicleName), "Araç Modeli");
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.Engine), "Motor");
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.YearFrom), "İlk Yıl");
+                SetColumn(ui.LinkView, nameof(CompatibilityRow.YearTo), "Son Yıl");
+            });
             if (selected is not null)
                 ui.LinkView.FocusedRowHandle = ui.LinkView.LocateByValue(nameof(CompatibilityRow.Id), selected.Id);
         }
@@ -260,9 +256,9 @@ public partial class MainForm
         if (_selectedVehicle is { } selected)
         {
             id = selected.Id;
-            await _compatibilityService.UpdateVehicleAsync(id, input, selected.Version, _catalogLifetime.Token);
+            await RunDatabaseAsync(() => _compatibilityService.UpdateVehicleAsync(id, input, selected.Version, _catalogLifetime.Token));
         }
-        else id = await _compatibilityService.CreateVehicleAsync(input, _catalogLifetime.Token);
+        else id = await RunDatabaseAsync(() => _compatibilityService.CreateVehicleAsync(input, _catalogLifetime.Token));
         await RefreshCompatibilityAsync(vehicleId: id);
         if (!IsDisposed && _selectedCompatibility is null) ui.Vehicle.EditValue = id;
     }
@@ -271,7 +267,7 @@ public partial class MainForm
         if (_selectedVehicle is not { } row) throw new BusinessRuleException("Alt araç listesinden silinecek modeli seçiniz.");
         if (XtraMessageBox.Show(this, $"{row.DisplayName} araç kartı silinsin mi?\nUyumluluk kaydı varsa silme engellenir.",
             "Araç silme onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        await _compatibilityService.DeleteVehicleAsync(row.Id, row.Version, _catalogLifetime.Token);
+        await RunDatabaseAsync(() => _compatibilityService.DeleteVehicleAsync(row.Id, row.Version, _catalogLifetime.Token));
         _selectedVehicle = null;
         await RefreshCompatibilityAsync();
     }
@@ -292,9 +288,9 @@ public partial class MainForm
         if (_selectedCompatibility is { } selected)
         {
             id = selected.Id;
-            await _compatibilityService.UpdateLinkAsync(id, input, selected.Version, _catalogLifetime.Token);
+            await RunDatabaseAsync(() => _compatibilityService.UpdateLinkAsync(id, input, selected.Version, _catalogLifetime.Token));
         }
-        else id = await _compatibilityService.CreateLinkAsync(input, _catalogLifetime.Token);
+        else id = await RunDatabaseAsync(() => _compatibilityService.CreateLinkAsync(input, _catalogLifetime.Token));
         // Yeni/değişen kaydın aktif filtre yüzünden kaybolmuş görünmesini önler.
         ClearCompatibilityFilters();
         await RefreshCompatibilityAsync(linkId: id);
@@ -304,7 +300,7 @@ public partial class MainForm
         if (_selectedCompatibility is not { } row) throw new BusinessRuleException("Üst uyumluluk listesinden bir kayıt seçiniz.");
         if (XtraMessageBox.Show(this, $"{row.PartCode} / {row.VehicleName}\nYalnızca bu uyumluluk ilişkisi kaldırılsın mı?\nParça ve araç kartları korunur.",
             "Uyumluluk silme onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        await _compatibilityService.DeleteLinkAsync(row.Id, row.Version, _catalogLifetime.Token);
+        await RunDatabaseAsync(() => _compatibilityService.DeleteLinkAsync(row.Id, row.Version, _catalogLifetime.Token));
         _selectedCompatibility = null;
         await RefreshCompatibilityAsync();
     }

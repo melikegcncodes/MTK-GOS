@@ -4,14 +4,12 @@ using DevExpress.XtraGrid.Views.Grid;
 using MTKGOS.Application.Contacts;
 using MTKGOS.Domain.Entities;
 using MTKGOS.Domain.Exceptions;
-using MTKGOS.Infrastructure.Contacts;
-using MTKGOS.Infrastructure.Data;
 
 namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private readonly IContactService _contactService = new EfContactService(InventoryDatabase.DefaultPath);
+    private readonly IContactService _contactService;
     private ContactControls? _contactUi;
     private ContactKind _contactKind = ContactKind.Customer;
     private Guid? _selectedContactId;
@@ -22,17 +20,22 @@ public partial class MainForm
     {
         var customers = FindControl<SimpleButton>("btnCustomers");
         var suppliers = FindControl<SimpleButton>("btnSuppliers");
-        if (customers is not null) customers.Click += async (_, _) => await RunCatalogActionAsync(() => OpenContactsAsync(ContactKind.Customer));
-        if (suppliers is not null) suppliers.Click += async (_, _) => await RunCatalogActionAsync(() => OpenContactsAsync(ContactKind.Supplier));
+        if (customers is not null) customers.Click += async (_, _) => await RunNavigationAsync(() => OpenContactsAsync(ContactKind.Customer));
+        if (suppliers is not null) suppliers.Click += async (_, _) => await RunNavigationAsync(() => OpenContactsAsync(ContactKind.Supplier));
     }
     private async Task OpenContactsAsync(ContactKind kind)
     {
         _contactUi ??= BindContactControls();
-        if (_contactKind != kind) _contactUi.Search.EditValue = string.Empty;
+        if (_contactKind != kind)
+        {
+            _contactRows = [];
+            _contactUi.Search.EditValue = string.Empty;
+            FilterContacts();
+        }
+        ShowDataPage(_contactUi.Panel, kind == ContactKind.Customer ? "Müşteriler" : "Tedarikçiler");
         _contactKind = kind;
-        await _catalog.InitializeAsync(_catalogLifetime.Token);
+        await EnsureDatabaseReadyAsync();
         await ReloadContactsAsync();
-        if (!IsDisposed) ShowDataPage(_contactUi.Panel, kind == ContactKind.Customer ? "Müşteriler" : "Tedarikçiler");
     }
     private ContactControls BindContactControls()
     {
@@ -76,7 +79,7 @@ public partial class MainForm
     }
     private async Task ReloadContactsAsync(Guid? selected = null)
     {
-        _contactRows = await _contactService.ListAsync(_contactKind, _catalogLifetime.Token);
+        _contactRows = await RunDatabaseAsync(() => _contactService.ListAsync(_contactKind, _catalogLifetime.Token));
         if (IsDisposed) return;
         FilterContacts();
         if (selected is Guid id && _contactRows.SingleOrDefault(x => x.Id == id) is { } row) FillContact(row);
@@ -89,15 +92,14 @@ public partial class MainForm
         _bindingContacts = true;
         try
         {
-            ui.Grid.DataSource = _contactRows.Where(x => text.Length == 0 || Contains(x.Code) || Contains(x.Name) || Contains(x.Phone) || Contains(x.Email)).ToList();
-            ui.Grid.ForceInitialize();
-            ui.View.PopulateColumns();
-            SetColumn(ui.View, nameof(ContactRow.Id), "Kimlik", false);
-            SetColumn(ui.View, nameof(ContactRow.Code), "Kod");
-            SetColumn(ui.View, nameof(ContactRow.Name), "Ad / Unvan");
-            SetColumn(ui.View, nameof(ContactRow.Phone), "Telefon");
-            SetColumn(ui.View, nameof(ContactRow.Email), "E-posta");
-            ui.View.BestFitColumns();
+            UpdateGrid(ui.Grid, ui.View, _contactRows.Where(x => text.Length == 0 || Contains(x.Code) || Contains(x.Name) || Contains(x.Phone) || Contains(x.Email)).ToList(), () =>
+            {
+                SetColumn(ui.View, nameof(ContactRow.Id), "Kimlik", false);
+                SetColumn(ui.View, nameof(ContactRow.Code), "Kod");
+                SetColumn(ui.View, nameof(ContactRow.Name), "Ad / Unvan");
+                SetColumn(ui.View, nameof(ContactRow.Phone), "Telefon");
+                SetColumn(ui.View, nameof(ContactRow.Email), "E-posta");
+            });
         }
         finally { _bindingContacts = false; }
         ClearContactEditor();
@@ -128,8 +130,8 @@ public partial class MainForm
         var ui = _contactUi!;
         var input = new ContactInput(ui.Code.Text, ui.Name.Text, ui.Phone.Text, ui.Email.Text);
         var id = _selectedContactId ?? Guid.Empty;
-        if (id == Guid.Empty) id = await _contactService.CreateAsync(_contactKind, input, _catalogLifetime.Token);
-        else await _contactService.UpdateAsync(_contactKind, id, input, _catalogLifetime.Token);
+        if (id == Guid.Empty) id = await RunDatabaseAsync(() => _contactService.CreateAsync(_contactKind, input, _catalogLifetime.Token));
+        else await RunDatabaseAsync(() => _contactService.UpdateAsync(_contactKind, id, input, _catalogLifetime.Token));
         if (IsDisposed) return;
         ui.Search.EditValue = string.Empty;
         await ReloadContactsAsync(id);
@@ -139,7 +141,7 @@ public partial class MainForm
     {
         if (_selectedContactId is not Guid id) throw new BusinessRuleException("Önce listeden kayıt seçiniz.");
         if (XtraMessageBox.Show(this, "Seçili kayıt silinsin mi?", "Silme onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        await _contactService.DeleteAsync(_contactKind, id, _catalogLifetime.Token);
+        await RunDatabaseAsync(() => _contactService.DeleteAsync(_contactKind, id, _catalogLifetime.Token));
         await ReloadContactsAsync();
     }
     private sealed record ContactControls(PanelControl Panel, GridControl Grid, GridView View, SearchControl Search,

@@ -15,8 +15,24 @@ internal static class Program
         System.Windows.Forms.Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         System.Windows.Forms.Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
         System.Windows.Forms.Application.EnableVisualStyles();
+        // Keep a real Windows message loop alive across test forms. Closing the
+        // last form otherwise removes the synchronization context between tests.
+        var exitCode = 1;
+        using var host = new Form { ShowInTaskbar = false, Opacity = 0, Width = 1, Height = 1 };
+        host.Shown += (_, _) => host.BeginInvoke(() =>
+        {
+            try { exitCode = RunScenarios(args); }
+            finally { host.Close(); }
+        });
+        System.Windows.Forms.Application.Run(host);
+        return exitCode;
+    }
+
+    private static int RunScenarios(string[] args)
+    {
         if (args.Length == 2 && args[0] == "--evidence") return ReportEvidence.Run(args[1]);
         if (args.Length == 2 && args[0] == "--visual-preview") return VisualPreview.Run(args[1]);
+        if (args.Length == 2 && args[0] == "--performance") return StartupProbe.Run(args[1]);
         var folder = Path.Combine(Path.GetTempPath(), "mtkgos-theme-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var store = new AppearanceStore(folder);
@@ -27,6 +43,8 @@ internal static class Program
             try { action(); passed++; Console.WriteLine("PASS: " + title); }
             catch (Exception ex) { failed++; Console.Error.WriteLine("FAIL: " + title + ": " + ex); }
         }
+        Control.CheckForIllegalCrossThreadCalls = true;
+        DataLoadingScenarios.Run(Test, Check, folder);
         Test("Yeni kullanıcı açık temayla başlar", () =>
         { var loaded = store.Load(); Check(loaded.Settings.Theme == AppTheme.Light && loaded.Warning is null); });
         Test("Tema yeni bağlantıda korunur", () =>
@@ -135,7 +153,7 @@ internal static class Program
         });
         Test("Windows başlığı üç temada ve handle yenilendiğinde paleti izler; doğal pencere düğmeleri korunur", () => WindowFrameScenario.Run(store));
         File.WriteAllText(Path.Combine(folder, "result.json"), JsonSerializer.Serialize(new { passed, failed, folder }));
-        Console.WriteLine($"{passed}/{passed + failed} Windows tema senaryosu başarılı. Çıktı: {folder}");
+        Console.WriteLine($"{passed}/{passed + failed} Windows arayüz senaryosu başarılı. Çıktı: {folder}");
         return failed == 0 ? 0 : 1;
     }
 }

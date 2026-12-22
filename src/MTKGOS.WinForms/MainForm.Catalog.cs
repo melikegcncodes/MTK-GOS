@@ -5,14 +5,12 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Utils;
 using MTKGOS.Application.Catalog;
 using MTKGOS.Domain.Exceptions;
-using MTKGOS.Infrastructure.Catalog;
-using MTKGOS.Infrastructure.Data;
 
 namespace MTKGOS.WinForms;
 
 public partial class MainForm
 {
-    private readonly IPartCatalog _catalog = new EfPartCatalog(InventoryDatabase.DefaultPath);
+    private readonly IPartCatalog _catalog;
     private readonly CancellationTokenSource _catalogLifetime = new();
     private CatalogControls? _catalogControls;
     private IReadOnlyList<PartRow> _allParts = [];
@@ -23,42 +21,43 @@ public partial class MainForm
 
     private void InitializeCatalog()
     {
+        var inputFilter = new DataPageInputFilter(this);
+        System.Windows.Forms.Application.AddMessageFilter(inputFilter);
+        Disposed += (_, _) => System.Windows.Forms.Application.RemoveMessageFilter(inputFilter);
         // Kontroller adlarıyla bulunur: henüz tasarlanmamış ikinci gün ekranı derlemeyi bozmaz.
         // İş akışı, form görünür olduktan veya menüye tıklandıktan sonra başlar.
         var partsButton = FindControl<SimpleButton>("btnParts");
         if (partsButton is not null)
-            partsButton.Click += async (_, _) => await RunCatalogActionAsync(OpenCatalogAsync);
+            partsButton.Click += async (_, _) => await RunNavigationAsync(OpenCatalogAsync);
 
         var dashboardButton = FindControl<SimpleButton>("btnDashboard");
         if (dashboardButton is not null)
-            dashboardButton.Click += (_, _) =>
-            {
-                if (!_catalogBusy) ShowDataPage(null, "Genel Bakış");
-            };
+            dashboardButton.Click += async (_, _) => await RunNavigationAsync(() =>
+            { ShowDataPage(null, "Genel Bakış"); return Task.CompletedTask; });
 
         Shown += async (_, _) =>
         {
             if (FindControl<GridControl>("grdParts") is not null)
                 await RunCatalogActionAsync(async () => { await EnsureCatalogReadyAsync(); });
         };
-        FormClosed += (_, _) => _catalogLifetime.Cancel();
+        FormClosed += (_, _) => { _pendingNavigation = null; _catalogLifetime.Cancel(); };
     }
 
     private async Task OpenCatalogAsync()
     {
+        var alreadyLoaded = _catalogReady;
+        _catalogControls ??= BindCatalogControls();
+        ShowDataPage(_catalogControls.Panel, "Parça Kataloğu");
         await EnsureCatalogReadyAsync();
-        await ReloadPartsAsync(); // Stok ekranından dönünce güncel miktarları gösterir.
-        if (IsDisposed) return;
-        var ui = _catalogControls!;
-        ShowDataPage(ui.Panel, "Parça Kataloğu");
+        if (alreadyLoaded) await ReloadPartsAsync(); // Stok ekranından dönünce güncel miktarları gösterir.
     }
 
     private async Task EnsureCatalogReadyAsync()
     {
         if (_catalogReady) return;
         _catalogControls ??= BindCatalogControls();
-        await _catalog.InitializeAsync(_catalogLifetime.Token);
-        var categories = await _catalog.ListCategoriesAsync(_catalogLifetime.Token);
+        await EnsureDatabaseReadyAsync();
+        var categories = await RunDatabaseAsync(() => _catalog.ListCategoriesAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         var ui = _catalogControls;
         ui.Category.Properties.DisplayMember = nameof(CategoryRow.Name);
@@ -137,15 +136,15 @@ public partial class MainForm
 
     private async Task ReloadPartsAsync(Guid? selectId = null)
     {
-        _allParts = await _catalog.ListPartsAsync(_catalogLifetime.Token);
+        _allParts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         ApplyPartFilter();
         SetLabel("lblPartsValue", _allParts.Count.ToString(CultureInfo.CurrentCulture));
         SetLabel("lblCriticalValue", _allParts.Count(x => x.IsCritical).ToString(CultureInfo.CurrentCulture));
-        var today = await _stockService.CountTodayAsync(_catalogLifetime.Token);
+        var today = await RunDatabaseAsync(() => _stockService.CountTodayAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         SetLabel("lblMovementValue", today.ToString(CultureInfo.CurrentCulture));
-        var revenue = await _salesService.TodayRevenueAsync(_catalogLifetime.Token);
+        var revenue = await RunDatabaseAsync(() => _salesService.TodayRevenueAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         SetLabel("lblSalesValue", revenue.ToString("C2", CultureInfo.GetCultureInfo("tr-TR")));
         if (selectId is Guid id)
@@ -167,28 +166,27 @@ public partial class MainForm
         try
         {
             // Küçük ders kataloğunda arama bellekte yapılır; kullanıcı girdisi SQL'e eklenmez.
-            ui.Grid.DataSource = _allParts.Where(x => text.Length == 0 ||
+            UpdateGrid(ui.Grid, ui.View, _allParts.Where(x => text.Length == 0 ||
                 x.Code.Contains(text, StringComparison.OrdinalIgnoreCase) ||
                 x.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase) ||
-                x.CategoryName.Contains(text, StringComparison.CurrentCultureIgnoreCase)).ToList();
-            ui.Grid.ForceInitialize();
-            ui.View.PopulateColumns();
-            SetColumn(ui.View, nameof(PartRow.Id), "Kimlik", false);
-            SetColumn(ui.View, nameof(PartRow.CategoryId), "Kategori kimliği", false);
-            SetColumn(ui.View, nameof(PartRow.Code), "Parça Kodu");
-            SetColumn(ui.View, nameof(PartRow.Name), "Parça Adı");
-            SetColumn(ui.View, nameof(PartRow.CategoryName), "Kategori");
-            SetColumn(ui.View, nameof(PartRow.SalePrice), "Satış Fiyatı");
-            SetColumn(ui.View, nameof(PartRow.StockQuantity), "Stok");
-            SetColumn(ui.View, nameof(PartRow.CriticalStockLevel), "Kritik Eşik");
-            SetColumn(ui.View, nameof(PartRow.IsCritical), "Kritik mi?");
-            var priceColumn = ui.View.Columns[nameof(PartRow.SalePrice)];
-            if (priceColumn is not null)
+                x.CategoryName.Contains(text, StringComparison.CurrentCultureIgnoreCase)).ToList(), () =>
             {
-                priceColumn.DisplayFormat.FormatType = FormatType.Numeric;
-                priceColumn.DisplayFormat.FormatString = "n2";
-            }
-            ui.View.BestFitColumns();
+                SetColumn(ui.View, nameof(PartRow.Id), "Kimlik", false);
+                SetColumn(ui.View, nameof(PartRow.CategoryId), "Kategori kimliği", false);
+                SetColumn(ui.View, nameof(PartRow.Code), "Parça Kodu");
+                SetColumn(ui.View, nameof(PartRow.Name), "Parça Adı");
+                SetColumn(ui.View, nameof(PartRow.CategoryName), "Kategori");
+                SetColumn(ui.View, nameof(PartRow.SalePrice), "Satış Fiyatı");
+                SetColumn(ui.View, nameof(PartRow.StockQuantity), "Stok");
+                SetColumn(ui.View, nameof(PartRow.CriticalStockLevel), "Kritik Eşik");
+                SetColumn(ui.View, nameof(PartRow.IsCritical), "Kritik mi?");
+                var priceColumn = ui.View.Columns[nameof(PartRow.SalePrice)];
+                if (priceColumn is not null)
+                {
+                    priceColumn.DisplayFormat.FormatType = FormatType.Numeric;
+                    priceColumn.DisplayFormat.FormatString = "n2";
+                }
+            });
         }
         finally { _rebindingParts = false; }
         ClearPartEditor();
@@ -236,10 +234,10 @@ public partial class MainForm
         Guid id;
         if (_selectedPartId is Guid existing)
         {
-            await _catalog.UpdateAsync(existing, input, _catalogLifetime.Token);
+            await RunDatabaseAsync(() => _catalog.UpdateAsync(existing, input, _catalogLifetime.Token));
             id = existing;
         }
-        else id = await _catalog.CreateAsync(input, _catalogLifetime.Token);
+        else id = await RunDatabaseAsync(() => _catalog.CreateAsync(input, _catalogLifetime.Token));
         if (IsDisposed) return;
         ui.Search.EditValue = string.Empty;
         await ReloadPartsAsync(id);
@@ -252,7 +250,7 @@ public partial class MainForm
             throw new BusinessRuleException("Önce listeden silinecek parçayı seçiniz.");
         if (XtraMessageBox.Show(this, "Seçili parçayı silmek istiyor musunuz?", "Silme onayı",
             MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        await _catalog.DeleteAsync(id, _catalogLifetime.Token);
+        await RunDatabaseAsync(() => _catalog.DeleteAsync(id, _catalogLifetime.Token));
         await ReloadPartsAsync();
     }
 
@@ -263,7 +261,7 @@ public partial class MainForm
         try
         {
             UseWaitCursor = true;
-            SetDataPagesEnabled(false);
+            SetDataPageInputBlocked(true);
             await action();
         }
         catch (OperationCanceledException) when (_catalogLifetime.IsCancellationRequested) { }
@@ -283,7 +281,12 @@ public partial class MainForm
             if (!IsDisposed)
             {
                 UseWaitCursor = false;
-                SetDataPagesEnabled(true);
+                SetDataPageInputBlocked(false);
+            }
+            if (!IsDisposed && !_catalogLifetime.IsCancellationRequested && _pendingNavigation is { } next)
+            {
+                _pendingNavigation = null;
+                await RunNavigationAsync(next);
             }
         }
     }

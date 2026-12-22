@@ -21,16 +21,16 @@ public partial class MainForm
         var page = FindControl<PanelControl>("pnlAiAssistant");
         if (page is not null) page.Visible = false;
         var button = FindControl<SimpleButton>("btnAiAssistant");
-        if (button is not null) button.Click += async (_, _) => await RunCatalogActionAsync(OpenAiAsync);
+        if (button is not null) button.Click += async (_, _) => await RunNavigationAsync(OpenAiAsync);
     }
 
     private async Task OpenAiAsync()
     {
         _aiUi ??= BindAiControls();
         if (_aiRequest is not null) return;
-        await _catalog.InitializeAsync(_catalogLifetime.Token);
+        ShowDataPage(_aiUi.Panel, "Yapay Zekâ Stok Asistanı");
+        await EnsureDatabaseReadyAsync();
         await RefreshAiSnapshotAsync();
-        if (!IsDisposed) ShowDataPage(_aiUi.Panel, "Yapay Zekâ Stok Asistanı");
     }
 
     private AiControls BindAiControls()
@@ -69,19 +69,18 @@ public partial class MainForm
 
     private async Task RefreshAiSnapshotAsync()
     {
-        var parts = await _catalog.ListPartsAsync(_catalogLifetime.Token);
+        var parts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         var ui = _aiUi!;
         _aiSnapshot = StockAdviceSnapshot.Capture(parts);
-        ui.Grid.DataSource = _aiSnapshot.Items.ToList();
-        ui.Grid.ForceInitialize();
-        ui.View.PopulateColumns();
-        SetColumn(ui.View, nameof(AdvisorStockRow.Code), "Parça Kodu");
-        SetColumn(ui.View, nameof(AdvisorStockRow.Name), "Parça Adı");
-        SetColumn(ui.View, nameof(AdvisorStockRow.Stock), "Stok");
-        SetColumn(ui.View, nameof(AdvisorStockRow.CriticalLevel), "Kritik Eşik");
-        SetColumn(ui.View, nameof(AdvisorStockRow.GapToThreshold), "Eşiğe Fark");
-        ui.View.BestFitColumns();
+        UpdateGrid(ui.Grid, ui.View, _aiSnapshot.Items.ToList(), () =>
+        {
+            SetColumn(ui.View, nameof(AdvisorStockRow.Code), "Parça Kodu");
+            SetColumn(ui.View, nameof(AdvisorStockRow.Name), "Parça Adı");
+            SetColumn(ui.View, nameof(AdvisorStockRow.Stock), "Stok");
+            SetColumn(ui.View, nameof(AdvisorStockRow.CriticalLevel), "Kritik Eşik");
+            SetColumn(ui.View, nameof(AdvisorStockRow.GapToThreshold), "Eşiğe Fark");
+        });
         ui.DataTime.Text = $"Veri: {_aiSnapshot.CapturedAtUtc.ToLocalTime():dd.MM.yyyy HH:mm:ss}\n" +
             $"Toplam {parts.Count} parça; {_aiSnapshot.CriticalParts} kritik; tabloda {_aiSnapshot.Items.Count} kayıt.";
         ui.Result.Text = "";
