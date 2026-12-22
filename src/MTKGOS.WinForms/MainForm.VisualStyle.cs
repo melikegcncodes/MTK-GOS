@@ -49,14 +49,21 @@ public partial class MainForm
                     Text = "MTK-GOS  ·  v1.0\nYedek Parça Yönetimi", Padding = new Padding(16, 8, 8, 8) };
                 navigation.Controls.Add(footer);
             }
+            if (FindControl<PanelControl>("pnlSalesLists") is { } salesLists)
+            {
+                var caption = new LabelControl { Name = "lblSaleCartTitle", Text = "Satış İşlemleri", Dock = DockStyle.Top,
+                    Height = (int)(34 * DeviceDpi / 96f), AutoSizeMode = LabelAutoSizeMode.None };
+                salesLists.Controls.Add(caption);
+            }
             Disposed += (_, _) => { foreach (var font in _uiFonts.Values) font.Dispose(); };
         }
         Appearance.BackColor = p.Background; Appearance.Options.UseBackColor = true;
         foreach (var panel in Descendants(this).OfType<PanelControl>())
         {
-            var surface = panel.Name.EndsWith("Editor") || panel.Name.EndsWith("Metric") || panel.Name == "pnlSaleHistory";
+            var surface = panel.Name.EndsWith("Editor") || panel.Name.EndsWith("Metric") || panel.Name is "pnlSaleHistory" or "pnlSalesLists";
             var color = panel.Name == "pnlNavigation" ? p.Sidebar : surface ? p.Surface : p.Background;
             PaintAppearance(panel.Appearance, color, p.Text, p.Border);
+            if (panel.Name is "pnlSaleHistory" or "pnlSalesLists") panel.Padding = new Padding((int)(7 * DeviceDpi / 96f));
             panel.Invalidate();
         }
         foreach (var label in Descendants(this).OfType<LabelControl>())
@@ -84,7 +91,7 @@ public partial class MainForm
         foreach (var button in Descendants(this).OfType<SimpleButton>()) StyleActionButton(button);
         foreach (var grid in Descendants(this).OfType<GridControl>())
             if (grid.MainView is GridView view) StyleGrid(view);
-        foreach (var name in new[] { "lblSaleEditorTitle", "lblSaleHistoryTitle", "lblSaleTotalCaption" })
+        foreach (var name in new[] { "lblSaleEditorTitle", "lblSaleHistoryTitle", "lblSaleTotalCaption", "lblSaleCartTitle" })
             if (FindControl<LabelControl>(name) is { } label) SetLabelIcon(label, name == "lblSaleHistoryTitle" ? "check" : "cart", p.Text);
         if (FindControl<LabelControl>("lblSaleTotalValue") is { } total)
         { total.Appearance.Font = UiFont(17, FontStyle.Bold); total.Appearance.ForeColor = p.Success; }
@@ -100,6 +107,11 @@ public partial class MainForm
         a.Options.UseBackColor = a.Options.UseForeColor = a.Options.UseBorderColor = true;
     }
 
+    private static Color Mix(Color first, Color second, float amount) => Color.FromArgb(
+        (int)(first.R * (1 - amount) + second.R * amount),
+        (int)(first.G * (1 - amount) + second.G * amount),
+        (int)(first.B * (1 - amount) + second.B * amount));
+
     private void StyleActionButton(SimpleButton button)
     {
         if (_uiColors is not { } p) return;
@@ -111,11 +123,11 @@ public partial class MainForm
         button.ButtonStyle = BorderStyles.Simple;
         button.Appearance.Font = UiFont(9.5f, primary ? FontStyle.Bold : FontStyle.Regular);
         button.Appearance.Options.UseFont = true;
-        PaintAppearance(button.Appearance, bg, fg, primary ? ControlPaint.Light(bg) : p.Border);
-        button.Appearance.BackColor2 = ControlPaint.Dark(bg, .10f);
+        PaintAppearance(button.Appearance, bg, fg, primary ? Mix(bg, Color.White, .28f) : p.Border);
+        button.Appearance.BackColor2 = Mix(bg, p.Dark || primary ? Color.Black : Color.White, .12f);
         button.Appearance.GradientMode = LinearGradientMode.Vertical;
-        PaintAppearance(button.AppearanceHovered, ControlPaint.Light(bg, .12f), fg, p.Accent);
-        PaintAppearance(button.AppearancePressed, ControlPaint.Dark(bg, .12f), fg, p.Accent);
+        PaintAppearance(button.AppearanceHovered, Mix(bg, Color.White, .10f), fg, p.Accent);
+        PaintAppearance(button.AppearancePressed, Mix(bg, Color.Black, .12f), fg, p.Accent);
         PaintAppearance(button.AppearanceDisabled, p.Surface, p.Muted, p.Border);
         var icon = button.Name switch
         {
@@ -171,8 +183,9 @@ public partial class MainForm
                 var selected = name == _selectedNavigation;
                 var bg = selected ? p.Accent : p.Sidebar;
                 var fg = selected ? Color.White : p.Text;
+                button.ButtonStyle = selected ? BorderStyles.Simple : BorderStyles.NoBorder;
                 button.Text = button.Text.Trim();
-                PaintAppearance(button.Appearance, bg, fg, selected ? ControlPaint.Light(p.Accent) : p.Sidebar);
+                PaintAppearance(button.Appearance, bg, fg, selected ? Mix(p.Accent, Color.White, .28f) : p.Sidebar);
                 button.Appearance.BackColor2 = selected ? Color.FromArgb(28, 65, 164) : p.Sidebar;
                 button.Appearance.Font = UiFont(10, selected ? FontStyle.Bold : FontStyle.Regular);
                 button.Appearance.Options.UseFont = true;
@@ -189,16 +202,17 @@ public partial class MainForm
     private void SetButtonIcon(SimpleButton button, string name, Color color)
     {
         button.ImageOptions.SvgImage = UiIcon(name, color);
-        var size = Math.Max(16, button.Height / 2);
+        // SvgImageSize DevExpress tarafından DPI'ya ölçeklenir; burada mantıksal piksel kullanılır.
+        var size = 18;
         button.ImageOptions.SvgImageSize = new Size(size, size);
         button.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
-        button.ImageOptions.ImageToTextIndent = Math.Max(5, button.Height / 6);
+        button.ImageOptions.ImageToTextIndent = 8;
     }
 
     private void SetLabelIcon(LabelControl label, string name, Color color)
     {
         label.ImageOptions.SvgImage = UiIcon(name, color);
-        var size = Math.Max(18, Math.Min(label.Height - 4, label.Font.Height + 6));
+        var size = label.Name is "lblBrand" or "lblPageTitle" ? 24 : 16;
         label.ImageOptions.SvgImageSize = new Size(size, size);
         label.ImageAlignToText = ImageAlignToText.LeftCenter;
     }
@@ -236,22 +250,27 @@ public partial class MainForm
     {
         if (sender is not PanelControl panel || _uiColors is not { } p || panel.Width < 2 || panel.Height < 2) return;
         var metric = panel.Name.EndsWith("Metric");
-        var framed = metric || panel.Name.EndsWith("Editor") || panel.Name == "pnlSaleHistory";
+        var framed = metric || panel.Name.EndsWith("Editor") || panel.Name is "pnlSaleHistory" or "pnlSalesLists";
         if (!framed && panel.Name != "pnlNavigation") return;
         var bounds = new Rectangle(0, 0, panel.Width - 1, panel.Height - 1);
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        var radius = Math.Max(3, Math.Min(10 * DeviceDpi / 96f, Math.Min(bounds.Width, bounds.Height) / 2f));
+        using var path = new GraphicsPath();
+        var d = radius * 2;
+        path.AddArc(bounds.Left, bounds.Top, d, d, 180, 90); path.AddArc(bounds.Right - d, bounds.Top, d, d, 270, 90);
+        path.AddArc(bounds.Right - d, bounds.Bottom - d, d, d, 0, 90); path.AddArc(bounds.Left, bounds.Bottom - d, d, d, 90, 90); path.CloseFigure();
         if (panel.Name == "pnlNavigation")
         {
-            using var gradient = new LinearGradientBrush(bounds, p.Sidebar, ControlPaint.Dark(p.Sidebar, .12f), LinearGradientMode.Vertical);
-            e.Graphics.FillRectangle(gradient, bounds);
+            using var gradient = new LinearGradientBrush(bounds, p.Sidebar, Mix(p.Sidebar, Color.Black, .10f), LinearGradientMode.Vertical);
+            e.Graphics.FillPath(gradient, path);
         }
         using var pen = new Pen(p.Border);
-        e.Graphics.DrawRectangle(pen, bounds);
+        e.Graphics.DrawPath(pen, path);
         if (metric)
         {
             var accent = panel.Name switch { "pnlSalesMetric" => p.Success, "pnlCriticalMetric" => Color.FromArgb(218, 160, 60), _ => p.Accent };
             using var top = new Pen(accent, Math.Max(2, panel.Font.Height / 7));
-            e.Graphics.DrawLine(top, 1, 1, panel.Width - 2, 1);
+            e.Graphics.DrawLine(top, radius, 1, panel.Width - radius, 1);
         }
     }
 }

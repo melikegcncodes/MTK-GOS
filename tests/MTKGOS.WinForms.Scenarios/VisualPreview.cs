@@ -11,6 +11,8 @@ using MTKGOS.WinForms;
 // Ayrı test penceresi ve sentetik veri: kullanıcının DB'sini/API'sini başlatmaz.
 internal static class VisualPreview
 {
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool PrintWindow(IntPtr handle, IntPtr context, uint flags);
     private sealed class PreviewForm(AppearanceStore store) : MainForm(store)
     {
         protected override void OnShown(EventArgs e) => SetupUserFeatures();
@@ -32,9 +34,11 @@ internal static class VisualPreview
             view.Columns["PartId"].Visible = false;
             foreach (var (field, caption) in new[] { ("Code", "Parça Kodu"), ("Name", "Parça Adı"), ("Quantity", "Adet"), ("UnitPrice", "Birim Fiyat (TL)"), ("LineTotal", "Satır Toplamı (TL)") }) view.Columns[field].Caption = caption;
             view.OptionsBehavior.Editable = false;
+            view.OptionsView.ShowGroupPanel = false;
             var history = Get<GridControl>("grdSalesHistory");
             history.DataSource = new[] { new { SatisNo = "S-DEMO-400", Musteri = "Demo Müşteri", Toplam = 400m, Tarih = new DateTime(2026, 12, 22, 10, 0, 0) } };
             history.ForceInitialize(); ((GridView)history.MainView).PopulateColumns(); ((GridView)history.MainView).OptionsBehavior.Editable = false;
+            ((GridView)history.MainView).OptionsView.ShowGroupPanel = false;
             foreach (var name in new[] { "lookUpSaleCustomer", "lookUpSalePart" })
             {
                 var lookup = Get<LookUpEdit>(name);
@@ -48,7 +52,12 @@ internal static class VisualPreview
             System.Windows.Forms.Application.DoEvents();
             form.Text = "MTK-GOS · Görsel kontrol · Sentetik veriler";
             using var image = new Bitmap(form.Width, form.Height);
-            form.DrawToBitmap(image, new Rectangle(Point.Empty, image.Size));
+            using (var graphics = Graphics.FromImage(image))
+            {
+                var context = graphics.GetHdc();
+                try { if (!PrintWindow(form.Handle, context, 2)) throw new IOException("Test penceresi çizilemedi."); }
+                finally { graphics.ReleaseHdc(context); }
+            }
             image.Save(Path.Combine(folder, "sales-" + theme.ToString().ToLowerInvariant() + ".png"), ImageFormat.Png);
             form.Close();
         }
