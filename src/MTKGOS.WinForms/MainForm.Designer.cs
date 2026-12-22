@@ -1634,7 +1634,7 @@
             lblCriticalEditorCaption.Name = "lblCriticalEditorCaption";
             lblCriticalEditorCaption.Size = new Size(288, 24);
             lblCriticalEditorCaption.TabIndex = 5;
-            lblCriticalEditorCaption.Text = "Kritik Stok Eşiğ";
+            lblCriticalEditorCaption.Text = "Kritik Stok Eşiği";
             // 
             // spinSalePrice
             // 
