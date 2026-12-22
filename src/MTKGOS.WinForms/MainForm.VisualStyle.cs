@@ -98,6 +98,7 @@ public partial class MainForm
         if (FindControl<LabelControl>("lblSaleUnitPriceValue") is { } price)
         { PaintAppearance(price.Appearance, p.Raised, p.Muted, p.Border); price.Padding = new Padding(8, 0, 8, 0); }
         UpdateSidebarStyle();
+        ApplyWindowFrame();
         LayoutThemeActions();
     }
 

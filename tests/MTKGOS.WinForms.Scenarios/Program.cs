@@ -133,6 +133,7 @@ internal static class Program
             var supplier = form.Controls.Find("btnSuppliers", true).OfType<SimpleButton>().Single();
             Check(supplier.Appearance.BackColor.ToArgb() != selected.Appearance.BackColor.ToArgb());
         });
+        Test("Windows başlığı üç temada ve handle yenilendiğinde paleti izler; doğal pencere düğmeleri korunur", () => WindowFrameScenario.Run(store));
         File.WriteAllText(Path.Combine(folder, "result.json"), JsonSerializer.Serialize(new { passed, failed, folder }));
         Console.WriteLine($"{passed}/{passed + failed} Windows tema senaryosu başarılı. Çıktı: {folder}");
         return failed == 0 ? 0 : 1;
