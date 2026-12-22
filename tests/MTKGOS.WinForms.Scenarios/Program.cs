@@ -13,6 +13,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         System.Windows.Forms.Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        System.Windows.Forms.Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
         System.Windows.Forms.Application.EnableVisualStyles();
         if (args.Length == 2 && args[0] == "--evidence") return ReportEvidence.Run(args[1]);
         if (args.Length == 2 && args[0] == "--visual-preview") return VisualPreview.Run(args[1]);
@@ -53,8 +54,10 @@ internal static class Program
         {
             foreach (var pair in new[] { (AppTheme.Light, "Office 2019 Colorful"), (AppTheme.Dark, "Office 2019 Black"), (AppTheme.Blue, "Office 2019 Black") })
             {
+                Console.WriteLine("CHECK: " + pair.Item1);
                 store.Save(new AppAppearance { Theme = pair.Item1 });
-                using var form = new MainForm(store); form.SetupUserFeatures();
+                using var form = new MainForm(store); Console.WriteLine("CHECK: form hazır"); form.SetupUserFeatures();
+                Console.WriteLine("CHECK: stil hazır");
                 Check(UserLookAndFeel.Default.ActiveSkinName == pair.Item2 && form.Text.StartsWith("MTK-GOS"));
                 var header = form.Controls.Find("pnlHeader", true).OfType<PanelControl>().Single();
                 var button = form.Controls.Find("btnTheme", true).OfType<SimpleButton>().Single();
