@@ -98,5 +98,6 @@ public sealed partial class InventoryDbContext(DbContextOptions<InventoryDbConte
             t.HasCheckConstraint("CK_SaleLines_Price", "UnitPrice >= 0 AND UnitPrice <= 99999999999");
         });
         ConfigureCompatibility(modelBuilder);
+        ConfigureAccounts(modelBuilder);
     }
 }

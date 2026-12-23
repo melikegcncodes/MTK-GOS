@@ -96,6 +96,9 @@ try
     var compatibilityResults = await CompatibilityScenarios.RunAsync(directory);
     passed += compatibilityResults.Passed;
     failed += compatibilityResults.Failed;
+    var accountResults = await AccountScenarios.RunAsync(directory);
+    passed += accountResults.Passed;
+    failed += accountResults.Failed;
 
     async Task Scenario(string title, Func<Task> action)
     {

@@ -37,7 +37,7 @@ public partial class MainForm
 
         Shown += async (_, _) =>
         {
-            if (FindControl<GridControl>("grdParts") is not null)
+            if (_adminServices.Session is not null && FindControl<GridControl>("grdParts") is not null)
                 await RunCatalogActionAsync(async () => { await EnsureCatalogReadyAsync(); });
         };
         FormClosed += (_, _) => { _pendingNavigation = null; _catalogLifetime.Cancel(); };

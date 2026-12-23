@@ -322,6 +322,68 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MTKGOS.Domain.Entities.UserAccount", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("CustomerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("FailedAttempts")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("LockedUntilUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserNameKey")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId")
+                        .IsUnique();
+
+                    b.HasIndex("UserNameKey")
+                        .IsUnique();
+
+                    b.ToTable("UserAccounts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_Attempts", "FailedAttempts >= 0");
+
+                            t.HasCheckConstraint("CK_Users_Customer", "(Role = 1 AND CustomerId IS NOT NULL) OR (Role = 2 AND CustomerId IS NULL)");
+
+                            t.HasCheckConstraint("CK_Users_Role", "Role IN (1, 2)");
+                        });
+                });
+
             modelBuilder.Entity("MTKGOS.Domain.Entities.VehicleModel", b =>
                 {
                     b.Property<Guid>("Id")
@@ -446,6 +508,14 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                     b.HasOne("MTKGOS.Domain.Entities.Sale", null)
                         .WithMany()
                         .HasForeignKey("SaleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("MTKGOS.Domain.Entities.UserAccount", b =>
+                {
+                    b.HasOne("MTKGOS.Domain.Entities.Customer", null)
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 

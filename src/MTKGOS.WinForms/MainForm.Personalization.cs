@@ -25,7 +25,7 @@ public partial class MainForm
         _themeActions = new PanelControl { Name = "pnlThemeActions", Dock = DockStyle.Right, BorderStyle = BorderStyles.NoBorder };
         _themeButton = new SimpleButton { Name = "btnTheme", Text = "Tema" };
         _pdfButton = new SimpleButton { Name = "btnExportPdf", Text = "PDF" };
-        _pdfButton.Click += (_, _) => ExportPdfReport();
+        _pdfButton.Click += async (_, _) => await ExportPdfReportAsync();
         _themeActions.Controls.Add(_pdfButton);
         _themeActions.Controls.Add(_themeButton);
         header.Controls.Add(_themeActions); _themeActions.BringToFront();

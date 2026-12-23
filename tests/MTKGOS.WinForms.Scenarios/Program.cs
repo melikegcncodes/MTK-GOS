@@ -33,6 +33,7 @@ internal static class Program
         if (args.Length == 2 && args[0] == "--evidence") return ReportEvidence.Run(args[1]);
         if (args.Length == 2 && args[0] == "--visual-preview") return VisualPreview.Run(args[1]);
         if (args.Length == 2 && args[0] == "--performance") return StartupProbe.Run(args[1]);
+        if (args.Length == 2 && args[0] == "--accounts-evidence") return AccountUiScenarios.Evidence(args[1]);
         var folder = Path.Combine(Path.GetTempPath(), "mtkgos-theme-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var store = new AppearanceStore(folder);
@@ -45,6 +46,7 @@ internal static class Program
         }
         Control.CheckForIllegalCrossThreadCalls = true;
         DataLoadingScenarios.Run(Test, Check, folder);
+        AccountUiScenarios.Run(Test, Check, folder);
         Test("Yeni kullanıcı açık temayla başlar", () =>
         { var loaded = store.Load(); Check(loaded.Settings.Theme == AppTheme.Light && loaded.Warning is null); });
         Test("Tema yeni bağlantıda korunur", () =>

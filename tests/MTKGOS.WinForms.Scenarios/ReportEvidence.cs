@@ -14,7 +14,16 @@ internal static class ReportEvidence
     internal static int Run(string directory)
     {
         Directory.CreateDirectory(directory);
-        using var form = new MainForm { StartPosition = FormStartPosition.Manual, Location = new Point(20, 20), Size = new Size(1468, 855) };
+        var path = Path.Combine(directory, "evidence.db");
+        var services = AccountTestData.Administrator(path);
+        Task.Run(async () =>
+        {
+            if ((await services.Catalog.ListPartsAsync()).Count > 0) return;
+            var category = (await services.Catalog.ListCategoriesAsync())[0].Id;
+            var id = await services.Catalog.CreateAsync(new MTKGOS.Application.Catalog.PartInput("RAPOR-01", "Örnek Yağ Filtresi", category, 150m, 5));
+            await services.Stock.ReceiveAsync(id, 3, "Sentetik rapor verisi");
+        }).GetAwaiter().GetResult();
+        using var form = new MainForm(new AppearanceStore(Path.Combine(directory, "preferences")), path, services) { StartPosition = FormStartPosition.Manual, Location = new Point(20, 20), Size = new Size(1468, 855) };
         form.Show(); Pump();
         void Capture(Control control, string name)
         {

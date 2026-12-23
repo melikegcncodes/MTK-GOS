@@ -6,15 +6,18 @@ namespace MTKGOS.WinForms
     {
         public MainForm() : this(new MTKGOS.Infrastructure.Appearance.AppearanceStore(MTKGOS.Infrastructure.Appearance.AppearanceStore.DefaultDirectory)) { }
 
-        internal MainForm(MTKGOS.Infrastructure.Appearance.AppearanceStore appearanceStore, string? databasePath = null)
+        internal MainForm(MTKGOS.Infrastructure.Appearance.AppearanceStore appearanceStore, string? databasePath = null,
+            MTKGOS.Infrastructure.Security.AdminServices? services = null)
         {
             _appearanceStore = appearanceStore;
             var path = databasePath ?? MTKGOS.Infrastructure.Data.InventoryDatabase.DefaultPath;
-            _catalog = new MTKGOS.Infrastructure.Catalog.EfPartCatalog(path);
-            _stockService = new MTKGOS.Infrastructure.Stock.EfStockService(path);
-            _contactService = new MTKGOS.Infrastructure.Contacts.EfContactService(path);
-            _salesService = new MTKGOS.Infrastructure.Sales.EfSalesService(path);
-            _compatibilityService = new MTKGOS.Infrastructure.Compatibility.EfCompatibilityService(path);
+            _adminServices = services ?? MTKGOS.Infrastructure.Security.AdminServices.Locked(path);
+            _catalog = _adminServices.Catalog;
+            _stockService = _adminServices.Stock;
+            _contactService = _adminServices.Contacts;
+            _salesService = _adminServices.Sales;
+            _compatibilityService = _adminServices.Compatibility;
+            if (services is not null) _databaseReady = Task.CompletedTask;
             InitializeComponent();
             InitializeCatalog(); // Olayları bağlar; Designer içinde veritabanı açmaz.
             InitializeStock();
@@ -23,6 +26,7 @@ namespace MTKGOS.WinForms
             InitializeCompatibility();
             InitializeAi();
             InitializeUserFeatures();
+            InitializeSessionControls();
         }
     }
 }

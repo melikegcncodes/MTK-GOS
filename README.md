@@ -6,6 +6,8 @@ Nesne Tabanlı Programlama dersi için geliştirilmekte olan bireysel masaüstü
 
 DevExpress ana formu, katalog, stok, müşteri/tedarikçi, çok satırlı satış, araç uyumluluğu ve AI stok asistanı ekranları hazırdır. Öğrenci temel iş akışlarını, gerçek AI yanıtını ve bağlantı hatasını denediğini bildirdi; katalog/satış görüntüleri doğrulama kaydındadır. Araç uyumluluğunun 21 kontrolü, panel hiyerarşisi ve Dock sırası doğrulandı; bütün canlı UI kabul senaryoları bağımsız olarak gözlenmiş sayılmaz. Açık, Koyu ve Mavi tema seçimi vardır. Rapor şablonunun çıktı koşulu için filtre ve sıralamayı koruyan PDF raporu eklendi; uygulama adı/logo değiştirme ve Excel dışa aktarma bulunmaz. Windows kurulum betiği `installer/MTKGOS.iss` içindedir. Öğretmenin depo erişimi ve canlı demo provası teslim aşamasında kontrol edilmelidir. BOS iş akışı açısından referanstır; özel sistemin iç ekranları incelenememiştir. TOFAŞ ile bağlantılı bir ürün değildir.
 
+Uygulama giriş ekranıyla açılır. İlk kullanımda admin hesabı oluşturulur; sonraki normal kayıtlar kullanıcı rolündedir. Kullanıcılar ürünleri arayabilir, sepetle satın alabilir ve kendi satın almalarını görebilir. Admin mevcut katalog, stok, müşteri/tedarikçi, satış, uyumluluk ve AI ekranlarını kullanır. Satın alma mevcut satış akışına kaydedilir ve stok aynı işlemde düşer. Şifreler kullanıcı veritabanında tuzlanmış PBKDF2 özeti olarak saklanır; hazır veya kod içine yazılmış giriş şifresi yoktur.
+
 ## Teknolojiler
 
 - Hedef: Windows, Visual Studio 2026, C#, WinForms ve DevExpress.

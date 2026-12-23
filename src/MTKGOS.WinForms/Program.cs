@@ -12,7 +12,7 @@
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             // MTKGOS.Application katman adıyla karışmaması için WinForms sınıfı açık yazılır.
-            System.Windows.Forms.Application.Run(new MainForm());
+            System.Windows.Forms.Application.Run(new Accounts.LoginApplicationContext());
         }
     }
 }

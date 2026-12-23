@@ -9,7 +9,7 @@ using MTKGOS.WinForms;
 internal static class DataLoadingScenarios
 {
     // Suppress only automatic startup; individual menu handlers use real SQLite.
-    private sealed class TestForm(AppearanceStore store, string path) : MainForm(store, path)
+    private sealed class TestForm(AppearanceStore store, string path) : MainForm(store, path, AccountTestData.Administrator(path))
     {
         protected override void OnShown(EventArgs e) => SetupUserFeatures();
     }

@@ -10,9 +10,16 @@ public partial class MainForm
 {
     private SimpleButton? _pdfButton;
 
-    private void ExportPdfReport()
+    private async Task ExportPdfReportAsync()
     {
         if (_catalogBusy) return;
+        try { await RunDatabaseAsync(() => _adminServices.RequireAdministratorAsync(_catalogLifetime.Token)); }
+        catch (OperationCanceledException) when (_catalogLifetime.IsCancellationRequested) { return; }
+        catch (MTKGOS.Domain.Exceptions.BusinessRuleException ex)
+        { if (!IsDisposed) XtraMessageBox.Show(this, ex.Message, "Yetki", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+        catch (Exception)
+        { if (!IsDisposed) XtraMessageBox.Show(this, "Oturum doğrulanamadı. Tekrar deneyiniz.", "PDF", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+        if (IsDisposed) return;
         var captions = new Dictionary<string, string>
         {
             ["grdParts"] = "Parça Kataloğu", ["grdStockMovements"] = "Stok Hareketleri",

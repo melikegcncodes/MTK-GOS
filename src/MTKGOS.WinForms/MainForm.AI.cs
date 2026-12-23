@@ -99,6 +99,7 @@ public partial class MainForm
         ui.Result.Text = "";
         try
         {
+            await RunDatabaseAsync(() => _adminServices.RequireAdministratorAsync(_catalogLifetime.Token));
             // Kullanıcı önce başka sayfada stok değiştirmiş olabilir; her istek yeni veri okur.
             await RefreshAiSnapshotAsync();
             if (IsDisposed) return;

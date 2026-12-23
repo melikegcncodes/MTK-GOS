@@ -4,9 +4,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using DevExpress.XtraEditors;
-using Microsoft.Data.Sqlite;
 using MTKGOS.Infrastructure.Appearance;
-using MTKGOS.Infrastructure.Data;
 using MTKGOS.WinForms;
 
 internal static class StartupProbe
@@ -14,19 +12,14 @@ internal static class StartupProbe
     internal static int Run(string folder)
     {
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "probe.db");
-        if (File.Exists(InventoryDatabase.DefaultPath))
-        {
-            using var original = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = InventoryDatabase.DefaultPath, Mode = SqliteOpenMode.ReadOnly }.ToString());
-            using var copy = new SqliteConnection("Data Source=" + path);
-            original.Open(); copy.Open(); original.BackupDatabase(copy);
-        }
+        var path = Path.Combine(folder, "probe-" + Guid.NewGuid().ToString("N") + ".db");
+        var administrator = AccountTestData.Administrator(path);
         var clock = Stopwatch.StartNew();
         double previous = 0, gap = 0;
         using var timer = new System.Windows.Forms.Timer { Interval = 15 };
         timer.Tick += (_, _) => { var now = clock.Elapsed.TotalMilliseconds; gap = Math.Max(gap, now - previous); previous = now; };
         timer.Start();
-        using var form = new MainForm(new AppearanceStore(Path.Combine(folder, "preferences")), path);
+        using var form = new MainForm(new AppearanceStore(Path.Combine(folder, "preferences")), path, administrator);
         form.Show();
         bool Busy() => (bool)typeof(MainForm).GetField("_catalogBusy", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(form)!;
         bool Ready() => (bool)typeof(MainForm).GetField("_catalogReady", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(form)!;
