@@ -11,7 +11,7 @@ using MTKGOS.Domain.Exceptions;
 
 namespace MTKGOS.WinForms.Accounts;
 
-internal sealed class ShopForm : XtraForm
+internal sealed class ShopForm : AccountWindowForm
 {
     private readonly IShopService _shop;
     private readonly CancellationTokenSource _lifetime = new();
@@ -184,7 +184,7 @@ internal sealed class ShopForm : XtraForm
             throw new BusinessRuleException("Önce bir satın alma kaydı seçiniz.");
         var lines = await Task.Run(() => _shop.GetMyOrderLinesAsync(order.Id, _lifetime.Token));
         if (IsDisposed) return;
-        using var dialog = new XtraForm { Text = order.Number, ClientSize = new Size(760, 400), StartPosition = FormStartPosition.CenterParent };
+        using var dialog = new AccountWindowForm { Text = order.Number, ClientSize = new Size(760, 400), StartPosition = FormStartPosition.CenterParent };
         using var grid = new GridControl { Dock = DockStyle.Fill };
         grid.MainView = new GridView(grid); dialog.Controls.Add(grid);
         AccountFormStyle.Grid((GridView)grid.MainView);

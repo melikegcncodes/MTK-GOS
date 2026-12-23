@@ -6,7 +6,7 @@ namespace MTKGOS.WinForms.Accounts;
 
 internal enum LoginMode { SignIn, Register, FirstAdministrator }
 
-internal sealed class LoginForm : XtraForm
+internal sealed class LoginForm : AccountWindowForm
 {
     private readonly IAccountService _accounts;
     private readonly CancellationTokenSource _lifetime = new();

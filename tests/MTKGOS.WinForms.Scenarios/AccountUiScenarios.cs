@@ -16,6 +16,31 @@ using MTKGOS.WinForms.Accounts;
 internal static class AccountUiScenarios
 {
     [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr window, IntPtr context, uint flags);
+    [DllImport("dwmapi.dll")] private static extern int DwmFlush();
+    private static void CheckAccountCaption(Form form)
+    {
+        if (!form.ControlBox || !form.MinimizeBox || !form.MaximizeBox && form is ShopForm)
+            throw new InvalidOperationException("Standart pencere düğmeleri korunmadı.");
+        if (SystemInformation.HighContrast) return;
+        void Verify()
+        {
+            System.Windows.Forms.Application.DoEvents(); _ = DwmFlush();
+            using var image = new Bitmap(form.Width, form.Height);
+            using (var graphics = Graphics.FromImage(image))
+            {
+                var dc = graphics.GetHdc();
+                try { if (!PrintWindow(form.Handle, dc, 2)) throw new IOException("Başlık yakalanamadı."); }
+                finally { graphics.ReleaseHdc(dc); }
+            }
+            var y = Math.Max(2, (form.Height - form.ClientSize.Height) / 3);
+            var actual = image.GetPixel(form.Width / 2, y); var expected = AccountFormStyle.Surface;
+            if (Math.Abs(actual.R - expected.R) > 2 || Math.Abs(actual.G - expected.G) > 2 || Math.Abs(actual.B - expected.B) > 2)
+                throw new InvalidOperationException("Giriş/alışveriş başlığı temanın lacivert yüzeyini izlemiyor.");
+        }
+        Verify();
+        typeof(Control).GetMethod("RecreateHandle", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(form, null);
+        Verify();
+    }
     private static T Get<T>(Control form, string name) where T : Control => form.Controls.Find(name, true).OfType<T>().Single();
     private static void Pump(Func<bool> done)
     {
@@ -61,6 +86,7 @@ internal static class AccountUiScenarios
             using var login = new LoginForm(accounts); login.Show();
             Pump(() => Get<SimpleButton>(login, "btnLoginSubmit").Enabled);
             check(login.Mode == LoginMode.FirstAdministrator);
+            CheckAccountCaption(login);
             CheckLoginLayout(login);
             check(Get<TextEdit>(login, "txtLoginPassword").Properties.UseSystemPasswordChar);
             Capture(login, evidence is null ? null : Path.Combine(evidence, "01-ilk-admin.png"));
@@ -108,6 +134,7 @@ internal static class AccountUiScenarios
                 return true;
             }));
             using var shop = new ShopForm(new EfShopService(path, accounts, user), user); shop.Show(); Pump(() => !shop.IsBusy);
+            CheckAccountCaption(shop);
             var products = Get<GridControl>(shop, "grdProducts"); var view = (GridView)products.MainView;
             check(view.DataRowCount == 2);
             Get<SearchControl>(shop, "searchProducts").Text = "FILTRE"; check(view.DataRowCount == 1);
@@ -130,6 +157,23 @@ internal static class AccountUiScenarios
             check(((GridView)Get<GridControl>(shop, "grdMyOrders").MainView).DataRowCount == 1);
             check(Wait(Task.Run(() => services.Sales.ListAsync())).Single().TotalAmount == 300m);
             check(Wait(Task.Run(() => services.Catalog.ListPartsAsync())).Single(x => x.Code == "FILTRE-01").StockQuantity == 10);
+            var tabs = Get<DevExpress.XtraTab.XtraTabControl>(shop, "tabsShop");
+            tabs.SelectedTabPageIndex = 1;
+            Capture(shop, evidence is null ? null : Path.Combine(evidence, "06-satin-aldiklarim.png"));
+            var detailSeen = false;
+            using var closeDetails = new System.Windows.Forms.Timer { Interval = 100 };
+            closeDetails.Tick += (_, _) =>
+            {
+                if (Form.ActiveForm is not { } detail || detail == shop || !detail.Text.StartsWith("S-")) return;
+                closeDetails.Stop(); detailSeen = true;
+                check(detail.Controls.OfType<GridControl>().Single().MainView is GridView detailView && detailView.DataRowCount == 1);
+                CheckAccountCaption(detail);
+                Capture(detail, evidence is null ? null : Path.Combine(evidence, "07-satin-alma-detayi.png"));
+                detail.Close();
+            };
+            closeDetails.Start(); Get<SimpleButton>(shop, "btnMyOrderDetails").PerformClick();
+            Pump(() => !shop.IsBusy); closeDetails.Stop(); check(detailSeen);
+            tabs.SelectedTabPageIndex = 0;
             Get<SimpleButton>(shop, "btnShopClear").PerformClick(); check(!Get<SimpleButton>(shop, "btnPurchase").Enabled);
             var loggedOut = false; shop.SignOutRequested += (_, _) => loggedOut = true;
             Get<SimpleButton>(shop, "btnShopSignOut").PerformClick(); check(loggedOut); shop.Close();
