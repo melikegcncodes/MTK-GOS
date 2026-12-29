@@ -15,6 +15,7 @@ public partial class MainForm
     private CatalogControls? _catalogControls;
     private IReadOnlyList<PartRow> _allParts = [];
     private Guid? _selectedPartId;
+    private Guid _selectedPartVersion;
     private bool _catalogBusy;
     private bool _rebindingParts;
     private bool _catalogReady;
@@ -33,12 +34,12 @@ public partial class MainForm
         var dashboardButton = FindControl<SimpleButton>("btnDashboard");
         if (dashboardButton is not null)
             dashboardButton.Click += async (_, _) => await RunNavigationAsync(() =>
-            { ShowDataPage(null, "Genel Bakış"); return Task.CompletedTask; });
+            { ShowDataPage(null, "Genel Bakış"); return RefreshDashboardAsync(); });
 
         Shown += async (_, _) =>
         {
             if (_adminServices.Session is not null && FindControl<GridControl>("grdParts") is not null)
-                await RunCatalogActionAsync(async () => { await EnsureCatalogReadyAsync(); });
+                await RunCatalogActionAsync(async () => { await EnsureCatalogReadyAsync(); await RefreshDashboardAsync(); });
         };
         FormClosed += (_, _) => { _pendingNavigation = null; _catalogLifetime.Cancel(); };
     }
@@ -77,12 +78,7 @@ public partial class MainForm
     private CatalogControls BindCatalogControls()
     {
         var missing = new List<string>();
-        T Need<T>(string name) where T : Control
-        {
-            var control = FindControl<T>(name);
-            if (control is null) missing.Add($"{name} ({typeof(T).Name})");
-            return control!;
-        }
+        T Need<T>(string name) where T : Control => NeedControl<T>(name, missing);
         var panel = Need<PanelControl>("pnlCatalog");
         var grid = Need<GridControl>("grdParts");
         var search = Need<SearchControl>("searchParts");
@@ -100,6 +96,7 @@ public partial class MainForm
         if (grid.MainView is not GridView view)
             throw new BusinessRuleException("grdParts için ana görünüm GridView olmalıdır.");
 
+        ConfigureStockStatus(view);
         view.OptionsBehavior.Editable = false;
         view.OptionsView.ShowGroupPanel = false;
         view.OptionsCustomization.AllowGroup = false;
@@ -115,6 +112,16 @@ public partial class MainForm
         code.Properties.MaxLength = 50;
         name.Properties.MaxLength = 150;
 
+        var categoriesButton = new SimpleButton { Name = "btnManageCategories", Text = "Kategoriler", Dock = DockStyle.Right, Width = (int)(140 * DeviceDpi / 96f) };
+        refresh.Parent!.Controls.Add(categoriesButton);
+        StyleActionButton(categoriesButton);
+        categoriesButton.Click += async (_, _) => await RunCatalogActionAsync(async () =>
+        {
+            using var dialog = new CategoryDialog(_catalog);
+            dialog.ShowDialog(this);
+            var rows = await RunDatabaseAsync(() => _catalog.ListCategoriesAsync(_catalogLifetime.Token));
+            if (!IsDisposed) { category.Properties.DataSource = rows.ToList(); await ReloadPartsAsync(); }
+        });
         newButton.Click += (_, _) => ClearPartEditor();
         save.Click += async (_, _) => await RunCatalogActionAsync(SavePartAsync);
         delete.Click += async (_, _) => await RunCatalogActionAsync(DeletePartAsync);
@@ -171,6 +178,8 @@ public partial class MainForm
                 x.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase) ||
                 x.CategoryName.Contains(text, StringComparison.CurrentCultureIgnoreCase)).ToList(), () =>
             {
+                SetColumn(ui.View, nameof(PartRow.Version), "Sürüm", false);
+                SetColumn(ui.View, nameof(PartRow.StockStatus), "Stok Durumu");
                 SetColumn(ui.View, nameof(PartRow.Id), "Kimlik", false);
                 SetColumn(ui.View, nameof(PartRow.CategoryId), "Kategori kimliği", false);
                 SetColumn(ui.View, nameof(PartRow.Code), "Parça Kodu");
@@ -210,6 +219,7 @@ public partial class MainForm
     {
         var ui = _catalogControls!;
         _selectedPartId = row.Id;
+        _selectedPartVersion = row.Version;
         ui.Code.Text = row.Code;
         ui.Code.Properties.ReadOnly = true;
         ui.Name.Text = row.Name;
@@ -234,7 +244,7 @@ public partial class MainForm
         Guid id;
         if (_selectedPartId is Guid existing)
         {
-            await RunDatabaseAsync(() => _catalog.UpdateAsync(existing, input, _catalogLifetime.Token));
+            await RunDatabaseAsync(() => _catalog.UpdateAsync(existing, input with { ExpectedVersion = _selectedPartVersion }, _catalogLifetime.Token));
             id = existing;
         }
         else id = await RunDatabaseAsync(() => _catalog.CreateAsync(input, _catalogLifetime.Token));
@@ -291,6 +301,12 @@ public partial class MainForm
         }
     }
 
+    private T NeedControl<T>(string name, List<string> missing) where T : Control
+    {
+        var control = FindControl<T>(name);
+        if (control is null) missing.Add($"{name} ({typeof(T).Name})");
+        return control!;
+    }
     private T? FindControl<T>(string name) where T : Control => Controls.Find(name, true).OfType<T>().FirstOrDefault();
     private void SetLabel(string name, string text)
     {

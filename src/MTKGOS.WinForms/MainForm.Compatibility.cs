@@ -39,12 +39,7 @@ public partial class MainForm
     private CompatibilityControls BindCompatibilityControls()
     {
         var missing = new List<string>();
-        T Need<T>(string name) where T : Control
-        {
-            var item = FindControl<T>(name);
-            if (item is null) missing.Add($"{name} ({typeof(T).Name})");
-            return item!;
-        }
+        T Need<T>(string name) where T : Control => NeedControl<T>(name, missing);
         var panel = Need<PanelControl>("pnlCompatibility");
         var linkGrid = Need<GridControl>("grdCompatibility");
         var vehicleGrid = Need<GridControl>("grdVehicles");

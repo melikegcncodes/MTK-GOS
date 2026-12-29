@@ -6,6 +6,17 @@ public sealed class Sale : Entity
 {
     public const decimal MaximumTotal = 999_999_999_999.99m;
     private readonly List<SaleLine> _lines = [];
+    public bool IsCancelled { get; private set; }
+    public DateTime? CancelledAtUtc { get; private set; }
+    public string CancellationReason { get; private set; } = "";
+    public Guid Version { get; private set; } = Guid.NewGuid();
+    public void Cancel(string reason)
+    {
+        if (IsCancelled) throw new BusinessRuleException("Satış zaten iptal edilmiş.");
+        var value = reason?.Trim() ?? "";
+        if (value.Length is < 1 or > 200) throw new BusinessRuleException("İptal gerekçesi 1–200 karakter olmalıdır.");
+        CancellationReason = value; IsCancelled = true; CancelledAtUtc = DateTime.UtcNow; Version = Guid.NewGuid();
+    }
     public Guid RequestId { get; private set; }
     public Guid CustomerId { get; private set; }
     public string CustomerName { get; private set; } = string.Empty;

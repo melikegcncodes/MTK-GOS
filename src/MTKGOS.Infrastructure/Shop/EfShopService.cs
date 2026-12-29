@@ -32,7 +32,7 @@ public sealed class EfShopService(string databasePath, EfAccountService accounts
         await using var db = InventoryDatabase.Open(databasePath);
         return await db.Sales.AsNoTracking().Where(x => x.CustomerId == session.CustomerId)
             .OrderByDescending(x => x.OccurredAtUtc)
-            .Select(x => new SaleSummary(x.Id, x.Number, x.CustomerName, x.OccurredAtUtc, x.TotalAmount)).ToListAsync(token);
+            .Select(x => new SaleSummary(x.Id, x.Number, x.CustomerName, x.OccurredAtUtc, x.TotalAmount) { IsCancelled = x.IsCancelled, Version = x.Version, CancellationReason = x.CancellationReason }).ToListAsync(token);
     }
     public async Task<IReadOnlyList<SaleLineRow>> GetMyOrderLinesAsync(Guid saleId, CancellationToken token = default)
     {

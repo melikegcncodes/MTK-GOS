@@ -49,11 +49,11 @@ try
     });
     await Scenario("Güncelleme kategori ve fiyatı kalıcı değiştirir; kimlik ve stok korunur", async () =>
     {
-        await catalog.UpdateAsync(id, Input() with { Name = "Güncel filtre", CategoryId = brake, SalePrice = 149.99m });
+        await catalog.UpdateAsync(id, Input() with { Name = "Güncel filtre", CategoryId = brake, SalePrice = 149.99m, ExpectedVersion = (await catalog.ListPartsAsync()).Single(x => x.Id == id).Version });
         var row = (await catalog.ListPartsAsync()).Single(x => x.Id == id);
         Check(row.Name == "Güncel filtre" && row.CategoryName == "Fren" && row.SalePrice == 149.99m && row.StockQuantity == 0);
-        await Reject(() => catalog.UpdateAsync(id, Input() with { Code = "DEGISMESIN" }));
-        await Reject(() => catalog.UpdateAsync(id, Input() with { Name = "Yarım kalmasın", SalePrice = -1m }));
+        await Reject(() => catalog.UpdateAsync(id, Input() with { Code = "DEGISMESIN", ExpectedVersion = row.Version }));
+        await Reject(() => catalog.UpdateAsync(id, Input() with { Name = "Yarım kalmasın", SalePrice = -1m, ExpectedVersion = row.Version }));
         Check((await catalog.ListPartsAsync()).Single(x => x.Id == id).Name == "Güncel filtre");
     });
     await Scenario("SQLite benzersiz kod ve foreign key kısıtlarını gerçekten uygular", async () =>
@@ -99,6 +99,9 @@ try
     var accountResults = await AccountScenarios.RunAsync(directory);
     passed += accountResults.Passed;
     failed += accountResults.Failed;
+
+    var deliveryResults = await DeliveryScenarios.RunAsync(directory);
+    passed += deliveryResults.Passed; failed += deliveryResults.Failed;
 
     async Task Scenario(string title, Func<Task> action)
     {

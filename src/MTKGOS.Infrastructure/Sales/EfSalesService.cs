@@ -25,6 +25,7 @@ public sealed class EfSalesService(string databasePath) : ISalesService
         await using var db = InventoryDatabase.Open(databasePath);
         var customer = await db.Contacts.OfType<Customer>().SingleOrDefaultAsync(x => x.Id == request.CustomerId, token)
             ?? throw new BusinessRuleException("Geçerli bir müşteri seçiniz.");
+        customer.ValidateOperation(StockMovementType.Sale);
         var ids = request.Lines.Select(x => x.PartId).ToList();
         var parts = await db.Parts.Where(x => ids.Contains(x.Id)).ToDictionaryAsync(x => x.Id, token);
         var items = new List<SaleItem>();
@@ -74,7 +75,7 @@ public sealed class EfSalesService(string databasePath) : ISalesService
     {
         await using var db = InventoryDatabase.Open(databasePath);
         return await db.Sales.AsNoTracking().OrderByDescending(x => x.OccurredAtUtc)
-            .Select(x => new SaleSummary(x.Id, x.Number, x.CustomerName, x.OccurredAtUtc, x.TotalAmount)).ToListAsync(token);
+            .Select(x => new SaleSummary(x.Id, x.Number, x.CustomerName, x.OccurredAtUtc, x.TotalAmount) { IsCancelled = x.IsCancelled, Version = x.Version, CancellationReason = x.CancellationReason }).ToListAsync(token);
     }
     public async Task<IReadOnlyList<SaleLineRow>> GetLinesAsync(Guid saleId, CancellationToken token = default)
     {
@@ -88,9 +89,26 @@ public sealed class EfSalesService(string databasePath) : ISalesService
         var start = day.ToUniversalTime();
         var end = day.AddDays(1).ToUniversalTime();
         await using var db = InventoryDatabase.Open(databasePath);
-        var amounts = await db.Sales.AsNoTracking().Where(x => x.OccurredAtUtc >= start && x.OccurredAtUtc < end)
+        var amounts = await db.Sales.AsNoTracking().Where(x => x.OccurredAtUtc >= start && x.OccurredAtUtc < end && !x.IsCancelled)
             .Select(x => x.TotalAmount).ToListAsync(token);
         return amounts.Sum();
     }
-    private static SaleSummary Summary(Sale sale) => new(sale.Id, sale.Number, sale.CustomerName, sale.OccurredAtUtc, sale.TotalAmount);
+    public async Task CancelAsync(Guid saleId, string reason, Guid expectedVersion, CancellationToken token = default)
+    {
+        await using var db = InventoryDatabase.Open(databasePath);
+        var sale = await db.Sales.Include(x => x.Lines).SingleOrDefaultAsync(x => x.Id == saleId, token)
+            ?? throw new BusinessRuleException("Satış bulunamadı.");
+        if (expectedVersion == Guid.Empty || sale.Version != expectedVersion)
+            throw new BusinessRuleException("Satış siz incelerken değişmiş. Listeyi yenileyiniz.");
+        sale.Cancel(reason);
+        var ids = sale.Lines.Select(x => x.PartId).ToArray();
+        var parts = await db.Parts.Where(x => ids.Contains(x.Id)).ToDictionaryAsync(x => x.Id, token);
+        foreach (var line in sale.Lines)
+            parts[line.PartId].RestoreCancelledSale(line.Quantity, "Satış iptali " + sale.Number, sale.Id);
+        try { await db.SaveChangesAsync(token); }
+        catch (DbUpdateException)
+        { throw new BusinessRuleException("Satış iptali kaydedilemedi; tüm değişiklikler geri alındı. Listeyi yenileyiniz."); }
+    }
+    private static SaleSummary Summary(Sale sale) => new(sale.Id, sale.Number, sale.CustomerName, sale.OccurredAtUtc, sale.TotalAmount)
+    { IsCancelled = sale.IsCancelled, Version = sale.Version, CancellationReason = sale.CancellationReason };
 }

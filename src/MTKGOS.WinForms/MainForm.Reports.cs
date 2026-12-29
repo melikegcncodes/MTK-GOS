@@ -22,7 +22,7 @@ public partial class MainForm
         if (IsDisposed) return;
         var captions = new Dictionary<string, string>
         {
-            ["grdParts"] = "Parça Kataloğu", ["grdStockMovements"] = "Stok Hareketleri",
+            ["grdParts"] = "Parça Kataloğu", ["grdDashboardCritical"] = "Kritik Stok Listesi", ["grdStockMovements"] = "Stok Hareketleri",
             ["grdContacts"] = FindControl<LabelControl>("lblPageTitle")?.Text ?? "Kartlar",
             ["grdCompatibility"] = "Parça Araç Uyumluluğu", ["grdVehicles"] = "Araç Modelleri",
             ["grdSaleCart"] = "Satış Sepeti", ["grdSalesHistory"] = "Satış Geçmişi", ["grdAiStock"] = "Kritik Stok"

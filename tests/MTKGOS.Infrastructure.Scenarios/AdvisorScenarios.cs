@@ -46,6 +46,21 @@ internal static class AdvisorScenarios
             Check(advice.Text == "Birinci öneri." + Environment.NewLine + "İkinci öneri." && advice.Model == "actual-model");
             Check(handler.Calls == 1 && snapshot.Items.Single().Stock == 1);
         });
+        await Scenario("Kullanıcının stok sorusu veriyle gönderilir; aşırı uzun soruda HTTP yapılmaz", async () =>
+        {
+            using var handler = new FakeHandler(async (request, token) =>
+            {
+                using var json = JsonDocument.Parse(await request.Content!.ReadAsStringAsync(token));
+                var data = JsonSerializer.Deserialize<StockAdviceSnapshot>(json.RootElement.GetProperty("input").GetString()!)!;
+                Check(data.Question == "Hangi ürün öncelikli?" && data.Items.Count == 1);
+                Check(json.RootElement.GetProperty("instructions").GetString()!.Contains("Düz metin"));
+                return Json("""{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"REV-01 öncelikli."}]}]}""");
+            });
+            using var http = new HttpClient(handler);
+            await new OpenAiStockAdvisor(http, Options()).AdviseAsync(snapshot with { Question = "Hangi ürün öncelikli?" });
+            await Reject(() => new OpenAiStockAdvisor(http, Options()).AdviseAsync(snapshot with { Question = new string('x', 401) }));
+            Check(handler.Calls == 1);
+        });
         await Scenario("Kritik kayıt yoksa ağ isteği oluşmaz", async () =>
         {
             using var handler = new FakeHandler((_, _) => throw new InvalidOperationException("Ağ çağrılmamalı"));

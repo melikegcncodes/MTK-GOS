@@ -51,7 +51,7 @@ public partial class MainForm
             {
                 var footer = new LabelControl { Name = "lblApplicationFooter", Dock = DockStyle.Bottom,
                     Height = Math.Max(62, navigation.Height / 13), AutoSizeMode = LabelAutoSizeMode.None,
-                    Text = "MTK-GOS  ·  v1.0\nYedek Parça Yönetimi", Padding = new Padding(16, 8, 8, 8) };
+                    Text = "MTK-GOS  ·  v1.1\nYedek Parça Yönetimi", Padding = new Padding(16, 8, 8, 8) };
                 navigation.Controls.Add(footer);
             }
             if (FindControl<PanelControl>("pnlSalesLists") is { } salesLists)

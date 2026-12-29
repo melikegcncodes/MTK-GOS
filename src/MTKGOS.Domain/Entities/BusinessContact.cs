@@ -12,6 +12,7 @@ public abstract class BusinessContact : Entity
     public string Name { get; private set; } = string.Empty;
     public string Phone { get; private set; } = string.Empty;
     public string Email { get; private set; } = string.Empty;
+    public abstract void ValidateOperation(StockMovementType operation);
     public Guid Version { get; private set; } = Guid.NewGuid();
 
     protected BusinessContact() { }
@@ -46,12 +47,16 @@ public abstract class BusinessContact : Entity
 
 public sealed class Customer : BusinessContact
 {
+    public override void ValidateOperation(StockMovementType operation)
+    { if (operation != StockMovementType.Sale) throw new BusinessRuleException("Müşteri yalnız satış işlemine bağlanabilir."); }
     private Customer() { }
     public Customer(string code, string name, string phone, string email) : base(code, name, phone, email) { }
 }
 
 public sealed class Supplier : BusinessContact
 {
+    public override void ValidateOperation(StockMovementType operation)
+    { if (operation != StockMovementType.Receipt) throw new BusinessRuleException("Tedarikçi yalnız stok girişine bağlanabilir."); }
     private Supplier() { }
     public Supplier(string code, string name, string phone, string email) : base(code, name, phone, email) { }
 }

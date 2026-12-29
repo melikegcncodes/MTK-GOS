@@ -18,12 +18,13 @@ public sealed partial class InventoryDbContext(DbContextOptions<InventoryDbConte
         categories.HasKey(x => x.Id);
         categories.Property(x => x.Id).ValueGeneratedNever();
         categories.Property(x => x.Name).HasMaxLength(60).IsRequired();
+        categories.Property(x => x.Version).IsConcurrencyToken();
         categories.HasIndex(x => x.Name).IsUnique();
         categories.HasData(
-            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Name = "Filtre" },
-            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000002"), Name = "Fren" },
-            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000003"), Name = "Ateşleme" },
-            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000004"), Name = "Motor" });
+            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Version = Guid.Parse("10000000-0000-0000-0000-000000000001"), Name = "Filtre" },
+            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000002"), Version = Guid.Parse("10000000-0000-0000-0000-000000000002"), Name = "Fren" },
+            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000003"), Version = Guid.Parse("10000000-0000-0000-0000-000000000003"), Name = "Ateşleme" },
+            new { Id = Guid.Parse("00000000-0000-0000-0000-000000000004"), Version = Guid.Parse("10000000-0000-0000-0000-000000000004"), Name = "Motor" });
 
         var parts = modelBuilder.Entity<Part>();
         parts.HasKey(x => x.Id);
@@ -50,12 +51,13 @@ public sealed partial class InventoryDbContext(DbContextOptions<InventoryDbConte
         movements.Property(x => x.Reference).HasMaxLength(200).IsRequired();
         movements.HasOne<Part>().WithMany(x => x.Movements).HasForeignKey(x => x.PartId)
             .OnDelete(DeleteBehavior.Restrict);
+        movements.HasOne<Supplier>().WithMany().HasForeignKey(x => x.SupplierId).OnDelete(DeleteBehavior.Restrict);
         movements.HasOne<Sale>().WithMany().HasForeignKey(x => x.SaleId).OnDelete(DeleteBehavior.Restrict);
         parts.Navigation(x => x.Movements).HasField("_movements").UsePropertyAccessMode(PropertyAccessMode.Field);
         movements.ToTable("StockMovements", table =>
         {
             table.HasCheckConstraint("CK_Movements_Quantity", "Quantity > 0");
-            table.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3)");
+            table.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3, 4)");
         });
 
         var contacts = modelBuilder.Entity<BusinessContact>();
@@ -72,6 +74,8 @@ public sealed partial class InventoryDbContext(DbContextOptions<InventoryDbConte
         contacts.HasIndex("ContactKind", nameof(BusinessContact.Code)).IsUnique();
 
         var sales = modelBuilder.Entity<Sale>();
+        sales.Property(x => x.Version).IsConcurrencyToken();
+        sales.Property(x => x.CancellationReason).HasMaxLength(200).IsRequired();
         sales.HasKey(x => x.Id);
         sales.Property(x => x.Id).ValueGeneratedNever();
         sales.Property(x => x.Number).HasMaxLength(50).IsRequired();

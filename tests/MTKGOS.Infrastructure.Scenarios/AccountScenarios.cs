@@ -43,7 +43,8 @@ internal static class AccountScenarios
             await using (var old = InventoryDatabase.Open(path))
                 await old.GetService<IMigrator>().MigrateAsync("20261219215219_VehicleCompatibility");
             var oldCatalog = new EfPartCatalog(path);
-            var category = (await oldCatalog.ListCategoriesAsync())[0].Id;
+            Guid category;
+            await using (var legacy = InventoryDatabase.Open(path)) category = await legacy.Categories.Select(x => x.Id).FirstAsync();
             partId = await oldCatalog.CreateAsync(new PartInput("ACCOUNT-TEST", "Sunum Ürünü", category, 125.50m, 2));
             await service.InitializeAsync();
             await service.InitializeAsync();

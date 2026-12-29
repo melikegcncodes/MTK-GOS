@@ -34,7 +34,7 @@ public partial class MainForm
         }
         return RunCatalogActionAsync(action);
     }
-    private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales", "pnlCompatibility", "pnlAiAssistant"];
+    private static readonly string[] DataPageNames = ["pnlCatalog", "pnlStock", "pnlContacts", "pnlSales", "pnlCompatibility", "pnlAiAssistant", "pnlDashboardDetails"];
 
     internal void ShowDataPage(PanelControl? page, string title)
     {
@@ -48,6 +48,7 @@ public partial class MainForm
                 var panel = FindControl<PanelControl>(name);
                 if (panel is not null) panel.Visible = ReferenceEquals(panel, page);
             }
+            if (_dashboardPanel is not null) _dashboardPanel.Visible = page is null;
             page?.BringToFront();
             SetLabel("lblPageTitle", title);
             UpdateNavigationSelection(page, title);

@@ -1,4 +1,4 @@
-﻿using DevExpress.XtraEditors;
+using DevExpress.XtraEditors;
 
 namespace MTKGOS.WinForms
 {
@@ -25,6 +25,7 @@ namespace MTKGOS.WinForms
             InitializeSales();
             InitializeCompatibility();
             InitializeAi();
+            InitializeDashboard();
             InitializeUserFeatures();
             InitializeSessionControls();
         }

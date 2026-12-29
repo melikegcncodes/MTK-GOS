@@ -14,6 +14,7 @@ public partial class MainForm
     { Timeout = Timeout.InfiniteTimeSpan, MaxResponseContentBufferSize = 128 * 1024 };
     private AiControls? _aiUi;
     private StockAdviceSnapshot? _aiSnapshot;
+    private TextEdit? _aiQuestion;
     private CancellationTokenSource? _aiRequest;
 
     private void InitializeAi()
@@ -36,12 +37,7 @@ public partial class MainForm
     private AiControls BindAiControls()
     {
         var missing = new List<string>();
-        T Need<T>(string name) where T : Control
-        {
-            var item = FindControl<T>(name);
-            if (item is null) missing.Add($"{name} ({typeof(T).Name})");
-            return item!;
-        }
+        T Need<T>(string name) where T : Control => NeedControl<T>(name, missing);
         var panel = Need<PanelControl>("pnlAiAssistant");
         var grid = Need<GridControl>("grdAiStock");
         var result = Need<MemoEdit>("memoAiResult");
@@ -58,6 +54,31 @@ public partial class MainForm
         view.OptionsView.ShowGroupPanel = false;
         result.Properties.ReadOnly = true;
         cancel.Enabled = false;
+        var toolbar = Need<PanelControl>("pnlAiToolbar");
+        var scale = DeviceDpi / 96f;
+        toolbar.Height += (int)(48 * scale);
+        _aiQuestion = new TextEdit { Name = "txtAiQuestion", Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
+            Bounds = new Rectangle((int)(16 * scale), toolbar.Height - (int)(44 * scale), toolbar.Width - (int)(32 * scale), (int)(32 * scale)) };
+        _aiQuestion.Properties.MaxLength = 400;
+        _aiQuestion.Properties.NullValuePrompt = "Stok hakkında sorunuzu yazınız (isteğe bağlı)…";
+        toolbar.Controls.Add(_aiQuestion);
+        var arrangingQuestion = false;
+        void LayoutQuestion()
+        {
+            if (arrangingQuestion || _aiQuestion is null) return;
+            arrangingQuestion = true;
+            try
+            {
+                var gap = Math.Max(8, (int)(8 * DeviceDpi / 96f));
+                var top = toolbar.Controls.Cast<Control>().Where(x => !ReferenceEquals(x, _aiQuestion)).Max(x => x.Bottom) + gap;
+                var height = Math.Max(_aiQuestion.Font.Height + 12, (int)(32 * DeviceDpi / 96f));
+                toolbar.Height = top + height + gap;
+                _aiQuestion.Bounds = new Rectangle(gap, top, Math.Max(1, toolbar.ClientSize.Width - 2 * gap), height);
+            }
+            finally { arrangingQuestion = false; }
+        }
+        toolbar.Layout += (_, _) => LayoutQuestion();
+        ApplyTheme(_appearance); LayoutQuestion();
         refresh.Click += async (_, _) =>
         {
             if (_aiRequest is null) await RunCatalogActionAsync(RefreshAiSnapshotAsync);
@@ -72,7 +93,7 @@ public partial class MainForm
         var parts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         var ui = _aiUi!;
-        _aiSnapshot = StockAdviceSnapshot.Capture(parts);
+        _aiSnapshot = StockAdviceSnapshot.Capture(parts, _aiQuestion?.Text ?? "");
         UpdateGrid(ui.Grid, ui.View, _aiSnapshot.Items.ToList(), () =>
         {
             SetColumn(ui.View, nameof(AdvisorStockRow.Code), "Parça Kodu");
@@ -92,6 +113,7 @@ public partial class MainForm
     {
         if (_aiUi is not { } ui || _aiRequest is not null || _catalogBusy || IsDisposed) return;
         using var request = CancellationTokenSource.CreateLinkedTokenSource(_catalogLifetime.Token);
+        if (_aiQuestion is not null) _aiQuestion.Enabled = false;
         _aiRequest = request; // İkinci tıklama yeni ve ücretli bir istek başlatmaz.
         ui.Ask.Enabled = false;
         ui.Refresh.Enabled = false;
@@ -111,7 +133,7 @@ public partial class MainForm
             var advice = await advisor.AdviseAsync(_aiSnapshot, request.Token);
             request.Token.ThrowIfCancellationRequested();
             if (IsDisposed) return;
-            ui.Result.Text = advice.Text;
+            ui.Result.Text = AdviceTextFormatter.ToPlainText(advice.Text);
             ui.Status.Text = $"Canlı yanıt • {advice.Model} • {advice.CompletedAtUtc.ToLocalTime():HH:mm:ss}";
         }
         catch (OperationCanceledException)
@@ -131,6 +153,7 @@ public partial class MainForm
             _aiRequest = null;
             if (!IsDisposed)
             {
+                if (_aiQuestion is not null) _aiQuestion.Enabled = true;
                 ui.Cancel.Enabled = false;
                 ui.Refresh.Enabled = true;
                 ui.Ask.Enabled = _aiSnapshot?.Items.Count > 0;

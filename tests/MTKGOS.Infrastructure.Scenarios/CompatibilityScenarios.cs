@@ -169,7 +169,7 @@ internal static class CompatibilityScenarios
             var vehicle = (await f.Service.ListVehiclesAsync()).Single(x => x.Id == f.VehicleA);
             await f.Service.UpdateVehicleAsync(vehicle.Id, new("Güncel Marka", "Güncel Model"), vehicle.Version);
             var category = (await f.Catalog.ListCategoriesAsync()).First().Id;
-            await f.Catalog.UpdateAsync(f.PartA, new("COMP-A", "Güncel parça", category, 100m, 2));
+            await f.Catalog.UpdateAsync(f.PartA, new("COMP-A", "Güncel parça", category, 100m, 2, (await f.Catalog.ListPartsAsync()).Single(x => x.Id == f.PartA).Version));
             var row = (await f.Service.ListLinksAsync()).Single();
             Check(row.Id == id && row.Brand == "Güncel Marka" && row.PartName == "Güncel parça");
             var cancelled = new CancellationToken(true);
@@ -182,24 +182,28 @@ internal static class CompatibilityScenarios
             var file = Path.Combine(directory, "compatibility-upgrade-" + Guid.NewGuid().ToString("N") + ".db");
             var partA = new Part("UP-A", "Korunan A", 100m, 2);
             var partB = new Part("UP-B", "Korunan B", 50m, 2);
+            var customer = Guid.NewGuid(); var saleId = Guid.NewGuid();
             await using (var old = InventoryDatabase.Open(file))
             {
                 var previous = old.Database.GetMigrations().Single(x => x.EndsWith("_ContactsAndSales"));
                 await old.GetService<IMigrator>().MigrateAsync(previous);
                 var category = await old.Categories.Select(x => x.Id).FirstAsync();
-                partA.SetCategory(category); partB.SetCategory(category);
-                partA.ReceiveStock(10, "Önceki sürüm A"); partB.ReceiveStock(5, "Önceki sürüm B");
-                old.Parts.AddRange(partA, partB);
-                await old.SaveChangesAsync();
+                await old.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Contacts (Id,ContactKind,Code,Name,Phone,Email,Version) VALUES ({customer},1,{"UP-C"},{"Korunan Müşteri"},{""},{""},{Guid.NewGuid()})");
+                await old.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Sales (Id,RequestId,CustomerId,CustomerName,Number,OccurredAtUtc,TotalAmount) VALUES ({saleId},{Guid.NewGuid()},{customer},{"Korunan Müşteri"},{"UP-SALE"},{DateTime.UtcNow},40000)");
+                foreach (var (part, initial, sold, price) in new[] { (partA, 10, 3, 10000L), (partB, 5, 2, 5000L) })
+                {
+                    await old.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Parts (Id,Code,Name,CategoryId,SalePrice,StockQuantity,CriticalStockLevel,Version) VALUES ({part.Id},{part.Code},{part.Name},{category},{price},{initial-sold},2,{part.Version})");
+                    await old.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO SaleLines (Id,SaleId,PartId,PartCode,PartName,Quantity,UnitPrice) VALUES ({Guid.NewGuid()},{saleId},{part.Id},{part.Code},{part.Name},{sold},{price})");
+                    await old.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO StockMovements (Id,PartId,SaleId,Type,Quantity,Reference,OccurredAtUtc) VALUES ({Guid.NewGuid()},{part.Id},NULL,1,{initial},{"Önceki giriş"},{DateTime.UtcNow})");
+                    await old.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO StockMovements (Id,PartId,SaleId,Type,Quantity,Reference,OccurredAtUtc) VALUES ({Guid.NewGuid()},{part.Id},{saleId},2,{sold},{"Önceki satış"},{DateTime.UtcNow})");
+                }
             }
-            var customer = await new EfContactService(file).CreateAsync(ContactKind.Customer, new("UP-C", "Korunan Müşteri", "", ""));
-            var sale = await new EfSalesService(file).CheckoutAsync(new(Guid.NewGuid(), customer, [new(partA.Id, 3, 100m), new(partB.Id, 2, 50m)]));
             var catalog = new EfPartCatalog(file);
             await catalog.InitializeAsync();
             var parts = await catalog.ListPartsAsync();
             Check(parts.Single(x => x.Id == partA.Id).StockQuantity == 7 && parts.Single(x => x.Id == partB.Id).StockQuantity == 3);
             Check((await new EfSalesService(file).ListAsync()).Single().TotalAmount == 400m);
-            Check((await new EfSalesService(file).GetLinesAsync(sale.Id)).Count == 2);
+            Check((await new EfSalesService(file).GetLinesAsync(saleId)).Count == 2);
             Check((await new EfStockService(file).ListMovementsAsync()).Count == 4);
             Check((await new EfContactService(file).ListAsync(ContactKind.Customer)).Single().Id == customer);
             var service = new EfCompatibilityService(file);

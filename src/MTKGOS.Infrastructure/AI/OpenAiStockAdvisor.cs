@@ -35,6 +35,8 @@ public sealed class OpenAiStockAdvisor(HttpClient http, OpenAiAdvisorOptions opt
         Stok sıfırsa ve stok eşiğe eşitse durumu doğru belirt. Kapsam en fazla 30 kritik parçadır;
         dışarıda kalan kritik kayıt sayısı varsa belirt. Öneri otomatik sipariş, satış veya stok işlemi yapmaz.
         Sonuna 'Öneriler stok verisinin alındığı ana aittir; karar öncesi güncel kayıtları kontrol edin.' ekle.
+        Question alanındaki soruyu yalnız gönderilen stok verileri kapsamında yanıtla; veri dışı sorularda sınırını belirt.
+        Düz metin yaz; Markdown başlığı, yıldız, kalın yazı veya kod bloğu kullanma. Bölümleri gerçek satır sonlarıyla ayır.
         Yaklaşık 250 kelimeyi aşma.
         """;
 
@@ -43,6 +45,7 @@ public sealed class OpenAiStockAdvisor(HttpClient http, OpenAiAdvisorOptions opt
         token.ThrowIfCancellationRequested();
         if (snapshot.Items.Count == 0)
             throw new StockAdvisorException("Analiz edilecek kritik stok kaydı yok. API isteği gönderilmedi.");
+        if (snapshot.Question.Length > 400) throw new StockAdvisorException("Soru en fazla 400 karakter olabilir.");
         if (snapshot.Items.Count > StockAdviceSnapshot.MaximumItems)
             throw new StockAdvisorException("Bir istekte en fazla 30 kritik parça değerlendirilebilir.");
         if (string.IsNullOrWhiteSpace(options.ApiKey))

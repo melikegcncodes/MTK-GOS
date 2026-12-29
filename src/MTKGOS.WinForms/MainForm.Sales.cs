@@ -37,12 +37,7 @@ public partial class MainForm
     private SalesControls BindSalesControls()
     {
         var missing = new List<string>();
-        T Need<T>(string name) where T : Control
-        {
-            var item = FindControl<T>(name);
-            if (item is null) missing.Add($"{name} ({typeof(T).Name})");
-            return item!;
-        }
+        T Need<T>(string name) where T : Control => NeedControl<T>(name, missing);
         var panel = Need<PanelControl>("pnlSales");
         var cartGrid = Need<GridControl>("grdSaleCart");
         var historyGrid = Need<GridControl>("grdSalesHistory");
@@ -96,6 +91,9 @@ public partial class MainForm
         };
         complete.Click += async (_, _) => await RunCatalogActionAsync(CompleteSaleAsync);
         refresh.Click += async (_, _) => await RunCatalogActionAsync(RefreshSalesDataAsync);
+        var cancelSale = new SimpleButton { Name = "btnCancelSale", Text = "Seçili Satışı İptal Et", Dock = DockStyle.Right, Width = (int)(190 * DeviceDpi / 96f) };
+        refresh.Parent!.Controls.Add(cancelSale); StyleActionButton(cancelSale);
+        cancelSale.Click += async (_, _) => await RunCatalogActionAsync(CancelSelectedSaleAsync);
         details.Click += async (_, _) => await RunCatalogActionAsync(ViewSaleAsync);
         return new SalesControls(panel, cartGrid, cartView, historyGrid, historyView, customer, part, quantity, price, total);
     }
@@ -132,6 +130,10 @@ public partial class MainForm
         RenderSaleCart();
         UpdateGrid(ui.HistoryGrid, ui.HistoryView, history.ToList(), () =>
         {
+            SetColumn(ui.HistoryView, nameof(SaleSummary.Version), "Sürüm", false);
+            SetColumn(ui.HistoryView, nameof(SaleSummary.IsCancelled), "İptal kodu", false);
+            SetColumn(ui.HistoryView, nameof(SaleSummary.Status), "Durum");
+            SetColumn(ui.HistoryView, nameof(SaleSummary.CancellationReason), "İptal Gerekçesi");
             SetColumn(ui.HistoryView, nameof(SaleSummary.Id), "Kimlik", false);
             SetColumn(ui.HistoryView, nameof(SaleSummary.OccurredAtUtc), "UTC", false);
             SetColumn(ui.HistoryView, nameof(SaleSummary.Number), "Satış No");
@@ -200,6 +202,19 @@ public partial class MainForm
         if (_catalogReady) await ReloadPartsAsync();
         if (_stockControls is not null) await ReloadStockAsync();
         if (!IsDisposed) XtraMessageBox.Show(this, $"Satış kaydedildi.\n{result.Number}\nToplam: {Money(result.TotalAmount)}", "MTK-GOS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+    private async Task CancelSelectedSaleAsync()
+    {
+        if (_salesUi!.HistoryView.GetFocusedRow() is not SaleSummary sale) throw new BusinessRuleException("İptal edilecek satışı seçiniz.");
+        if (sale.IsCancelled) throw new BusinessRuleException("Satış zaten iptal edilmiş.");
+        var reason = XtraInputBox.Show(this, "İptal gerekçesini yazınız. Tüm ürünler stoğa geri eklenecektir.", "Satış İptali", "");
+        if (string.IsNullOrWhiteSpace(reason)) return;
+        if (XtraMessageBox.Show(this, sale.Number + " iptal edilsin mi?", "Satış İptali", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        await RunDatabaseAsync(() => _salesService.CancelAsync(sale.Id, reason, sale.Version, _catalogLifetime.Token));
+        if (IsDisposed) return;
+        await RefreshSalesDataAsync();
+        if (_catalogReady) await ReloadPartsAsync();
+        if (_stockControls is not null) await ReloadStockAsync();
     }
     private async Task ViewSaleAsync()
     {

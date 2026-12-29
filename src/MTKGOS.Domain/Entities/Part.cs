@@ -50,16 +50,26 @@ public sealed class Part : Entity
         Version = Guid.NewGuid();
     }
 
-    public void ReceiveStock(int quantity, string reference)
+    public void ReceiveStock(int quantity, string reference, Guid? supplierId = null)
     {
         ValidateQuantity(quantity);
         var validReference = RequiredText(reference, "İşlem açıklaması", 200);
         if (quantity > int.MaxValue - StockQuantity)
             throw new BusinessRuleException("Stok miktarı desteklenen sınırı aşıyor.");
 
-        _movements.Add(new StockMovement(Id, StockMovementType.Receipt, quantity, validReference));
+        _movements.Add(new StockMovement(Id, StockMovementType.Receipt, quantity, validReference, supplierId: supplierId));
         StockQuantity += quantity;
         Version = Guid.NewGuid();
+    }
+
+    public void RestoreCancelledSale(int quantity, string reference, Guid saleId)
+    {
+        ValidateQuantity(quantity);
+        var validReference = RequiredText(reference, "İptal açıklaması", 200);
+        if (saleId == Guid.Empty || quantity > int.MaxValue - StockQuantity)
+            throw new BusinessRuleException("Satış iadesi stok sınırını aşıyor veya satış geçersiz.");
+        _movements.Add(new StockMovement(Id, StockMovementType.SaleCancellation, quantity, validReference, saleId));
+        StockQuantity += quantity; Version = Guid.NewGuid();
     }
 
     public void SellStock(int quantity, string reference, Guid? saleId = null) => RemoveStock(quantity, reference, StockMovementType.Sale, saleId);

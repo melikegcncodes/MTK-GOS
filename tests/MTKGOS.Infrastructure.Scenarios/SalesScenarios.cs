@@ -39,8 +39,8 @@ internal static class SalesScenarios
             await Reject(() => contacts.CreateAsync(ContactKind.Customer, new ContactInput("C001", "Tekrar", "", "")));
             await Reject(() => contacts.CreateAsync(ContactKind.Customer, new ContactInput(" ", "Ad", "", "")));
             await Reject(() => contacts.CreateAsync(ContactKind.Customer, new ContactInput("C2", " ", "", "")));
-            await Reject(() => contacts.UpdateAsync(ContactKind.Customer, customerId, new ContactInput("C001", "Bozulmasın", "", "hatalı e-posta")));
-            await contacts.UpdateAsync(ContactKind.Customer, customerId, new ContactInput("C001", "Güncel Müşteri", "555", ""));
+            await Reject(async () => await contacts.UpdateAsync(ContactKind.Customer, customerId, new ContactInput("C001", "Bozulmasın", "", "hatalı e-posta", (await contacts.ListAsync(ContactKind.Customer)).Single(x => x.Id == customerId).Version)));
+            await contacts.UpdateAsync(ContactKind.Customer, customerId, new ContactInput("C001", "Güncel Müşteri", "555", "", (await contacts.ListAsync(ContactKind.Customer)).Single(x => x.Id == customerId).Version));
             Check((await contacts.ListAsync(ContactKind.Customer)).Single().Name == "Güncel Müşteri");
             await Reject(() => contacts.DeleteAsync(ContactKind.Supplier, customerId));
             var unused = await contacts.CreateAsync(ContactKind.Customer, new ContactInput("DELETE", "Deneme", "", ""));
@@ -126,8 +126,8 @@ internal static class SalesScenarios
         });
         await Scenario("Fiyat/ad değişince eski satışın fiyatı ve müşteri adı korunur", async () =>
         {
-            await catalog.UpdateAsync(a, new PartInput("SALE-A", "Yeni parça adı", category, 200m, 2));
-            await contacts.UpdateAsync(ContactKind.Customer, customerId, new ContactInput("C001", "Yeni müşteri adı", "", ""));
+            await catalog.UpdateAsync(a, new PartInput("SALE-A", "Yeni parça adı", category, 200m, 2, (await catalog.ListPartsAsync()).Single(x => x.Id == a).Version));
+            await contacts.UpdateAsync(ContactKind.Customer, customerId, new ContactInput("C001", "Yeni müşteri adı", "", "", (await contacts.ListAsync(ContactKind.Customer)).Single(x => x.Id == customerId).Version));
             var lines = await new EfSalesService(file).GetLinesAsync(receipt!.Id);
             Check(lines.Single(x => x.PartCode == "SALE-A").UnitPrice == 100m);
             Check(lines.Single(x => x.PartCode == "SALE-A").PartName == "Satış parçası A");

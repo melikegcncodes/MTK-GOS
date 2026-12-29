@@ -21,7 +21,7 @@ public partial class MainForm
             signOut.BringToFront();
             if (FindControl<LabelControl>("lblApplicationFooter") is { } footer)
             {
-                footer.Text = session.DisplayName + " · Admin\nMTK-GOS · v1.0";
+                footer.Text = session.DisplayName + " · Admin\nMTK-GOS · v1.1";
                 footer.AutoEllipsis = true;
             }
         };

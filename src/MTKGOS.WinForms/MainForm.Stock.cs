@@ -6,6 +6,8 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using MTKGOS.Application.Catalog;
 using MTKGOS.Application.Stock;
+using MTKGOS.Application.Contacts;
+using MTKGOS.Domain.Entities;
 using MTKGOS.Domain.Exceptions;
 
 namespace MTKGOS.WinForms;
@@ -17,6 +19,7 @@ public partial class MainForm
     private IReadOnlyList<PartRow> _stockParts = [];
     private IReadOnlyList<StockMovementRow> _stockRows = [];
     private bool _rebindingStock;
+    private LookUpEdit? _stockSupplier;
 
     private void InitializeStock()
     {
@@ -36,12 +39,7 @@ public partial class MainForm
     private StockControls BindStockControls()
     {
         var missing = new List<string>();
-        T Need<T>(string name) where T : Control
-        {
-            var item = FindControl<T>(name);
-            if (item is null) missing.Add($"{name} ({typeof(T).Name})");
-            return item!;
-        }
+        T Need<T>(string name) where T : Control => NeedControl<T>(name, missing);
         var panel = Need<PanelControl>("pnlStock");
         var grid = Need<GridControl>("grdStockMovements");
         var search = Need<SearchControl>("searchStockMovements");
@@ -77,6 +75,37 @@ public partial class MainForm
         quantity.Value = 1;
         reference.Properties.MaxLength = 200;
 
+        var toolbar = Need<PanelControl>("pnlStockToolbar");
+        var scale = DeviceDpi / 96f;
+        toolbar.Height += (int)(52 * scale);
+        var supplierLabel = new LabelControl { Text = "Giriş tedarikçisi (isteğe bağlı)",
+            Anchor = AnchorStyles.Left | AnchorStyles.Bottom,
+            Bounds = new Rectangle((int)(16 * scale), toolbar.Height - (int)(42 * scale), (int)(280 * scale), (int)(32 * scale)), AutoSizeMode = LabelAutoSizeMode.None };
+        _stockSupplier = new LookUpEdit { Name = "lookUpStockSupplier", Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
+            Bounds = new Rectangle((int)(310 * scale), toolbar.Height - (int)(44 * scale), Math.Max(200, toolbar.Width - (int)(326 * scale)), (int)(32 * scale)) };
+        ConfigureLookup(_stockSupplier, "Manuel / açılış girişi", nameof(ContactRow.Name), nameof(ContactRow.Id),
+            new LookUpColumnInfo(nameof(ContactRow.Code), "Kod"), new LookUpColumnInfo(nameof(ContactRow.Name), "Tedarikçi"));
+        _stockSupplier.Properties.AllowNullInput = DefaultBoolean.True;
+        toolbar.Controls.Add(supplierLabel); toolbar.Controls.Add(_stockSupplier);
+        var arrangingSupplier = false;
+        void LayoutSupplier()
+        {
+            if (arrangingSupplier || _stockSupplier is null) return;
+            arrangingSupplier = true;
+            try
+            {
+                var gap = Math.Max(8, (int)(8 * DeviceDpi / 96f));
+                var top = toolbar.Controls.Cast<Control>().Where(x => !ReferenceEquals(x, _stockSupplier) && !ReferenceEquals(x, supplierLabel)).Max(x => x.Bottom) + gap;
+                var height = Math.Max(_stockSupplier.Font.Height + 12, (int)(32 * DeviceDpi / 96f));
+                toolbar.Height = top + height + gap;
+                var left = (int)(310 * DeviceDpi / 96f);
+                supplierLabel.Bounds = new Rectangle(gap, top, left - 2 * gap, height);
+                _stockSupplier.Bounds = new Rectangle(left, top, Math.Max(1, toolbar.ClientSize.Width - left - gap), height);
+            }
+            finally { arrangingSupplier = false; }
+        }
+        toolbar.Layout += (_, _) => LayoutSupplier();
+        ApplyTheme(_appearance); LayoutSupplier();
         part.EditValueChanged += (_, _) => { if (!_rebindingStock) UpdateAvailableStock(); };
         search.EditValueChanged += (_, _) => ApplyStockFilter();
         refresh.Click += async (_, _) => await RunCatalogActionAsync(() => ReloadStockAsync());
@@ -91,6 +120,8 @@ public partial class MainForm
         var keepId = selectedPartId ?? (ui.Part.EditValue is Guid id ? id : (Guid?)null);
         _stockParts = await RunDatabaseAsync(() => _catalog.ListPartsAsync(_catalogLifetime.Token));
         _stockRows = await RunDatabaseAsync(() => _stockService.ListMovementsAsync(_catalogLifetime.Token));
+        var suppliers = await RunDatabaseAsync(() => _contactService.ListAsync(ContactKind.Supplier, _catalogLifetime.Token));
+        if (!IsDisposed && _stockSupplier is not null) _stockSupplier.Properties.DataSource = suppliers.ToList();
         var today = await RunDatabaseAsync(() => _stockService.CountTodayAsync(_catalogLifetime.Token));
         if (IsDisposed) return;
         _rebindingStock = true;
@@ -122,6 +153,8 @@ public partial class MainForm
         UpdateGrid(ui.Grid, ui.View, _stockRows.Where(x => text.Length == 0 || Contains(x.PartCode) ||
             Contains(x.PartName) || Contains(x.Reference) || Contains(x.Operation)).ToList(), () =>
         {
+            SetColumn(ui.View, nameof(StockMovementRow.SupplierId), "Tedarikçi kimliği", false);
+            SetColumn(ui.View, nameof(StockMovementRow.SupplierName), "Tedarikçi");
             SetColumn(ui.View, nameof(StockMovementRow.Id), "Kimlik", false);
             SetColumn(ui.View, nameof(StockMovementRow.PartId), "Parça kimliği", false);
             SetColumn(ui.View, nameof(StockMovementRow.Type), "Tür kodu", false);
@@ -156,7 +189,9 @@ public partial class MainForm
             throw new BusinessRuleException("Miktar pozitif bir tam sayı olmalıdır.");
         var quantity = decimal.ToInt32(ui.Quantity.Value);
         var reference = ui.Reference.Text;
-        if (receipt) await RunDatabaseAsync(() => _stockService.ReceiveAsync(partId, quantity, reference, _catalogLifetime.Token));
+        if (receipt && _stockSupplier?.EditValue is Guid supplierId)
+            await RunDatabaseAsync(() => _stockService.ReceiveFromSupplierAsync(partId, quantity, reference, supplierId, _catalogLifetime.Token));
+        else if (receipt) await RunDatabaseAsync(() => _stockService.ReceiveAsync(partId, quantity, reference, _catalogLifetime.Token));
         else await RunDatabaseAsync(() => _stockService.IssueAsync(partId, quantity, reference, _catalogLifetime.Token));
         if (IsDisposed) return;
         // Başarılı kaydın ardından güncel DB verisini okuruz; yalnız etiketi artırmayız.

@@ -53,6 +53,12 @@ public sealed class AdminServices
             await authorize(cancellationToken);
             return await inner.ListCategoriesAsync(cancellationToken);
         }
+        public async Task<Guid> CreateCategoryAsync(string name, CancellationToken cancellationToken = default)
+        { await authorize(cancellationToken); return await inner.CreateCategoryAsync(name, cancellationToken); }
+        public async Task RenameCategoryAsync(Guid id, string name, Guid expectedVersion, CancellationToken cancellationToken = default)
+        { await authorize(cancellationToken); await inner.RenameCategoryAsync(id, name, expectedVersion, cancellationToken); }
+        public async Task DeleteCategoryAsync(Guid id, Guid expectedVersion, CancellationToken cancellationToken = default)
+        { await authorize(cancellationToken); await inner.DeleteCategoryAsync(id, expectedVersion, cancellationToken); }
         public async Task<IReadOnlyList<PartRow>> ListPartsAsync(CancellationToken cancellationToken = default)
         {
             await authorize(cancellationToken);
@@ -87,6 +93,8 @@ public sealed class AdminServices
             await authorize(cancellationToken);
             await inner.ReceiveAsync(partId, quantity, reference, cancellationToken);
         }
+        public async Task ReceiveFromSupplierAsync(Guid partId, int quantity, string reference, Guid supplierId, CancellationToken cancellationToken = default)
+        { await authorize(cancellationToken); await inner.ReceiveFromSupplierAsync(partId, quantity, reference, supplierId, cancellationToken); }
         public async Task IssueAsync(Guid partId, int quantity, string reference, CancellationToken cancellationToken = default)
         {
             await authorize(cancellationToken);
@@ -140,6 +148,8 @@ public sealed class AdminServices
             await authorize(token);
             return await inner.GetLinesAsync(saleId, token);
         }
+        public async Task CancelAsync(Guid saleId, string reason, Guid expectedVersion, CancellationToken token = default)
+        { await authorize(token); await inner.CancelAsync(saleId, reason, expectedVersion, token); }
         public async Task<decimal> TodayRevenueAsync(CancellationToken token = default)
         {
             await authorize(token);

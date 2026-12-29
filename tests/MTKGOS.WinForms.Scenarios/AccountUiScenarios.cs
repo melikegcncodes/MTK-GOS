@@ -125,10 +125,10 @@ internal static class AccountUiScenarios
             var services = new AdminServices(path, accounts, admin);
             Wait(Task.Run(async () =>
             {
-                var category = (await services.Catalog.ListCategoriesAsync())[0].Id;
+                var categories = await services.Catalog.ListCategoriesAsync();
                 foreach (var pair in new[] { ("FILTRE-01", "Yağ Filtresi", 150m), ("FREN-02", "Fren Balatası", 450m) })
                 {
-                    var id = await services.Catalog.CreateAsync(new PartInput(pair.Item1, pair.Item2, category, pair.Item3, 2));
+                    var id = await services.Catalog.CreateAsync(new PartInput(pair.Item1, pair.Item2, categories.Single(x => x.Name == (pair.Item1.StartsWith("FILTRE") ? "Filtre" : "Fren")).Id, pair.Item3, 2));
                     await services.Stock.ReceiveAsync(id, 12, "Sentetik stok");
                 }
                 return true;
@@ -148,7 +148,7 @@ internal static class AccountUiScenarios
             using var confirm = new System.Windows.Forms.Timer { Interval = 50 };
             confirm.Tick += (_, _) =>
             {
-                if (Form.ActiveForm is { } active && active != shop && active.Text == "Satın Alma Onayı")
+                if (System.Windows.Forms.Application.OpenForms.Cast<Form>().FirstOrDefault(x => x != shop && x.Text == "Satın Alma Onayı") is { } active)
                 { active.DialogResult = DialogResult.Yes; active.Close(); }
             };
             confirm.Start(); Get<SimpleButton>(shop, "btnPurchase").PerformClick();
@@ -164,7 +164,7 @@ internal static class AccountUiScenarios
             using var closeDetails = new System.Windows.Forms.Timer { Interval = 100 };
             closeDetails.Tick += (_, _) =>
             {
-                if (Form.ActiveForm is not { } detail || detail == shop || !detail.Text.StartsWith("S-")) return;
+                if (System.Windows.Forms.Application.OpenForms.Cast<Form>().FirstOrDefault(x => x != shop && x.Text.StartsWith("S-")) is not { } detail) return;
                 closeDetails.Stop(); detailSeen = true;
                 check(detail.Controls.OfType<GridControl>().Single().MainView is GridView detailView && detailView.DataRowCount == 1);
                 CheckAccountCaption(detail);

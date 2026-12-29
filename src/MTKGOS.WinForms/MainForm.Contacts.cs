@@ -13,6 +13,7 @@ public partial class MainForm
     private ContactControls? _contactUi;
     private ContactKind _contactKind = ContactKind.Customer;
     private Guid? _selectedContactId;
+    private Guid _selectedContactVersion;
     private IReadOnlyList<ContactRow> _contactRows = [];
     private bool _bindingContacts;
 
@@ -40,12 +41,7 @@ public partial class MainForm
     private ContactControls BindContactControls()
     {
         var missing = new List<string>();
-        T Need<T>(string name) where T : Control
-        {
-            var item = FindControl<T>(name);
-            if (item is null) missing.Add($"{name} ({typeof(T).Name})");
-            return item!;
-        }
+        T Need<T>(string name) where T : Control => NeedControl<T>(name, missing);
         var panel = Need<PanelControl>("pnlContacts");
         var grid = Need<GridControl>("grdContacts");
         var search = Need<SearchControl>("searchContacts");
@@ -94,6 +90,7 @@ public partial class MainForm
         {
             UpdateGrid(ui.Grid, ui.View, _contactRows.Where(x => text.Length == 0 || Contains(x.Code) || Contains(x.Name) || Contains(x.Phone) || Contains(x.Email)).ToList(), () =>
             {
+                SetColumn(ui.View, nameof(ContactRow.Version), "Sürüm", false);
                 SetColumn(ui.View, nameof(ContactRow.Id), "Kimlik", false);
                 SetColumn(ui.View, nameof(ContactRow.Code), "Kod");
                 SetColumn(ui.View, nameof(ContactRow.Name), "Ad / Unvan");
@@ -117,6 +114,7 @@ public partial class MainForm
     {
         var ui = _contactUi!;
         _selectedContactId = row.Id;
+        _selectedContactVersion = row.Version;
         ui.Code.Text = row.Code;
         ui.Code.Properties.ReadOnly = true;
         ui.Name.Text = row.Name;
@@ -131,7 +129,7 @@ public partial class MainForm
         var input = new ContactInput(ui.Code.Text, ui.Name.Text, ui.Phone.Text, ui.Email.Text);
         var id = _selectedContactId ?? Guid.Empty;
         if (id == Guid.Empty) id = await RunDatabaseAsync(() => _contactService.CreateAsync(_contactKind, input, _catalogLifetime.Token));
-        else await RunDatabaseAsync(() => _contactService.UpdateAsync(_contactKind, id, input, _catalogLifetime.Token));
+        else await RunDatabaseAsync(() => _contactService.UpdateAsync(_contactKind, id, input with { ExpectedVersion = _selectedContactVersion }, _catalogLifetime.Token));
         if (IsDisposed) return;
         ui.Search.EditValue = string.Empty;
         await ReloadContactsAsync(id);

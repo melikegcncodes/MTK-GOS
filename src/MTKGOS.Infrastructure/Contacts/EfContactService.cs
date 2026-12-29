@@ -20,7 +20,7 @@ public sealed class EfContactService(string databasePath) : IContactService
     {
         await using var db = InventoryDatabase.Open(databasePath);
         return await Query(db, kind).AsNoTracking().OrderBy(x => x.Code)
-            .Select(x => new ContactRow(x.Id, x.Code, x.Name, x.Phone, x.Email)).ToListAsync(token);
+            .Select(x => new ContactRow(x.Id, x.Code, x.Name, x.Phone, x.Email, x.Version)).ToListAsync(token);
     }
     public async Task<Guid> CreateAsync(ContactKind kind, ContactInput input, CancellationToken token = default)
     {
@@ -42,6 +42,8 @@ public sealed class EfContactService(string databasePath) : IContactService
         await using var db = InventoryDatabase.Open(databasePath);
         var contact = await Query(db, kind).SingleOrDefaultAsync(x => x.Id == id, token)
             ?? throw new BusinessRuleException("Kayıt bulunamadı. Listeyi yenileyiniz.");
+        if (input.ExpectedVersion == Guid.Empty || input.ExpectedVersion != contact.Version)
+            throw new BusinessRuleException("Kayıt siz düzenlerken değişmiş. Listeyi yenileyip tekrar seçiniz.");
         if (!string.Equals(contact.Code, input.Code?.Trim(), StringComparison.OrdinalIgnoreCase))
             throw new BusinessRuleException("Mevcut kaydın kodu değiştirilemez.");
         contact.UpdateDetails(input.Name, input.Phone, input.Email);
@@ -54,6 +56,10 @@ public sealed class EfContactService(string databasePath) : IContactService
             ?? throw new BusinessRuleException("Kayıt bulunamadı. Listeyi yenileyiniz.");
         if (kind == ContactKind.Customer && await db.Sales.AnyAsync(x => x.CustomerId == id, token))
             throw new BusinessRuleException("Satış geçmişi olan müşteri silinemez.");
+        if (await db.StockMovements.AnyAsync(x => x.SupplierId == id, token))
+            throw new BusinessRuleException("Stok girişine bağlı tedarikçi silinemez.");
+        if (await db.UserAccounts.AnyAsync(x => x.CustomerId == id, token))
+            throw new BusinessRuleException("Kullanıcı hesabına bağlı müşteri silinemez.");
         db.Contacts.Remove(contact);
         await SaveAsync(db, token);
     }

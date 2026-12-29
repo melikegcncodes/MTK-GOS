@@ -9,5 +9,5 @@ public interface IContactService
     Task UpdateAsync(ContactKind kind, Guid id, ContactInput input, CancellationToken token = default);
     Task DeleteAsync(ContactKind kind, Guid id, CancellationToken token = default);
 }
-public sealed record ContactInput(string Code, string Name, string Phone, string Email);
-public sealed record ContactRow(Guid Id, string Code, string Name, string Phone, string Email);
+public sealed record ContactInput(string Code, string Name, string Phone, string Email, Guid ExpectedVersion = default);
+public sealed record ContactRow(Guid Id, string Code, string Name, string Phone, string Email, Guid Version = default);

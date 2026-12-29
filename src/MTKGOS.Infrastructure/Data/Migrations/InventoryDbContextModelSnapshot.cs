@@ -74,6 +74,10 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         .HasMaxLength(60)
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Name")
@@ -85,22 +89,26 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         new
                         {
                             Id = new Guid("00000000-0000-0000-0000-000000000001"),
-                            Name = "Filtre"
+                            Name = "Filtre",
+                            Version = new Guid("10000000-0000-0000-0000-000000000001")
                         },
                         new
                         {
                             Id = new Guid("00000000-0000-0000-0000-000000000002"),
-                            Name = "Fren"
+                            Name = "Fren",
+                            Version = new Guid("10000000-0000-0000-0000-000000000002")
                         },
                         new
                         {
                             Id = new Guid("00000000-0000-0000-0000-000000000003"),
-                            Name = "Ateşleme"
+                            Name = "Ateşleme",
+                            Version = new Guid("10000000-0000-0000-0000-000000000003")
                         },
                         new
                         {
                             Id = new Guid("00000000-0000-0000-0000-000000000004"),
-                            Name = "Motor"
+                            Name = "Motor",
+                            Version = new Guid("10000000-0000-0000-0000-000000000004")
                         });
                 });
 
@@ -203,6 +211,14 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("CancellationReason")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("CancelledAtUtc")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid>("CustomerId")
                         .HasColumnType("TEXT");
 
@@ -210,6 +226,9 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsCancelled")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Number")
                         .IsRequired()
@@ -224,6 +243,10 @@ namespace MTKGOS.Infrastructure.Data.Migrations
 
                     b.Property<long>("TotalAmount")
                         .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -305,6 +328,9 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                     b.Property<Guid?>("SaleId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("SupplierId")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Type")
                         .HasColumnType("INTEGER");
 
@@ -314,11 +340,13 @@ namespace MTKGOS.Infrastructure.Data.Migrations
 
                     b.HasIndex("SaleId");
 
+                    b.HasIndex("SupplierId");
+
                     b.ToTable("StockMovements", null, t =>
                         {
                             t.HasCheckConstraint("CK_Movements_Quantity", "Quantity > 0");
 
-                            t.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3)");
+                            t.HasCheckConstraint("CK_Movements_Type", "Type IN (1, 2, 3, 4)");
                         });
                 });
 
@@ -508,6 +536,11 @@ namespace MTKGOS.Infrastructure.Data.Migrations
                     b.HasOne("MTKGOS.Domain.Entities.Sale", null)
                         .WithMany()
                         .HasForeignKey("SaleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MTKGOS.Domain.Entities.Supplier", null)
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 

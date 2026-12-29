@@ -20,7 +20,7 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
     {
         await using var db = InventoryDatabase.Open(databasePath);
         return await db.Categories.AsNoTracking().OrderBy(x => x.Name)
-            .Select(x => new CategoryRow(x.Id, x.Name)).ToListAsync(cancellationToken);
+            .Select(x => new CategoryRow(x.Id, x.Name, x.Version)).ToListAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<PartRow>> ListPartsAsync(CancellationToken cancellationToken = default)
@@ -30,7 +30,7 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
         var parts = await db.Parts.AsNoTracking().OrderBy(x => x.Code).ToListAsync(cancellationToken);
         return parts.Select(x => new PartRow(x.Id, x.Code, x.Name, x.CategoryId,
             x.CategoryId is Guid id && categories.TryGetValue(id, out var name) ? name : "Kategorisiz",
-            x.SalePrice, x.StockQuantity, x.CriticalStockLevel)).ToList();
+            x.SalePrice, x.StockQuantity, x.CriticalStockLevel) { Version = x.Version }).ToList();
     }
 
     public async Task<Guid> CreateAsync(PartInput input, CancellationToken cancellationToken = default)
@@ -51,6 +51,8 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
         await using var db = InventoryDatabase.Open(databasePath);
         var part = await db.Parts.SingleOrDefaultAsync(x => x.Id == id, cancellationToken)
             ?? throw new BusinessRuleException("Güncellenecek parça bulunamadı. Listeyi yenileyiniz.");
+        if (input.ExpectedVersion == Guid.Empty || input.ExpectedVersion != part.Version)
+            throw new BusinessRuleException("Parça siz düzenlerken değişmiş. Listeyi yenileyip tekrar seçiniz.");
         // Kimlik olan parça kodu bu ekranda değişmez; geçmiş kayıtların okunabilirliği korunur.
         if (!string.Equals(part.Code, input.Code?.Trim(), StringComparison.OrdinalIgnoreCase))
             throw new BusinessRuleException("Mevcut parçanın kodu değiştirilemez.");
@@ -73,6 +75,34 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
         await SaveAsync(db, cancellationToken);
     }
 
+    public async Task<Guid> CreateCategoryAsync(string name, CancellationToken cancellationToken = default)
+    {
+        var category = new Category(name);
+        await using var db = InventoryDatabase.Open(databasePath);
+        if (await db.Categories.AnyAsync(x => x.Name.ToUpper() == category.Name.ToUpper(), cancellationToken))
+            throw new BusinessRuleException("Kategori adı zaten kullanılıyor.");
+        db.Categories.Add(category); await SaveAsync(db, cancellationToken); return category.Id;
+    }
+    public async Task RenameCategoryAsync(Guid id, string name, Guid expectedVersion, CancellationToken cancellationToken = default)
+    {
+        await using var db = InventoryDatabase.Open(databasePath);
+        var category = await db.Categories.SingleOrDefaultAsync(x => x.Id == id, cancellationToken)
+            ?? throw new BusinessRuleException("Kategori bulunamadı.");
+        if (expectedVersion == Guid.Empty || category.Version != expectedVersion) throw new BusinessRuleException("Kategori değişmiş. Listeyi yenileyiniz.");
+        category.Rename(name);
+        if (await db.Categories.AnyAsync(x => x.Id != id && x.Name.ToUpper() == category.Name.ToUpper(), cancellationToken))
+            throw new BusinessRuleException("Kategori adı zaten kullanılıyor.");
+        await SaveAsync(db, cancellationToken);
+    }
+    public async Task DeleteCategoryAsync(Guid id, Guid expectedVersion, CancellationToken cancellationToken = default)
+    {
+        await using var db = InventoryDatabase.Open(databasePath);
+        var category = await db.Categories.SingleOrDefaultAsync(x => x.Id == id, cancellationToken)
+            ?? throw new BusinessRuleException("Kategori bulunamadı.");
+        if (expectedVersion == Guid.Empty || category.Version != expectedVersion) throw new BusinessRuleException("Kategori değişmiş. Listeyi yenileyiniz.");
+        if (await db.Parts.AnyAsync(x => x.CategoryId == id, cancellationToken)) throw new BusinessRuleException("Ürüne bağlı kategori silinemez.");
+        db.Categories.Remove(category); await SaveAsync(db, cancellationToken);
+    }
     private static async Task ValidateCategoryAsync(InventoryDbContext db, Guid id, CancellationToken token)
     {
         if (id == Guid.Empty || !await db.Categories.AnyAsync(x => x.Id == id, token))

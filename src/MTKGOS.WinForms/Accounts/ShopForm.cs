@@ -164,7 +164,7 @@ internal sealed class ShopForm : AccountWindowForm
         var orders = await Task.Run(() => _shop.ListMyOrdersAsync(_lifetime.Token));
         if (IsDisposed) return;
         _rows = rows; FilterProducts();
-        Bind(_orders, orders, ("Number", "Satış No"), ("LocalTime", "Tarih / Saat"), ("TotalAmount", "Toplam (TL)"));
+        Bind(_orders, orders, ("Number", "Satış No"), ("LocalTime", "Tarih / Saat"), ("TotalAmount", "Toplam (TL)"), ("Status", "Durum"), ("CancellationReason", "İptal Gerekçesi"));
         _status.Text = rows.Count == 0 ? "Henüz ürün eklenmemiş. Admin ürün ve stok ekleyebilir." : $"{rows.Count} ürün listeleniyor. Satın aldıklarınızı ayrı sekmeden görebilirsiniz.";
     }
     private async Task PurchaseAsync()
