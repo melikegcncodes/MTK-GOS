@@ -10,7 +10,7 @@
 [Setup]
 AppId={{86F826EC-93A2-4B38-B14F-1FC6C719CF2E}
 AppName=MTK-GOS
-AppVersion=1.1.1
+AppVersion=1.1.2
 AppPublisher=Melike Gucin
 DefaultDirName={localappdata}\Programs\MTK-GOS
 DefaultGroupName=MTK-GOS
@@ -23,7 +23,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 #endif
 OutputDir={#OutputDir}
-OutputBaseFilename=MTK-GOS-Setup-1.1.1-{#TargetRid}
+OutputBaseFilename=MTK-GOS-Setup-1.1.2-{#TargetRid}
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern

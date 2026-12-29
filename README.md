@@ -6,11 +6,11 @@ Bu projeyi YMH219 Nesne Tabanlı Programlama dersi için geliştirdim. Parça ka
 
 ## İndir ve çalıştır
 
-**Güncel sürüm: 1.1.1.** [Sürüm dosyaları ve kurulum paketleri](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.1).
+**Güncel sürüm: 1.1.2.** [Sürüm dosyaları ve kurulum paketleri](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.2).
 
-- Intel/AMD Windows bilgisayarda `MTK-GOS-Setup-1.1.1-win-x64.exe` kullanılır.
-- Windows 11 ARM64 / Apple Silicon üzerinde Parallels için `MTK-GOS-Setup-1.1.1-win-arm64.exe` kullanılır.
-- Güncel kaynak kod: `MTK-GOS-Kaynak-Kod-1.1.1.zip`. Derleme/çalıştırma adımları aşağıdadır.
+- Intel/AMD Windows bilgisayarda `MTK-GOS-Setup-1.1.2-win-x64.exe` kullanılır.
+- Windows 11 ARM64 / Apple Silicon üzerinde Parallels için `MTK-GOS-Setup-1.1.2-win-arm64.exe` kullanılır.
+- Güncel kaynak kod: `MTK-GOS-Kaynak-Kod-1.1.2.zip`. Derleme/çalıştırma adımları aşağıdadır.
 - Raporun güncel revizyonu aşağıdaki depo bağlantılarındadır; 29 Aralık 17:40 canlı AI kanıtını içerir.
 - [Proje raporu — PDF](docs/MTK-GOS%20Proje%20Raporu.pdf) · [Düzenlenebilir Word raporu](docs/MTK-GOS%20Proje%20Raporu.docx)
 - [Uygulamanın ürettiği örnek katalog PDF’si](docs/MTK-GOS-Parca-Katalogu.pdf)
