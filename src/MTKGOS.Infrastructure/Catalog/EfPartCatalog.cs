@@ -1,3 +1,5 @@
+using System.Data;
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using MTKGOS.Application.Catalog;
@@ -10,6 +12,7 @@ namespace MTKGOS.Infrastructure.Catalog;
 // Interface uygulaması: ekranda seçilen veriyi kalıcı veritabanına bağlar.
 public sealed class EfPartCatalog(string databasePath) : IPartCatalog
 {
+    private static readonly StringComparer CategoryNames = StringComparer.Create(CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: true);
     public async Task InitializeAsync(CancellationToken cancellationToken = default)
     {
         await using var db = InventoryDatabase.Open(databasePath);
@@ -79,20 +82,26 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
     {
         var category = new Category(name);
         await using var db = InventoryDatabase.Open(databasePath);
-        if (await db.Categories.AnyAsync(x => x.Name.ToUpper() == category.Name.ToUpper(), cancellationToken))
-            throw new BusinessRuleException("Kategori adı zaten kullanılıyor.");
-        db.Categories.Add(category); await SaveAsync(db, cancellationToken); return category.Id;
+        // SQLite upper() yalnız ASCII dönüştürür. Türkçe karşılaştırmayı aynı
+        // kuralla yapar, kontrol ve yazmayı seri transaction içinde tutarız.
+        await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+        await ValidateCategoryNameAsync(db, category.Name, null, cancellationToken);
+        db.Categories.Add(category);
+        await SaveAsync(db, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return category.Id;
     }
     public async Task RenameCategoryAsync(Guid id, string name, Guid expectedVersion, CancellationToken cancellationToken = default)
     {
         await using var db = InventoryDatabase.Open(databasePath);
+        await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
         var category = await db.Categories.SingleOrDefaultAsync(x => x.Id == id, cancellationToken)
             ?? throw new BusinessRuleException("Kategori bulunamadı.");
         if (expectedVersion == Guid.Empty || category.Version != expectedVersion) throw new BusinessRuleException("Kategori değişmiş. Listeyi yenileyiniz.");
         category.Rename(name);
-        if (await db.Categories.AnyAsync(x => x.Id != id && x.Name.ToUpper() == category.Name.ToUpper(), cancellationToken))
-            throw new BusinessRuleException("Kategori adı zaten kullanılıyor.");
+        await ValidateCategoryNameAsync(db, category.Name, id, cancellationToken);
         await SaveAsync(db, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
     }
     public async Task DeleteCategoryAsync(Guid id, Guid expectedVersion, CancellationToken cancellationToken = default)
     {
@@ -103,6 +112,15 @@ public sealed class EfPartCatalog(string databasePath) : IPartCatalog
         if (await db.Parts.AnyAsync(x => x.CategoryId == id, cancellationToken)) throw new BusinessRuleException("Ürüne bağlı kategori silinemez.");
         db.Categories.Remove(category); await SaveAsync(db, cancellationToken);
     }
+    private static async Task ValidateCategoryNameAsync(InventoryDbContext db, string name, Guid? exceptId, CancellationToken token)
+    {
+        var query = db.Categories.AsNoTracking();
+        if (exceptId.HasValue) query = query.Where(x => x.Id != exceptId.Value);
+        var names = await query.Select(x => x.Name).ToListAsync(token);
+        if (names.Any(existing => CategoryNames.Equals(existing, name)))
+            throw new BusinessRuleException("Kategori adı zaten kullanılıyor.");
+    }
+
     private static async Task ValidateCategoryAsync(InventoryDbContext db, Guid id, CancellationToken token)
     {
         if (id == Guid.Empty || !await db.Categories.AnyAsync(x => x.Id == id, token))

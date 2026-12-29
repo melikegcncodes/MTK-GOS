@@ -166,6 +166,40 @@ internal static class DeliveryScenarios
             await new EfSalesService(legacyPath).CancelAsync(old.Id, "Yükseltme sonrası", old.Version);
             Check((await upgraded.ListPartsAsync()).Single().StockQuantity == 5);
         });
+        await Scenario("Kategori adı Türkçe ve İngilizce sistem dilinde aynı kuralla benzersizdir", async () =>
+        {
+            foreach (var culture in new[] { "tr-TR", "en-US" })
+            {
+                var beforeCulture = System.Globalization.CultureInfo.CurrentCulture;
+                try
+                {
+                    System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(culture);
+                    var localized = new EfPartCatalog(Path.Combine(directory, "category-" + culture + ".db"));
+                    await localized.InitializeAsync();
+                    await Reject(() => localized.CreateCategoryAsync(" filtre "));
+                    await Reject(() => localized.CreateCategoryAsync("ATEŞLEME"));
+                    Check((await localized.ListCategoriesAsync()).Count == 4);
+                }
+                finally { System.Globalization.CultureInfo.CurrentCulture = beforeCulture; }
+            }
+        });
+        await Scenario("Kategori yeniden adlandırması Türkçe eşdeğer mevcut adı kabul etmez", async () =>
+        {
+            var id = await catalog.CreateCategoryAsync("Yeni Kategori");
+            var row = (await catalog.ListCategoriesAsync()).Single(x => x.Id == id);
+            await Reject(() => catalog.RenameCategoryAsync(id, "FİLTRE", row.Version));
+            Check((await catalog.ListCategoriesAsync()).Single(x => x.Id == id).Name == "Yeni Kategori");
+        });
+        await Scenario("Eşzamanlı Türkçe eşdeğer kategori adlarından yalnız biri kaydedilir", async () =>
+        {
+            async Task<bool> Create(string name)
+            {
+                try { await new EfPartCatalog(path).CreateCategoryAsync(name); return true; }
+                catch (BusinessRuleException) { return false; }
+            }
+            var results = await Task.WhenAll(Task.Run(() => Create("Şasi Parçaları")), Task.Run(() => Create("şASİ pARÇALARI")));
+            Check(results.Count(x => x) == 1);
+        });
         return (passed, failed);
     }
     private static void Check(bool value) { if (!value) throw new InvalidOperationException("Beklenen veri durumu oluşmadı."); }
