@@ -200,6 +200,7 @@ public partial class MainForm
         if (IsDisposed) return;
         ui.Reference.Text = string.Empty;
         ui.Quantity.Value = 1;
+        if (receipt && _stockSupplier is not null) _stockSupplier.EditValue = null;
         XtraMessageBox.Show(this, "Stok hareketi kaydedildi.", "MTK-GOS", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 

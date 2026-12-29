@@ -32,7 +32,7 @@ Yeni SQLite testleri Türkçe/İngilizce geçerli kültür, kategori yeniden adl
 
 ## Teslim ve kalan sınırlar
 
-Güncel kaynak sürümü 1.1.1’dir. ARM64/x64 self-contained ReadyToRun setup, kaynak ZIP, Word/PDF rapor ve örnek uygulama PDF’si aynı sürüm altında sunulur. ARM64 paketi kuruldu ve giriş ekranı açıldı; kurulu DLL, yayımlanan DLL ile eşleşti. Setup DB dosyasını değiştirmedi. İlk açılıştan sonra SQLite dosya özeti değiştiği için dokuz iş tablosundaki tüm satır/alanlar ayrı karşılaştırıldı ve korundukları doğrulandı. integrity_check=ok; foreign_key_check=0. Kurulum ekranları güncel rapora eklendi. Fiziksel x64 kabul denemesi yapılmadı. Dar pencere boyutunda araç uyumluluğu araç çubuğundaki sağ düğmeler taşabilir; farklı fiziksel ekran/DPI kabul denemesi gerekir. Büyük MainForm’u teslim öncesinde yeniden yazma riski alınmadı; partial dosyalar ayrı sınıf değildir ve bu sınırlama rapor 4.1’de korunur.
+Güncel kaynak sürümü 1.1.1’dir. ARM64/x64 self-contained ReadyToRun setup, kaynak ZIP, Word/PDF rapor ve örnek uygulama PDF’si aynı sürüm altında sunulur. ARM64 paketi kuruldu ve giriş ekranı açıldı; kurulu DLL, yayımlanan DLL ile eşleşti. Setup DB dosyasını değiştirmedi. İlk açılıştan sonra SQLite dosya özeti değiştiği için dokuz iş tablosundaki tüm satır/alanlar ayrı karşılaştırıldı ve korundukları doğrulandı. integrity_check=ok; foreign_key_check=0. Kurulum ekranları güncel rapora eklendi. Fiziksel x64 kabul denemesi yapılmadı. Araç uyumluluğu araç çubuğundaki mevcut kontroller, kullanılabilir genişliğe göre alt satıra geçer. Büyük MainForm’u teslim öncesinde yeniden yazma riski alınmadı; partial dosyalar ayrı sınıf değildir ve bu sınırlama rapor 4.1’de korunur.
 
 ## Rapor revizyonu
 

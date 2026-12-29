@@ -112,6 +112,34 @@ internal static class DeliveryUiScenarios
             Wait(Open(form, "OpenSalesAsync")); CheckButton("btnCancelSale", "btnRefreshSales");
             form.Scale(new SizeF(1.25f, 1.25f)); form.PerformLayout(); CheckButton("btnCancelSale", "btnRefreshSales");
             form.Scale(new SizeF(.8f, .8f)); form.PerformLayout();
+            Wait(Open(form, "OpenCompatibilityAsync"));
+            var originalSize = form.Size;
+            var toolbar = Get<PanelControl>(form, "pnlCompatibilityToolbar");
+            var filterControls = new Control[] { Get<SearchControl>(form, "searchCompatibility"),
+                Get<LookUpEdit>(form, "lookUpVehicleFilter"), Get<LabelControl>(form, "lblCompatibilityYearFilterCaption"),
+                Get<SpinEdit>(form, "spinCompatibilityFilterYear"), Get<SimpleButton>(form, "btnNewCompatibility"),
+                Get<SimpleButton>(form, "btnRefreshCompatibility"), Get<SimpleButton>(form, "btnClearCompatibilityFilters") };
+            void CheckCompatibilityToolbar()
+            {
+                form.PerformLayout(); toolbar.PerformLayout(); System.Windows.Forms.Application.DoEvents();
+                foreach (var control in filterControls)
+                    check(control.Visible && control.Width > 0 && control.Height > 0 && toolbar.ClientRectangle.Contains(control.Bounds));
+                for (var i = 0; i < filterControls.Length; i++)
+                    for (var j = i + 1; j < filterControls.Length; j++)
+                        check(!filterControls[i].Bounds.IntersectsWith(filterControls[j].Bounds));
+            }
+            foreach (var width in new[] { form.MinimumSize.Width, 1900, originalSize.Width })
+            { form.Size = new Size(width, originalSize.Height); CheckCompatibilityToolbar(); }
+            form.Scale(new SizeF(1.25f, 1.25f)); CheckCompatibilityToolbar();
+            form.Scale(new SizeF(.8f, .8f)); form.Size = originalSize; CheckCompatibilityToolbar();
+            Get<SearchControl>(form, "searchCompatibility").Text = "Eşleşmeyen filtre";
+            Get<SpinEdit>(form, "spinCompatibilityFilterYear").Value = 2030;
+            check(((GridView)Get<GridControl>(form, "grdCompatibility").MainView).DataRowCount == 0);
+            Get<SimpleButton>(form, "btnClearCompatibilityFilters").PerformClick();
+            check(Get<SearchControl>(form, "searchCompatibility").Text == "" &&
+                Get<SpinEdit>(form, "spinCompatibilityFilterYear").Value == 0 &&
+                Get<LookUpEdit>(form, "lookUpVehicleFilter").EditValue is null &&
+                ((GridView)Get<GridControl>(form, "grdCompatibility").MainView).DataRowCount == 1);
         });
         test("Kategori penceresinden kategori eklenir; liste güncellenir ve sürüm alanları gizlidir", () =>
         {
@@ -130,6 +158,35 @@ internal static class DeliveryUiScenarios
             check(supplier.Visible && supplier.Bottom <= supplier.Parent!.ClientSize.Height && supplier.Right <= supplier.Parent.ClientSize.Width && supplier.Properties.DataSource is System.Collections.IEnumerable);
             var grid = Get<GridControl>(form, "grdStockMovements"); check(((GridView)grid.MainView).Columns["SupplierName"].Visible);
             Capture(form, evidence, "04-stok-tedarikci");
+            var supplierRow = ((IEnumerable<MTKGOS.Application.Contacts.ContactRow>)supplier.Properties.DataSource).Single();
+            var stockPart = ((IEnumerable<PartRow>)Get<LookUpEdit>(form, "lookUpStockPart").Properties.DataSource).Single(x => x.Code == "FILTRE-01");
+            var stockQuantity = Get<SpinEdit>(form, "spinMovementQuantity");
+            var stockReference = Get<MemoEdit>(form, "memoMovementReference");
+            Get<LookUpEdit>(form, "lookUpStockPart").EditValue = null;
+            supplier.EditValue = supplierRow.Id; stockQuantity.Value = 1;
+            var submit = typeof(MainForm).GetMethod("SubmitStockAsync", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            try { Wait((Task)submit.Invoke(form, [true])!); throw new InvalidOperationException("Parça seçilmeden kayıt reddedilmeliydi."); }
+            catch (MTKGOS.Domain.Exceptions.BusinessRuleException) { }
+            check(supplier.EditValue is Guid retained && retained == supplierRow.Id);
+            using (var dismiss = new System.Windows.Forms.Timer { Interval = 20 })
+            {
+                dismiss.Tick += (_, _) =>
+                {
+                    var dialog = System.Windows.Forms.Application.OpenForms.Cast<Form>().FirstOrDefault(x => x.Text == "MTK-GOS" && !ReferenceEquals(x, form));
+                    if (dialog is not null) { dialog.DialogResult = DialogResult.OK; dialog.Close(); }
+                };
+                dismiss.Start(); Get<LookUpEdit>(form, "lookUpStockPart").EditValue = stockPart.Id;
+                stockQuantity.Value = 1; stockReference.Text = "Arayüz tedarikçili giriş";
+                Wait((Task)submit.Invoke(form, [true])!);
+                check(supplier.EditValue is null);
+                stockReference.Text = "Arayüz sonraki manuel giriş";
+                Wait((Task)submit.Invoke(form, [true])!);
+                dismiss.Stop();
+            }
+            var movements = Wait(Task.Run(() => services.Stock.ListMovementsAsync()));
+            check(movements.Single(x => x.Reference == "Arayüz tedarikçili giriş").SupplierId == supplierRow.Id);
+            check(movements.Single(x => x.Reference == "Arayüz sonraki manuel giriş").SupplierId is null);
+            check(Wait(Task.Run(() => services.Catalog.ListPartsAsync())).Single(x => x.Id == stockPart.Id).StockQuantity == stockPart.StockQuantity + 2);
             Wait(Open(form, "OpenSalesAsync"));
             var history = Get<GridControl>(form, "grdSalesHistory");
             check(((IEnumerable<SaleSummary>)history.DataSource).Any(x => x.IsCancelled) && Get<SimpleButton>(form, "btnCancelSale").Visible);

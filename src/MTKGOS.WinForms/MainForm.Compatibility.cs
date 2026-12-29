@@ -58,6 +58,8 @@ public partial class MainForm
         var deleteLink = Need<SimpleButton>("btnDeleteCompatibility");
         var refresh = Need<SimpleButton>("btnRefreshCompatibility");
         var clearFilters = Need<SimpleButton>("btnClearCompatibilityFilters");
+        var toolbar = Need<PanelControl>("pnlCompatibilityToolbar");
+        var yearCaption = Need<LabelControl>("lblCompatibilityYearFilterCaption");
         var newVehicle = Need<SimpleButton>("btnNewVehicle");
         var saveVehicle = Need<SimpleButton>("btnSaveVehicle");
         var deleteVehicle = Need<SimpleButton>("btnDeleteVehicle");
@@ -84,6 +86,52 @@ public partial class MainForm
             spin.Properties.IsFloatValue = false;
             spin.Properties.Mask.EditMask = "d";
         }
+        // Mevcut kontroller dar pencerede alt satıra geçer; hiçbir işlem düğmesi taşmaz.
+        var arrangingToolbar = false;
+        void ArrangeToolbar()
+        {
+            if (arrangingToolbar || toolbar.IsDisposed || toolbar.ClientSize.Width == 0) return;
+            arrangingToolbar = true;
+            toolbar.SuspendLayout();
+            try
+            {
+                var height = refresh.Height;
+                var scale = height / 32f;
+                var gap = Math.Max(6, (int)(8 * scale));
+                var padding = Math.Max(8, (int)(16 * scale));
+                var available = Math.Max(1, toolbar.ClientSize.Width - 2 * padding);
+                var x = padding; var y = padding;
+                using var graphics = toolbar.CreateGraphics();
+                int ButtonWidth(SimpleButton button, int logicalWidth) => Math.Max((int)(logicalWidth * scale),
+                    TextRenderer.MeasureText(graphics, button.Text, button.Appearance.Font).Width + height);
+                var groups = new (Control[] Controls, int[] Widths)[]
+                {
+                    ([search], [(int)(300 * scale)]),
+                    ([vehicleFilter], [(int)(250 * scale)]),
+                    ([yearCaption, filterYear], [TextRenderer.MeasureText(graphics, yearCaption.Text, yearCaption.Appearance.Font).Width + gap, (int)(80 * scale)]),
+                    ([newLink], [ButtonWidth(newLink, 150)]),
+                    ([refresh], [ButtonWidth(refresh, 110)]),
+                    ([clearFilters], [ButtonWidth(clearFilters, 138)])
+                };
+                foreach (var group in groups)
+                {
+                    var width = Math.Min(available, group.Widths.Sum() + gap * (group.Controls.Length - 1));
+                    if (x > padding && x + width > toolbar.ClientSize.Width - padding)
+                    { x = padding; y += height + gap; }
+                    for (var i = 0; i < group.Controls.Length; i++)
+                    {
+                        var controlWidth = Math.Min(group.Widths[i], padding + available - x);
+                        group.Controls[i].Bounds = new Rectangle(x, y, Math.Max(1, controlWidth), height);
+                        x += controlWidth + gap;
+                    }
+                }
+                toolbar.Height = y + height + padding;
+            }
+            finally { toolbar.ResumeLayout(false); arrangingToolbar = false; }
+        }
+        toolbar.Layout += (_, _) => ArrangeToolbar();
+        toolbar.SizeChanged += (_, _) => ArrangeToolbar();
+        ArrangeToolbar();
         filterYear.ToolTip = "0: tüm yıllar. Diğer değerler yalnızca o yılı kapsayan kayıtları gösterir.";
         engine.Properties.MaxLength = 100;
         brand.Properties.MaxLength = 60;
