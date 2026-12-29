@@ -11,6 +11,7 @@ Bu projeyi YMH219 Nesne Tabanlı Programlama dersi için geliştirdim. Parça ka
 - Intel/AMD Windows bilgisayarda `MTK-GOS-Setup-1.1.1-win-x64.exe` kullanılır.
 - Windows 11 ARM64 / Apple Silicon üzerinde Parallels için `MTK-GOS-Setup-1.1.1-win-arm64.exe` kullanılır.
 - Güncel kaynak kod: `MTK-GOS-Kaynak-Kod-1.1.1.zip`. Derleme/çalıştırma adımları aşağıdadır.
+- Raporun güncel revizyonu aşağıdaki depo bağlantılarındadır; 29 Aralık 17:40 canlı AI kanıtını içerir.
 - [Proje raporu — PDF](docs/MTK-GOS%20Proje%20Raporu.pdf) · [Düzenlenebilir Word raporu](docs/MTK-GOS%20Proje%20Raporu.docx)
 - [Uygulamanın ürettiği örnek katalog PDF’si](docs/MTK-GOS-Parca-Katalogu.pdf)
 
@@ -70,7 +71,7 @@ Değişkenlerden sonra uygulamayı ve gerekiyorsa Visual Studio’yu yeniden aç
 
 AI’ye en fazla 30 kritik parçanın kodu, adı, stok/eşik miktarı, veri zamanı ve yazılan soru gönderilir. Soruya kişisel veya gizli bilgi yazmayın. Hesap/şifre, müşteri iletişimi, satış geçmişi ve fiyatlar otomatik gönderilmez. Asistan öneri verir; stok değiştirmez, sipariş oluşturmaz. HTTP hataları, kota, zaman aşımı ve kullanıcı iptali ayrı ele alınır. Markdown işaretleri temizlenir ve satır sonları Windows biçimine çevrilir. Soru alanı yalnız kritik stokları kapsar; kritik parça yoksa API çağrılmaz.
 
-29 Aralık 2026 erişim kontrolünde yerel anahtarla HTTP 401 alındı; bu sürüm için yeni canlı başarı yanıtı doğrulanamadı. Rapordaki önceki tarihli canlı yanıt, yeni sürüm kanıtı olarak sunulmaz. Geçerli anahtar/model/kota ile sunum öncesi canlı kontrol gerekir.
+29 Aralık 2026 saat 17:40’ta güncellenen anahtarla model erişimi HTTP 200 döndü; 1.1.1 uygulamasında gpt-6-luna ile tek canlı stok önerisi alındı. Sentetik veride stok 0 olan Fren Balatası, stok 2/eşik 5 olan Yağ Filtresi’nden önce önerildi. Yanıt düz metindir; Markdown başlığı/kalın işaretleri içermez. Anahtar veya kişisel iş verileri paylaşılmadı. [Güncel canlı yanıt görüntüsü](docs/screenshots/canli-ai-2026-12-29/01-canli-yanit.png) ve rapor bu denemeyle güncellendi. API erişimi her zaman geçerli anahtar, model erişimi, internet ve kullanılabilir kota gerektirir.
 
 ## Kaynak koddan çalıştırma
 

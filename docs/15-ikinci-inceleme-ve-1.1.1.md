@@ -24,9 +24,11 @@
 
 Yeni SQLite testleri Türkçe/İngilizce geçerli kültür, kategori yeniden adlandırma ve iki eşzamanlı yazmayı içerir. İki yeni satış UI testi kayıt sonrası zorlanmış okuma hatasını ve onaydan vazgeçmeyi sınar. Ek görsel test, üç temada üç stok durumunu seçip gerçek Windows pencere görüntüsündeki hücre pikselini beklenen renkle karşılaştırır; düğmeleri farklı ölçeklerde denetler. PDF’ler ayrıca açılarak kontrol edilir. Testler kişisel DB yerine sentetik geçici DB kullanır.
 
-## Canlı AI sınırı
+## Canlı AI doğrulaması — 29 Aralık 2026, 17:40
 
-29 Aralık erişim kontrolünde bilgisayardaki anahtar ile OpenAI HTTP 401 döndürdü. Yeni sürümde canlı başarı yanıtı alınmış gibi gösterilmedi. Önceki 21 Aralık yanıtı raporda tarihi belirtilerek korunur. Ağsız 16 test sağlayıcının hata/yanıt sözleşmesini denetler; geçerli anahtar, model erişimi ve kotayla yapılacak canlı denemenin yerini tutmaz. Anahtar, HTTP yetkilendirme başlığı veya özel API cevap dosyaları depoya/teslime eklenmez.
+İlk kontroldeki HTTP 401 erişim hatası yeni API anahtarıyla giderildi. Model erişimi HTTP 200 döndü; 29.12.2026 17:40:56’da 1.1.1 uygulamasındaki Öneri Al işlemi gpt-6-luna ile gerçek yanıt üretti. Tek canlı istekte yalnız sentetik stoklar kullanıldı: Fren Balatası stok 0/eşik 3, Yağ Filtresi stok 2/eşik 5. Yanıt tükenen parçayı önceledi; düz metin ve satır sonları doğrulandı. Canlı kanıt çalıştırmasındaki dört ekran/PDF kontrolü de 4/4 geçti.
+
+[Güncel canlı yanıt](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) rapora eklendi; boş AI ekranı ve eski 21 Aralık yanıtı yerine tek güncel görüntü kullanıldı. Ağsız 16 HTTP testi bu canlı denemeden ayrıdır; taklit testler gerçek API çağrısı/harcama oluşturmaz. Canlı deneme API kullanımıdır. Anahtar, yetkilendirme başlığı veya kişisel iş verileri depoya/teslime eklenmedi. Gelecekteki erişim anahtar/model/kota ve ağ durumuna bağlıdır.
 
 ## Teslim ve kalan sınırlar
 
@@ -34,4 +36,8 @@ Güncel kaynak sürümü 1.1.1’dir. ARM64/x64 self-contained ReadyToRun setup,
 
 ## Puanlamanın yorumu
 
-Föyde sunum 10 puanla temel 100’e dahildir; yapay zekâ ayrıca +10’dur. Bu yüzden sunum yapılmadan kesin bir 100 üzerinden not verilemez. 1.1.0 için Claude’un yaklaşık 94/100 teknik değerlendirmesi makuldür. Hatalar düzeltildikten sonra yerel kaynak/teslim kalitesi yaklaşık 95–97/100 aralığındadır; bu oran hocanın rubrik notu değildir. Geçerli canlı AI gösterimi ve kodu açıklayabilme sunumda hâlâ belirleyicidir. Yeni canlı AI kanıtı eksikliği kapanmış sayılmaz.
+Föyde sunum 10 puanla temel 100’e dahildir; yapay zekâ ayrıca +10’dur. Bu yüzden sunum yapılmadan kesin bir 100 üzerinden not verilemez. 1.1.0 için Claude’un yaklaşık 94/100 teknik değerlendirmesi makuldür. Canlı AI kanıtı da doğrulandıktan sonra teknik ön değerlendirme 97/100’dür: sunum dışındaki ana ölçütler 87/90, AI bonusu 10/10. Bu, hocanın kesin notu değildir; sunumun 10 puanı burada değerlendirilmedi. Büyük MainForm, dar pencere araç çubuğu ve tek büyük özellik commit’i geçmişi geliştirme alanlarıdır. Kodun işleyişini açıklayabilme ve canlı demo sunumda belirleyicidir. Güncel canlı AI kanıtı eksikliği bu denemeyle kapandı.
+
+## Rapor revizyonu
+
+29 Aralık 17:40 canlı denemesinden sonra yalnız belgeler ve kanıt görseli güncellendi; uygulama kaynakları ve kurulum sürümü 1.1.1 olarak kaldı. Güncel rapor/README main dalındadır. v1.1.1 etiketi ve ilk teslim release dosyaları tarihsel kayıt olarak korunur. Raporun bütün ana başlıkları, teknolojiler için 1.4 sırası ve öğretmen şablonu korunur.

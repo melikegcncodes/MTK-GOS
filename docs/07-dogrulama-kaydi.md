@@ -118,3 +118,8 @@ Kategori CRUD, tedarikçili stok girişi, sürüm denetimi, tam satış iptali v
 ## 29 Aralık 2026 — 1.1.1 ikinci inceleme
 
 Türkçe kategori karşılaştırması için önce üç yeni test başarısız oldu (66/69); düzeltmeden sonra SQLite 69/69, AI taklit HTTP 16/16, alan modeli 9/9 geçti. Kayıt sonrası okuma hatası ve onaydan vazgeçme iki Windows regresyon testiyle doğrulandı. Son Windows UI/PDF sonucu 24/24, güncel teslim ekranları 4/4’tür. Üç temada seçili Durum hücreleri gerçek pencere pikselleriyle denetlendi. Canlı OpenAI erişim kontrolü HTTP 401 verdi; güncel canlı başarı yanıtı doğrulanmadı. Ayrıntı: [ikinci inceleme kaydı](15-ikinci-inceleme-ve-1.1.1.md).
+
+
+## 29 Aralık 2026, 17:40 — canlı AI bağlantısı doğrulandı
+
+Yeni anahtar Windows kullanıcı ortam değişkenine eklendikten sonra model erişimi HTTP 200 döndü. 1.1.1 uygulamasının Öneri Al işlemiyle tek canlı gpt-6-luna isteği tamamlandı; 667 karakterlik Türkçe düz metin yanıtı alındı. Deneme sentetik stoklarla yapıldı; kişisel iş verileri aktarılmadı. Canlı yanıt tükenen Fren Balatası’nı, kritik Yağ Filtresi’nden önceledi. Aynı kanıt çalıştırmasındaki dört ekran/PDF kontrolü 4/4 geçti. Önceki erişim hatası giderildi. Rapor ve README yeni [canlı görüntüyle](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) güncellendi. Anahtar, yetkilendirme başlığı ve özel API cevap dosyaları depoya eklenmedi. Bu belge güncellemesi için tekrar canlı istek gönderilmedi.
