@@ -60,7 +60,7 @@ public partial class MainForm
         _aiQuestion = new TextEdit { Name = "txtAiQuestion", Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
             Bounds = new Rectangle((int)(16 * scale), toolbar.Height - (int)(44 * scale), toolbar.Width - (int)(32 * scale), (int)(32 * scale)) };
         _aiQuestion.Properties.MaxLength = 400;
-        _aiQuestion.Properties.NullValuePrompt = "Stok hakkında sorunuzu yazınız (isteğe bağlı)…";
+        _aiQuestion.Properties.NullValuePrompt = "Kritik stoklar hakkında sorunuzu yazınız (isteğe bağlı)…";
         toolbar.Controls.Add(_aiQuestion);
         var arrangingQuestion = false;
         void LayoutQuestion()

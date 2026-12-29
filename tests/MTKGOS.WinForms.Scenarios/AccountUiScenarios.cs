@@ -107,7 +107,9 @@ internal static class AccountUiScenarios
             Pump(() => Get<SimpleButton>(login, "btnLoginSubmit").Enabled);
             check(login.Mode == LoginMode.SignIn);
             CheckLoginLayout(login);
+            Get<TextEdit>(login, "txtLoginUserName").Text = "admin-ui";
             Capture(login, evidence is null ? null : Path.Combine(evidence, "02-giris.png"));
+            Get<TextEdit>(login, "txtLoginUserName").Text = "";
             Get<SimpleButton>(login, "btnLoginSwitch").PerformClick();
             check(login.Mode == LoginMode.Register && login.Controls.Find("comboRole", true).Length == 0);
             CheckLoginLayout(login);

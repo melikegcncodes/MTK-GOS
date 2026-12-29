@@ -34,7 +34,7 @@ internal static class DeliveryUiScenarios
         { var dc = graphics.GetHdc(); try { if (!PrintWindow(form.Handle, dc, 2)) throw new IOException("Görüntü alınamadı."); } finally { graphics.ReleaseHdc(dc); } }
         image.Save(Path.Combine(folder, name + ".png"));
     }
-    internal static void Run(Action<string, Action> test, Action<bool> check, string folder, string? evidence = null)
+    internal static void Run(Action<string, Action> test, Action<bool> check, string folder, string? evidence = null, bool liveAi = false)
     {
         var path = Path.Combine(folder, "delivery-ui.db"); var services = AccountTestData.Administrator(path);
         Wait(Task.Run(async () =>
@@ -50,6 +50,10 @@ internal static class DeliveryUiScenarios
             var part = (await services.Catalog.ListPartsAsync()).Single(x => x.Code == "MOTOR-01");
             var sale = await services.Sales.CheckoutAsync(new(Guid.NewGuid(), customer, [new(part.Id, 1, part.SalePrice)]));
             await services.Sales.CancelAsync(sale.Id, "Sunum iptal örneği", sale.Version);
+            await services.Sales.CheckoutAsync(new(Guid.NewGuid(), customer, [new(part.Id, 1, part.SalePrice)]));
+            var vehicle = await services.Compatibility.CreateVehicleAsync(new("Örnek Marka", "Model A"));
+            var filter = (await services.Catalog.ListPartsAsync()).Single(x => x.Code == "FILTRE-01");
+            await services.Compatibility.CreateLinkAsync(new(filter.Id, vehicle, "1.6", 2018, 2024));
         }));
         var store = new AppearanceStore(Path.Combine(folder, "delivery-appearance")); store.Save(new AppAppearance { Theme = AppTheme.Blue });
         using var form = new PreviewForm(store, path, services) { Size = new Size(1468, 855), StartPosition = FormStartPosition.Manual, Location = new Point(30, 30) };
@@ -66,6 +70,48 @@ internal static class DeliveryUiScenarios
             check(((IEnumerable<PartRow>)grid.DataSource).Select(x => x.StockStatus).Distinct().Count() == 3);
             var button = Get<SimpleButton>(form, "btnManageCategories"); check(button.Visible && button.Right <= button.Parent!.ClientSize.Width);
             Capture(form, evidence, "02-parca-katalogu");
+        });
+        test("Üç temada seçili stok durumu rengini korur; işlem düğmeleri Yenile ile hizalanır", () =>
+        {
+            Wait(Open(form, "OpenCatalogAsync"));
+            var grid = Get<GridControl>(form, "grdParts"); var view = (GridView)grid.MainView;
+            foreach (var theme in new[] { AppTheme.Light, AppTheme.Dark, AppTheme.Blue })
+            {
+                typeof(MainForm).GetMethod("ApplyTheme", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                    .Invoke(form, [new AppAppearance { Theme = theme }]);
+                foreach (var status in new[] { "Tükendi", "Kritik", "Yeterli" })
+                {
+                    var handle = view.LocateByValue(nameof(PartRow.StockStatus), status);
+                    view.ClearSelection(); view.FocusedRowHandle = handle; view.SelectRow(handle); grid.Focus(); grid.Refresh();
+                    System.Windows.Forms.Application.DoEvents();
+                    var cell = ((DevExpress.XtraGrid.Views.Grid.ViewInfo.GridViewInfo)view.GetViewInfo()).GetGridCellInfo(handle, view.Columns[nameof(PartRow.StockStatus)]);
+                    var point = grid.PointToScreen(new Point(cell.Bounds.Right - 6, cell.Bounds.Top + cell.Bounds.Height / 2));
+                    using var bitmap = new Bitmap(form.Width, form.Height);
+                    using (var graphics = Graphics.FromImage(bitmap))
+                    {
+                        var dc = graphics.GetHdc(); try { PrintWindow(form.Handle, dc, 2); } finally { graphics.ReleaseHdc(dc); }
+                    }
+                    var pixel = bitmap.GetPixel(point.X - form.Left, point.Y - form.Top);
+                    var expected = ColorTranslator.FromHtml(theme == AppTheme.Light
+                        ? status == "Tükendi" ? "#FDE8EC" : status == "Kritik" ? "#FFF4CC" : "#DDF5E8"
+                        : status == "Tükendi" ? "#582433" : status == "Kritik" ? "#564216" : "#164234");
+                    check(Math.Abs(pixel.R - expected.R) < 3 && Math.Abs(pixel.G - expected.G) < 3 && Math.Abs(pixel.B - expected.B) < 3);
+                }
+                if (evidence is not null)
+                {
+                    Capture(form, evidence, "selected-" + theme);
+                    MTKGOS.WinForms.Export.PdfReportExporter.Export(grid, "Stok Durumları " + theme, Path.Combine(evidence, "stok-" + theme + ".pdf"));
+                }
+            }
+            void CheckButton(string name, string reference)
+            {
+                var button = Get<SimpleButton>(form, name); var refresh = Get<SimpleButton>(form, reference);
+                check(button.Size == refresh.Size && button.Top == refresh.Top && button.Right <= button.Parent!.ClientSize.Width && !button.Bounds.IntersectsWith(refresh.Bounds));
+            }
+            CheckButton("btnManageCategories", "btnRefreshParts");
+            Wait(Open(form, "OpenSalesAsync")); CheckButton("btnCancelSale", "btnRefreshSales");
+            form.Scale(new SizeF(1.25f, 1.25f)); form.PerformLayout(); CheckButton("btnCancelSale", "btnRefreshSales");
+            form.Scale(new SizeF(.8f, .8f)); form.PerformLayout();
         });
         test("Kategori penceresinden kategori eklenir; liste güncellenir ve sürüm alanları gizlidir", () =>
         {
@@ -86,29 +132,46 @@ internal static class DeliveryUiScenarios
             Capture(form, evidence, "04-stok-tedarikci");
             Wait(Open(form, "OpenSalesAsync"));
             var history = Get<GridControl>(form, "grdSalesHistory");
-            check(((IEnumerable<SaleSummary>)history.DataSource).Single().IsCancelled && Get<SimpleButton>(form, "btnCancelSale").Visible);
+            check(((IEnumerable<SaleSummary>)history.DataSource).Any(x => x.IsCancelled) && Get<SimpleButton>(form, "btnCancelSale").Visible);
             Capture(form, evidence, "05-satis-iptali");
             Wait(Open(form, "OpenAiAsync"));
             var question = Get<TextEdit>(form, "txtAiQuestion"); check(question.Visible && question.Bottom <= question.Parent!.ClientSize.Height && question.Top >= 0 && question.Right <= question.Parent.ClientSize.Width && question.Properties.MaxLength == 400);
             question.Text = "Hangi parçaya öncelik vermeliyim?";
             check(Get<MemoEdit>(form, "memoAiResult").Text == "");
             Capture(form, evidence, "06-ai-soru");
+            if (liveAi)
+            {
+                Get<SimpleButton>(form, "btnAskAi").PerformClick();
+                Pump(() => !Get<SimpleButton>(form, "btnCancelAi").Enabled);
+                var status = Get<LabelControl>(form, "lblAiStatus").Text;
+                var response = Get<MemoEdit>(form, "memoAiResult").Text;
+                if (!status.StartsWith("Canlı yanıt") || response.Length == 0)
+                    throw new InvalidOperationException("Canlı AI denemesi: " + status);
+                check(!response.Contains("###") && !response.Contains("**"));
+                Capture(form, evidence, "08-ai-canli");
+                File.WriteAllText(Path.Combine(evidence!, "live-ai-result.json"), System.Text.Json.JsonSerializer.Serialize(new { status, response, capturedAtUtc = DateTimeOffset.UtcNow }));
+            }
             Wait(Open(form, "OpenCatalogAsync"));
             MTKGOS.WinForms.Export.PdfReportExporter.Export(Get<GridControl>(form, "grdParts"), "Parça Kataloğu", Path.Combine(evidence ?? folder, "MTK-GOS-Parca-Katalogu.pdf"));
         });
         if (evidence is not null)
         {
+            Wait(Open(form, "OpenCompatibilityAsync")); Capture(form, evidence, "10-arac-uyumlulugu");
+            var contactsMethod = typeof(MainForm).GetMethod("OpenContactsAsync", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            Wait((Task)contactsMethod.Invoke(form, [ContactKind.Customer])!); Capture(form, evidence, "11-musteriler");
+            Wait((Task)contactsMethod.Invoke(form, [ContactKind.Supplier])!); Capture(form, evidence, "12-tedarikciler");
+            Wait(Open(form, "OpenSalesAsync")); Capture(form, evidence, "13-satislar");
             store.Save(new AppAppearance { Theme = AppTheme.Light });
             using var light = new PreviewForm(store, path, services) { Size = new Size(1468, 855) }; light.Show();
             Wait(Open(light, "RefreshDashboardAsync")); Capture(light, evidence, "07-acik-tema"); light.Close();
         }
         form.Close();
     }
-    internal static int Evidence(string directory)
+    internal static int Evidence(string directory, bool liveAi = false)
     {
         Directory.CreateDirectory(directory); var errors = 0; var passed = 0;
         Run((name, action) => { try { action(); passed++; Console.WriteLine("PASS: " + name); } catch (Exception ex) { errors++; Console.Error.WriteLine("FAIL: " + name + ": " + ex); } },
-            value => { if (!value) throw new InvalidOperationException("Teslim kontrolü başarısız."); }, directory, directory);
+            value => { if (!value) throw new InvalidOperationException("Teslim kontrolü başarısız."); }, directory, directory, liveAi);
         Console.WriteLine($"{passed}/{passed + errors} teslim ekranı başarılı."); return errors == 0 ? 0 : 1;
     }
 }

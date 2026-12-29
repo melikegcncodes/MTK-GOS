@@ -18,8 +18,7 @@ public partial class MainForm
         _dashboardGrid = new GridControl { Name = "grdDashboardCritical", Dock = DockStyle.Fill };
         var view = new GridView(_dashboardGrid); _dashboardGrid.MainView = view;
         view.OptionsBehavior.Editable = false; view.OptionsView.ShowGroupPanel = false;
-        ConfigureStockStatus(view);
-        var title = new LabelControl { Text = "Kritik Stoklar · Kırmızı: tükendi / Sarı: kritik / Yeşil: yeterli", Dock = DockStyle.Top,
+        var title = new LabelControl { Text = "Kritik Stoklar · Durum renkleri: kırmızı / sarı / yeşil", Dock = DockStyle.Top,
             Height = 38, AutoSizeMode = LabelAutoSizeMode.None, Padding = new Padding(8) };
         _dashboardPanel.Controls.Add(_dashboardGrid); _dashboardPanel.Controls.Add(title);
         content.Controls.Add(_dashboardPanel); _dashboardPanel.BringToFront();
@@ -54,14 +53,32 @@ public partial class MainForm
         SetLabel("lblSalesValue", Money(revenue)); SetLabel("lblMovementValue", movements.ToString());
         StyleGrid(view);
     }
-    private static void ConfigureStockStatus(GridView view)
+    private void ConfigureStockStatus(GridView view)
     {
-        view.RowStyle += (_, e) =>
+        var column = view.Columns[nameof(PartRow.StockStatus)];
+        if (column is null) return;
+        // Hücreye bağlı format kuralları seçili satırda ve PDF'te de uygulanır.
+        // Diğer hücrelerin seçim rengi kalır; durum hem yazıyla hem renkle okunur.
+        var dark = _uiColors?.Dark == true;
+        var colors = dark
+            ? new[] { ("Tükendi", "#582433", "#FBE7EC"), ("Kritik", "#564216", "#FFF3CD"), ("Yeterli", "#164234", "#DDF6E9") }
+            : new[] { ("Tükendi", "#FDE8EC", "#8F1D32"), ("Kritik", "#FFF4CC", "#6E4D00"), ("Yeterli", "#DDF5E8", "#14583B") };
+        foreach (var (status, background, foreground) in colors)
         {
-            if (e.RowHandle < 0 || view.IsRowSelected(e.RowHandle) || view.GetRow(e.RowHandle) is not PartRow row) return;
-            e.Appearance.BackColor = row.StockQuantity == 0 ? Color.FromArgb(88, 36, 51)
-                : row.IsCritical ? Color.FromArgb(86, 66, 22) : Color.FromArgb(22, 66, 52);
-            e.Appearance.ForeColor = Color.White; e.HighPriority = true;
-        };
+            var name = "StockStatus." + status;
+            var format = view.FormatRules.Cast<GridFormatRule>().FirstOrDefault(x => x.Name == name);
+            if (format is null)
+            {
+                format = new GridFormatRule { Name = name, ApplyToRow = false,
+                    Rule = new DevExpress.XtraEditors.FormatConditionRuleValue { Condition = DevExpress.XtraEditors.FormatCondition.Equal, Value1 = status } };
+                view.FormatRules.Add(format);
+            }
+            format.Column = format.ColumnApplyTo = column;
+            var rule = (DevExpress.XtraEditors.FormatConditionRuleValue)format.Rule;
+            rule.Appearance.BackColor = SystemInformation.HighContrast ? SystemColors.Window : ColorTranslator.FromHtml(background);
+            rule.Appearance.ForeColor = SystemInformation.HighContrast ? SystemColors.WindowText : ColorTranslator.FromHtml(foreground);
+            rule.Appearance.Options.UseBackColor = rule.Appearance.Options.UseForeColor = true;
+            rule.Appearance.Options.HighPriority = true;
+        }
     }
 }

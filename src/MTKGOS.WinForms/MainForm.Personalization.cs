@@ -76,6 +76,30 @@ public partial class MainForm
         LayoutThemeActions();
     }
 
+    private void AlignToolbarAction(SimpleButton button, SimpleButton reference)
+    {
+        var parent = reference.Parent!;
+        button.Dock = DockStyle.None;
+        button.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        var arranging = false;
+        void Arrange()
+        {
+            if (arranging || parent.IsDisposed || button.IsDisposed) return;
+            arranging = true;
+            try
+            {
+                var gap = Math.Max(8, (int)(8 * DeviceDpi / 96f));
+                button.Bounds = new Rectangle(Math.Max(0, parent.ClientSize.Width - reference.Width - gap),
+                    reference.Top, reference.Width, reference.Height);
+            }
+            finally { arranging = false; }
+        }
+        parent.Layout += (_, _) => Arrange();
+        reference.SizeChanged += (_, _) => Arrange();
+        reference.LocationChanged += (_, _) => Arrange();
+        Arrange();
+    }
+
     private static IEnumerable<Control> Descendants(Control parent)
     {
         foreach (Control child in parent.Controls)

@@ -40,6 +40,7 @@ public partial class MainForm
                 view.BestFitColumns();
                 _configuredDataViews.Add(view);
             }
+            ConfigureStockStatus(view);
         }
         finally { view.EndUpdate(); }
     }

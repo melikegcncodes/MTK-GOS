@@ -91,8 +91,9 @@ public partial class MainForm
         };
         complete.Click += async (_, _) => await RunCatalogActionAsync(CompleteSaleAsync);
         refresh.Click += async (_, _) => await RunCatalogActionAsync(RefreshSalesDataAsync);
-        var cancelSale = new SimpleButton { Name = "btnCancelSale", Text = "Seçili Satışı İptal Et", Dock = DockStyle.Right, Width = (int)(190 * DeviceDpi / 96f) };
+        var cancelSale = new SimpleButton { Name = "btnCancelSale", Text = "Satışı İptal Et", ToolTip = "Geçmişte seçili satışın tamamını iptal eder." };
         refresh.Parent!.Controls.Add(cancelSale); StyleActionButton(cancelSale);
+        AlignToolbarAction(cancelSale, refresh);
         cancelSale.Click += async (_, _) => await RunCatalogActionAsync(CancelSelectedSaleAsync);
         details.Click += async (_, _) => await RunCatalogActionAsync(ViewSaleAsync);
         return new SalesControls(panel, cartGrid, cartView, historyGrid, historyView, customer, part, quantity, price, total);

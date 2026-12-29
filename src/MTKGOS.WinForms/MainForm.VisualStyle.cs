@@ -51,7 +51,7 @@ public partial class MainForm
             {
                 var footer = new LabelControl { Name = "lblApplicationFooter", Dock = DockStyle.Bottom,
                     Height = Math.Max(62, navigation.Height / 13), AutoSizeMode = LabelAutoSizeMode.None,
-                    Text = "MTK-GOS  ·  v1.1\nYedek Parça Yönetimi", Padding = new Padding(16, 8, 8, 8) };
+                    Text = "MTK-GOS  ·  v" + typeof(MainForm).Assembly.GetName().Version!.ToString(3) + "\nYedek Parça Yönetimi", Padding = new Padding(16, 8, 8, 8) };
                 navigation.Controls.Add(footer);
             }
             if (FindControl<PanelControl>("pnlSalesLists") is { } salesLists)
@@ -132,7 +132,7 @@ public partial class MainForm
         if (_uiColors is not { } p) return;
         var success = button.Name == "btnCompleteSale";
         var primary = success || button.Name is "btnAddToCart" or "btnSavePart" or "btnSaveContact" or "btnSaveCompatibility" or "btnSaveVehicle" or "btnReceiveStock" or "btnAskAi";
-        var danger = button.Name.Contains("Delete") || button.Name is "btnRemoveCartLine" or "btnIssueStock";
+        var danger = button.Name.Contains("Delete") || button.Name is "btnRemoveCartLine" or "btnIssueStock" or "btnCancelSale";
         var bg = primary ? success ? Color.FromArgb(19, 139, 92) : p.Accent : p.Raised;
         var fg = primary ? Color.White : danger ? p.Danger : p.Text;
         button.ButtonStyle = BorderStyles.Simple;
@@ -148,7 +148,7 @@ public partial class MainForm
         {
             "btnTheme" => "settings", "btnExportPdf" or "btnViewSale" => "file", "btnCompleteSale" => "check",
             "btnAddToCart" => "plus", "btnRemoveCartLine" => "trash", "btnClearCart" => "clear",
-            "btnAskAi" => "bot", "btnCancelAi" => "clear", _ => button.Name.Contains("Refresh") || button.Name.Contains("Reset") ? "refresh"
+            "btnAskAi" => "bot", "btnCancelAi" or "btnCancelSale" => "clear", _ => button.Name.Contains("Refresh") || button.Name.Contains("Reset") ? "refresh"
                 : button.Name.Contains("Delete") ? "trash" : button.Name.Contains("Save") ? "save" : button.Name.Contains("New") ? "plus" : "box"
         };
         SetButtonIcon(button, icon, fg);
@@ -157,6 +157,7 @@ public partial class MainForm
     private void StyleGrid(GridView view)
     {
         var p = _uiColors!;
+        ConfigureStockStatus(view);
         view.PaintStyleName = "Flat";
         view.BorderStyle = BorderStyles.Simple;
         PaintAppearance(view.Appearance.Empty, p.Surface, p.Text, p.Border);

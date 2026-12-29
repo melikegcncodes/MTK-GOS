@@ -96,7 +96,6 @@ public partial class MainForm
         if (grid.MainView is not GridView view)
             throw new BusinessRuleException("grdParts için ana görünüm GridView olmalıdır.");
 
-        ConfigureStockStatus(view);
         view.OptionsBehavior.Editable = false;
         view.OptionsView.ShowGroupPanel = false;
         view.OptionsCustomization.AllowGroup = false;
@@ -112,9 +111,10 @@ public partial class MainForm
         code.Properties.MaxLength = 50;
         name.Properties.MaxLength = 150;
 
-        var categoriesButton = new SimpleButton { Name = "btnManageCategories", Text = "Kategoriler", Dock = DockStyle.Right, Width = (int)(140 * DeviceDpi / 96f) };
+        var categoriesButton = new SimpleButton { Name = "btnManageCategories", Text = "Kategoriler" };
         refresh.Parent!.Controls.Add(categoriesButton);
         StyleActionButton(categoriesButton);
+        AlignToolbarAction(categoriesButton, refresh);
         categoriesButton.Click += async (_, _) => await RunCatalogActionAsync(async () =>
         {
             using var dialog = new CategoryDialog(_catalog);

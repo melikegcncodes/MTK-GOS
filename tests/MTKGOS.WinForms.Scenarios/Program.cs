@@ -30,6 +30,7 @@ internal static class Program
 
     private static int RunScenarios(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--live-ai-evidence") return DeliveryUiScenarios.Evidence(args[1], liveAi: true);
         if (args.Length == 2 && args[0] == "--delivery-evidence") return DeliveryUiScenarios.Evidence(args[1]);
         if (args.Length == 2 && args[0] == "--evidence") return ReportEvidence.Run(args[1]);
         if (args.Length == 2 && args[0] == "--visual-preview") return VisualPreview.Run(args[1]);
