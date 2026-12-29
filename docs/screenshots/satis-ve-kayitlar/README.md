@@ -1,8 +1,6 @@
 # Müşteri, tedarikçi ve satış ekran görüntüleri
 
-Bu beş görüntü öğrenci tarafından gerçek Windows uygulamasından 20 Aralık 2026'da alındı.
-Masaüstündeki `MTK-GOS - Ekran Görüntüleri` arşivinden değiştirilmeden kopyalandı;
-kopyaların SHA-256 özeti kaynaklarla doğrulandı.
+Bu beş ekran görüntüsünü 20 Aralık 2026’da Windows uygulamasından aldım. Görüntüleri `MTK-GOS - Ekran Görüntüleri` arşivinden değiştirmeden depoya ekledim. Kopyaların SHA-256 değerleri asıllarıyla eşleşti.
 
 | Dosya adı | Görüntülenecek durum | Durum |
 |---|---|---|

@@ -27,7 +27,7 @@ flowchart LR
     UI -. Başlangıçta bağımlılıkları bağlama .-> INFRA
 ```
 
-Domain Windows'a bağımlı olmaz. Application servisleri stok ve satış kurallarını koordine eder; form olayları bu servislere çağrı yapar. Infrastructure kalıcılığı ve model sağlayıcısını uygular. Repository soyutlaması ihtiyaç oldukça eklenir; gereksiz generic repository yazılmaz. WinForms Designer kodu öğrenciye aittir; .Designer.cs elle düzenlenmez.
+Domain Windows'a bağımlı olmaz. Application servisleri stok ve satış kurallarını koordine eder; form olayları bu servislere çağrı yapar. Infrastructure kalıcılığı ve model sağlayıcısını uygular. Repository soyutlaması ihtiyaç oldukça eklenir; gereksiz generic repository yazılmaz. İlk form yerleşimlerini Visual Studio Designer ile oluşturdum.
 
 ## Uygulanan ilişkiler
 
@@ -46,7 +46,7 @@ Uyumluluk ara tablosu yıl başlangıcı/bitişi ve motor bilgisini taşır. Yı
 
 ## AI sınırları ve demo
 
-Uygulanan model girdisi: en fazla 30 kritik parçanın kodu/adı, stok, kritik eşik, eşiğe farkı ve veri zamanı/sayımları. Satış özeti gönderilmez. İsim/telefon gibi müşteri verileri gönderilmez. Stok değeri uygulamada hesaplanır; AI yorum ve öneri üretir, doğrudan satış veya stok kaydı yapmaz. Öneride kullanılan veri zamanı ekranda gösterilir. OpenAI Responses API bağlantısı kodlanmış ve ağsız HTTP senaryolarıyla doğrulanmıştır; Designer ve gerçek model kabul denemesi bekliyor. İnternet kesilince geçmiş/sentetik cevap canlı model yanıtı gibi sunulmaz.
+Uygulanan model girdisi: en fazla 30 kritik parçanın kodu/adı, stok, kritik eşik, eşiğe farkı ve veri zamanı/sayımları. Satış özeti gönderilmez. İsim/telefon gibi müşteri verileri gönderilmez. Stok değeri uygulamada hesaplanır; AI yorum ve öneri üretir, doğrudan satış veya stok kaydı yapmaz. Öneride kullanılan veri zamanı ekranda gösterilir. OpenAI Responses API bağlantısını önce taklit HTTP yanıtlarıyla sınadım. 29 Aralık 2026’da Windows’taki stok asistanından [canlı yanıt](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) aldım. İnternet kesilince geçmiş/sentetik cevap canlı model yanıtı gibi sunulmaz.
 
 Sağlayıcı, model adı, maliyet ve API sözleşmesi entegrasyon gününde güncel resmi belgelerden doğrulanır. Anahtar sohbet üzerinden istenmez; Windows'ta yerel ortam değişkeninden okunur. Dağıtılacak gerçek bir üründe merkezi servis üzerinden anahtar korunması ayrıca tasarlanmalıdır.
 
@@ -54,4 +54,4 @@ Sağlayıcı, model adı, maliyet ve API sözleşmesi entegrasyon gününde gün
 
 - [DevExpress sürüm ve .NET uyumluluğu](https://docs.devexpress.com/WindowsForms/8092/prerequisites)
 - [EF Core SQLite sınırlamaları](https://learn.microsoft.com/en-us/ef/core/providers/sqlite/limitations)
-- [Kullanıcının BOS referansı](https://bosqa.tofas.com.tr/bos/login.jsf): 17 Aralık 2026 tarihli erişim denemesi başarısız; iç ekranlar incelenmedi.
+- İş akışını tasarlarken [BOS’u](https://bosqa.tofas.com.tr/bos/login.jsf) referans aldım. 17 Aralık 2026’daki erişim denemesinde iç ekranlar açılamadı.

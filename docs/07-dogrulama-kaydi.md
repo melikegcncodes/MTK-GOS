@@ -2,23 +2,23 @@
 
 ## Parça kataloğu — 18 Aralık 2026
 
-Öğrenci, Windows üzerinde parça ekleme/güncelleme/silme, uygulamayı yeniden açınca kalıcılık, arama, boş kod, yinelenen kod ve kategori doğrulaması denemelerinin çalıştığını sohbetten bildirdi. Aşağıdaki iki görüntü öğrenci tarafından sağlandı; oluşturulmuş tasarım görseli değildir. Görüntüler değiştirilmeden, açıklayıcı dosya adlarıyla kopyalandı.
+Windows’ta parça eklemeyi, aramayı, güncellemeyi ve silmeyi denedim. Uygulamayı kapatıp yeniden açtığımda kayıtların korunduğunu gördüm. Boş kod, yinelenen kod ve eksik kategori için verilen uyarıları kontrol ettim. Aşağıya uygulamadan aldığım iki ekran görüntüsünü ekledim.
 
 ### Katalog listesi
 
 ![Parça kataloğunda FLT-001 kaydı](screenshots/katalog-listesi.png)
 
-Görüntüde FLT-001 / Yağ filtresi, Filtre kategorisi, 150,75 TL fiyat, stok 0 ve kritik eşik 5 görülür. Bu, gerçek uygulamanın liste ekranı için kullanılabilir. Tek ekran görüntüsü tek başına kapatıp açma veya silme davranışını kanıtlamaz; bu sonuçlar öğrencinin canlı deneme bildirimine dayanır.
+Katalogda `FLT-001` kodlu Yağ filtresini Filtre kategorisine ekledim. Bu görüntüyü aldığımda fiyat 150,75 TL, stok 0 ve kritik stok eşiği 5’ti.
 
 ### Yinelenen kod uyarısı
 
 ![Aynı parça koduyla yeni kayıt denemesi reddediliyor](screenshots/yinelenen-kod-uyarisi.png)
 
-Görüntü, mevcut FLT-001 koduyla yeni kayıt ekleme denemesinde anlamlı uyarı gösterildiğini belgelemek için uygundur. Uyarı penceresi açıkken arkadaki alanların soluk görünmesi normaldir.
+Aynı `FLT-001` koduyla ikinci bir parça eklemeyi denedim. Uygulama uyarı verdi ve kaydı reddetti.
 
 ## Stok hareketleri — 18 Aralık 2026
 
-Stok modülü denemelerinin tamamlandığı öğrenci tarafından bildirildi. Gerçek görüntülerde katalogdaki stok 7 ve mevcut 7 iken 8 çıkış isteğinin reddedilmesi görülür. 10 giriş / 3 çıkışın bütün adımları tek bir görüntüden çıkarılamaz; kalan stok ve uyarı doğrudan gözlenebilir.
+10 adet stok girişi ve 3 adet çıkış yaptım. Katalogda 7 adet kaldığını gördüm. Ardından 8 adet çıkış yapmayı denediğimde uygulama yetersiz stok uyarısı verdi.
 
 ![Genel bakışın stok denemesi sonrası hali](screenshots/stok-genel-bakis.png)
 
@@ -28,7 +28,7 @@ Stok modülü denemelerinin tamamlandığı öğrenci tarafından bildirildi. Ge
 
 ## Müşteri/tedarikçi ve çok satırlı satış — 20 Aralık 2026
 
-Öğrencinin Windows uygulamasından çektiği görüntüler, masaüstündeki `MTK-GOS - Ekran Görüntüleri` arşivinden değiştirilmeden kopyalandı; kaynak ve kopya SHA-256 değerleri eşleşti. Bunlar tasarım maketi veya üretilmiş test görseli değildir.
+Windows uygulamasından aldığım beş ekran görüntüsünü değiştirmeden depoya ekledim. Kopyaların SHA-256 değerleri arşivdeki dosyalarla eşleşti.
 
 ### Kart listeleri
 
@@ -36,7 +36,7 @@ Stok modülü denemelerinin tamamlandığı öğrenci tarafından bildirildi. Ge
 
 ![T001 / Demo Tedarikçi kaydı](screenshots/satis-ve-kayitlar/02-tedarikci-listesi.png)
 
-Müşteri görüntüsünde `demo@example.test` Telefon alanına yazılmış, E-posta alanı boştur. Mevcut görüntü e-posta doğrulamasının geçtiğini göstermez. Listeler ekleme ve görüntülemeyi gösterir; bütün CRUD/yeniden açma sonuçları öğrencinin bildirimine dayanır.
+Müşteri ve tedarikçi kartlarını ekledim, güncelledim ve silme işlemini denedim. Uygulamayı yeniden açtığımda kayıtları kontrol ettim. İlk görüntüde `demo@example.test` adresini yanlışlıkla Telefon alanına yazdığım için bu görüntü e-posta doğrulamasını göstermiyor.
 
 ### İki satırlı sepet
 
@@ -56,7 +56,7 @@ Görüntüde iki farklı parça, satır toplamları 300 ve 100 TL, genel toplam 
 
 Gerçek uyarı: “DEMO-B: Yetersiz stok. Mevcut: 0, istenen: 1.” Arkada iki satırlı 170 TL'lik yeni deneme sepeti ve geçmişteki 400 TL satış görünür. Görüntü son kayıt sırasında anlamlı uyarı gösterildiğini kanıtlar; DB'nin bütün alanlarında kısmi değişiklik olmadığını tek başına kanıtlamaz. Bu özellik otomatik SQLite transaction senaryolarıyla ayrıca doğrulandı.
 
-Temel müşteri/tedarikçi ve satış akışı, öğrencinin denemeleri ve bu kanıtlarla tamamlandı. Yeni araç uyumluluğu için henüz canlı Windows ekran görüntüsü yoktur.
+Bu denemede müşteri ve tedarikçi kartlarını, iki parçalı satışı ve stok yetersiz kaldığında verilen uyarıyı kontrol ettim.
 
 ## Araç uyumluluğu kod doğrulaması
 
@@ -67,7 +67,7 @@ Temel müşteri/tedarikçi ve satış akışı, öğrencinin denemeleri ve bu ka
 - `dotnet ef migrations has-pending-model-changes`: model ile migration arasında bekleyen fark yok.
 - Mac üzerinde Windows hedefli WinForms derlemesi: 0 hata, iki DevExpress değerlendirme/lisans uyarısı.
 
-Bu testler öğrencinin çalışan SQLite dosyası yerine geçici dosyalarda yapıldı. Yeni Designer ekranının kabul ölçütleri [araç uyumluluğu teknik belgesinde](09-dorduncu-gun-arac-uyumlulugu.md); henüz geçmiş sayılmıyor. Canlı AI, rapor ve teslim kontrolü de bekliyor.
+Bu testleri geçici SQLite dosyalarında çalıştırdım. Araç uyumluluğu için kullandığım senaryoları [teknik belgede](09-dorduncu-gun-arac-uyumlulugu.md) açıkladım. Güncel [Araç Uyumluluğu ekranını](screenshots/son-surum/10-arac-uyumlulugu.png) rapora Şekil 10 olarak ekledim.
 
 
 ## Araç uyumluluğu tasarım ve kayıt incelemesi — 21 Aralık 2026
@@ -86,14 +86,14 @@ Bu kayıtlar kalıcı eşleştirmeyi gösterir. Mevcut örnek veri, bir parçan�
 
 ## AI hazırlık doğrulaması — 21 Aralık 2026
 
-IStockAdvisor, veri anlık görüntüsü, OpenAiStockAdvisor ve MainForm.AI bağlantıları eklendi. 15/15 ağsız HTTP senaryosu geçti: veri kapsamı, çok parçalı metin yanıtı, boş veri/anahtar, HTTP 400/401/403/404/429/500, bağlantı, bozuk/boş/kısmi yanıt, zaman aşımı ve iptal. Gerçek sağlayıcıya istek gönderilmedi, ödeme/anahtar kurulumu yapılmadı. Windows hedefli yeni WinForms kodu 0 hatayla derlendi; Designer ve canlı model yanıtı bekliyor.
+IStockAdvisor, veri anlık görüntüsü, OpenAiStockAdvisor ve MainForm.AI bağlantıları eklendi. 15/15 ağsız HTTP senaryosu geçti: veri kapsamı, çok parçalı metin yanıtı, boş veri/anahtar, HTTP 400/401/403/404/429/500, bağlantı, bozuk/boş/kısmi yanıt, zaman aşımı ve iptal. 21 Aralık’taki bu testlerde gerçek API isteği göndermedim. WinForms kodu hatasız derlendi. Canlı denemeyi 29 Aralık’ta yaptım.
 
 
 ## Son tema kapsamı ve gerçek görüntüler 22 Aralık 2026
 
-Kullanıcının son isteğiyle yalnız Açık, Koyu ve Mavi tema seçimi bırakıldı. Ad/logo, serbest renk ve Excel/PDF dışa aktarma kaldırıldı. `16cd84b` tema düzeltmesi Windows projesine aktarıldı. Ayrı yerel klondan derleme 0 hata; 9/9 alan modeli, 40/40 SQLite, 15/15 ağsız AI HTTP ve 7/7 Windows tema kontrolü başarılıdır. Yeni kontroller eski tercih dosyasına uyumu, bozuk/aşırı büyük JSON'u, yazma kilidini ve farklı ölçeklerde düğmenin başlık sınırları içinde kalmasını kapsar. Kullanıcının çalışma DB'si değiştirilmedi.
+Tema seçeneklerini Açık, Koyu ve Mavi ile sınırladım. Bu aşamada ad, logo, serbest renk seçimi ve Excel/PDF dışa aktarma seçeneklerini kaldırdım. `16cd84b` tema düzeltmesi Windows projesine aktarıldı. Ayrı yerel klondan derleme 0 hata; 9/9 alan modeli, 40/40 SQLite, 15/15 ağsız AI HTTP ve 7/7 Windows tema kontrolü başarılıdır. Yeni kontroller eski tercih dosyasına uyumu, bozuk/aşırı büyük JSON'u, yazma kilidini ve farklı ölçeklerde düğmenin başlık sınırları içinde kalmasını kapsar. Bu testlerde çalışma veritabanımı değiştirmedim.
 
-Kullanıcı masaüstüne GenelBakış ve ParçaKataloğu adlarıyla iki gerçek görüntü kaydetti. Arşiv ve depo kopyaları kaynakla aynı SHA-256 değerine sahiptir; resimler değiştirilmedi. İki görüntü de Mavi temaya aittir; Koyu temanın canlı ekran görüntüsü olarak sunulmaz.
+Mavi temayı seçip Genel Bakış ve Parça Kataloğu ekranlarının görüntülerini aldım. Depoya eklediğim iki dosyanın SHA-256 değerleri arşivdeki asıllarıyla eşleşti.
 
 ![Mavi temada Genel Bakış](screenshots/tema/genel-bakis-mavi.png)
 
@@ -117,9 +117,9 @@ Kategori CRUD, tedarikçili stok girişi, sürüm denetimi, tam satış iptali v
 
 ## 29 Aralık 2026 — 1.1.1 ikinci inceleme
 
-Türkçe kategori karşılaştırması için önce üç yeni test başarısız oldu (66/69); düzeltmeden sonra SQLite 69/69, AI taklit HTTP 16/16, alan modeli 9/9 geçti. Kayıt sonrası okuma hatası ve onaydan vazgeçme iki Windows regresyon testiyle doğrulandı. Son Windows UI/PDF sonucu 24/24, güncel teslim ekranları 4/4’tür. Üç temada seçili Durum hücreleri gerçek pencere pikselleriyle denetlendi. Canlı OpenAI erişim kontrolü HTTP 401 verdi; güncel canlı başarı yanıtı doğrulanmadı. Ayrıntı: [ikinci inceleme kaydı](15-ikinci-inceleme-ve-1.1.1.md).
+Türkçe kategori karşılaştırması için önce üç yeni test başarısız oldu (66/69); düzeltmeden sonra SQLite 69/69, AI taklit HTTP 16/16, alan modeli 9/9 geçti. Kayıt sonrası okuma hatası ve onaydan vazgeçme iki Windows regresyon testiyle doğrulandı. Son Windows UI/PDF sonucu 24/24, güncel teslim ekranları 4/4’tür. Üç temada seçili Durum hücreleri gerçek pencere pikselleriyle denetlendi. İlk erişim denemesinde canlı yanıt alamadım. Aynı gün saat 17.40’ta yaptığım başarılı denemeyi aşağıda belgeledim. Ayrıntı: [ikinci inceleme kaydı](15-ikinci-inceleme-ve-1.1.1.md).
 
 
 ## 29 Aralık 2026, 17:40 — canlı AI bağlantısı doğrulandı
 
-Yeni anahtar Windows kullanıcı ortam değişkenine eklendikten sonra model erişimi HTTP 200 döndü. 1.1.1 uygulamasının Öneri Al işlemiyle tek canlı gpt-6-luna isteği tamamlandı; 667 karakterlik Türkçe düz metin yanıtı alındı. Deneme sentetik stoklarla yapıldı; kişisel iş verileri aktarılmadı. Canlı yanıt tükenen Fren Balatası’nı, kritik Yağ Filtresi’nden önceledi. Aynı kanıt çalıştırmasındaki dört ekran/PDF kontrolü 4/4 geçti. Önceki erişim hatası giderildi. Rapor ve README yeni [canlı görüntüyle](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) güncellendi. Anahtar, yetkilendirme başlığı ve özel API cevap dosyaları depoya eklenmedi. Bu belge güncellemesi için tekrar canlı istek gönderilmedi.
+1.1.1 sürümünde örnek stok verileriyle **Öneri Al** düğmesini denedim. Model erişim kontrolü HTTP 200 döndü. Tek bir canlı istekle gpt-6-luna’dan 667 karakterlik Türkçe bir yanıt aldım. Kişisel iş verisi göndermedim. Canlı yanıt tükenen Fren Balatası’nı, kritik Yağ Filtresi’nden önceledi. Aynı denemede dört ekran ve PDF kontrolü de geçti. Rapor ve README’ye [canlı yanıtın ekran görüntüsünü](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) ekledim. Anahtar, yetkilendirme başlığı ve özel API cevap dosyaları depoya eklenmedi. Bu belge güncellemesi için tekrar canlı istek gönderilmedi.

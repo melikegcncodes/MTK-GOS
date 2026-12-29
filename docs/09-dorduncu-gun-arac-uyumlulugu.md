@@ -12,10 +12,10 @@ Araç kartları marka/model bilgisini, uyumluluk ilişkileri parça/araç/motor 
 | CRUD ve birden fazla ilişkili tablo | Parça, müşteri/tedarikçi; stok/satış; araç ve uyumluluk | Uygulanıyor |
 | OOP, interface, soyut sınıf, koleksiyon, hata yönetimi | `Entity`, `BusinessContact → Customer/Supplier`, `IPartCatalog`, `ICompatibilityService`, sepet ve iş kuralları | Kullanılıyor; somut kod örnekleri mevcut |
 | GitHub, düzenli commit, README | Gerçek geliştirme geçmişi ve çalıştırma belgesi | Geliştirme geçmişi mevcut; öğretmen erişimi teslim gereksinimi |
-| Uygulama içi yapay zekâ | Gerçek model çağrısı, yanıt gösterimi ve bağlantı hatası yönetimi | HTTP kodu hazır; AI ekranı ve canlı model doğrulaması bekliyor |
-| Yazılı rapor, sunum/demo | Föyün sekiz rapor başlığı, gerçek görüntüler, canlı anlatım | Son aşamada tamamlanacak |
-| Bireysel çalışma ve konu başına en fazla 3 kişi | Konu listesi ve öğrencinin kodu açıklaması | Sınıf konu listesiyle doğrulanır |
-| AI yardımını belirtme | README'de kod yardımı beyanı; raporda da belirtilecek | Sürdürülüyor |
+| Uygulama içi yapay zekâ | Stok asistanı, OpenAI yanıtı ve bağlantı hatalarının yönetimi | Windows’ta 29 Aralık 2026’da aldığım [canlı yanıtı](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) rapora Şekil 14 olarak ekledim. |
+| Yazılı rapor, sunum/demo | Föydeki başlıklar ve uygulama ekranları | Raporu [Word](MTK-GOS%20Proje%20Raporu.docx) ve [PDF](MTK-GOS%20Proje%20Raporu.pdf) olarak hazırladım. |
+| Bireysel çalışma ve konu başına en fazla 3 kişi | Projemin konusunu ve kodun işleyişini açıklamam | Konu dağılımı sınıf listesinden kontrol edilir. |
+| Yapay zekâ kullanım beyanı | Geliştirme desteği ve uygulamadaki stok asistanı | Her ikisini de [README’de](../README.md) ve raporun “Yapay Zekâ Kullanım Beyanı” bölümünde açıkladım. |
 
 ## Panel yapısı
 

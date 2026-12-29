@@ -2,7 +2,7 @@
 
 ## Kapsam ve doğrulanmış durum
 
-`IStockAdvisor`, `OpenAiStockAdvisor` HTTP uygulaması ve `MainForm.AI.cs` ekran bağlantıları hazırdır. Servis OpenAI Responses API üzerinden gerçek metin yanıtı alacak şekilde uygulanmıştır. 15 ağsız HTTP senaryosu geçmiştir; gerçek API anahtarı veya ücretli istek kullanılmamıştır. Designer kontrolleri, hesap erişimi ve gerçek bulut yanıtıyla Windows kabul denemesi henüz tamamlanmadı. Özellik canlı AI olarak ancak gerçek yanıt alındıktan sonra sunulabilir.
+Yapay zekâ ekranını `MainForm.AI.cs` üzerinden `IStockAdvisor` arayüzüne bağladım. `OpenAiStockAdvisor` sınıfı OpenAI Responses API’ye istek gönderir. Taklit HTTP yanıtlarıyla yapılan 16 testin tamamı geçti. 29 Aralık 2026’da Windows’ta örnek stoklarla **Öneri Al** düğmesini denedim. Asistan önce tükenen fren balatasının, ardından kritik seviyedeki yağ filtresinin tedarik edilmesini önerdi. [Canlı yanıtı](screenshots/canli-ai-2026-12-29/01-canli-yanit.png) rapora Şekil 14 olarak ekledim.
 
 AI servisi stok/satış yazan metot içermez. Öneriler otomatik satın alma veya talep tahmini değildir. Katalog her istek öncesinde yeniden okunur. Yanıt kaynak veri anıyla birlikte gösterilir; veri yenilenince eski yanıt temizlenir. Başka sayfaya geçişte veya form kapanışında bekleyen istek iptal edilir.
 
