@@ -1,6 +1,6 @@
-# İkinci inceleme ve 1.1.1 doğrulaması
+# 1.1.1 teknik doğrulama kaydı
 
-29 Aralık 2026. 1.1.0 kodu, öğretmenin dönem projesi föyü/rapor şablonu ve Claude’un 94 puanlık incelemesi birlikte kontrol edildi. Bu dosya 1.1.0 kaydını değiştirmez; sonraki düzeltmeleri belgeler.
+29 Aralık 2026. Bu belge 1.1.1 sürümündeki teknik düzeltmeleri, test sonuçlarını, kurulum ve canlı AI kanıtlarını kaydeder. Önceki sürümün doğrulama kaydı ayrı belgede korunur.
 
 ## Doğrulanan ve giderilen bulgular
 
@@ -33,10 +33,6 @@ Yeni SQLite testleri Türkçe/İngilizce geçerli kültür, kategori yeniden adl
 ## Teslim ve kalan sınırlar
 
 Güncel kaynak sürümü 1.1.1’dir. ARM64/x64 self-contained ReadyToRun setup, kaynak ZIP, Word/PDF rapor ve örnek uygulama PDF’si aynı sürüm altında sunulur. ARM64 paketi kuruldu ve giriş ekranı açıldı; kurulu DLL, yayımlanan DLL ile eşleşti. Setup DB dosyasını değiştirmedi. İlk açılıştan sonra SQLite dosya özeti değiştiği için dokuz iş tablosundaki tüm satır/alanlar ayrı karşılaştırıldı ve korundukları doğrulandı. integrity_check=ok; foreign_key_check=0. Kurulum ekranları güncel rapora eklendi. Fiziksel x64 kabul denemesi yapılmadı. Dar pencere boyutunda araç uyumluluğu araç çubuğundaki sağ düğmeler taşabilir; farklı fiziksel ekran/DPI kabul denemesi gerekir. Büyük MainForm’u teslim öncesinde yeniden yazma riski alınmadı; partial dosyalar ayrı sınıf değildir ve bu sınırlama rapor 4.1’de korunur.
-
-## Puanlamanın yorumu
-
-Föyde sunum 10 puanla temel 100’e dahildir; yapay zekâ ayrıca +10’dur. Bu yüzden sunum yapılmadan kesin bir 100 üzerinden not verilemez. 1.1.0 için Claude’un yaklaşık 94/100 teknik değerlendirmesi makuldür. Canlı AI kanıtı da doğrulandıktan sonra teknik ön değerlendirme 97/100’dür: sunum dışındaki ana ölçütler 87/90, AI bonusu 10/10. Bu, hocanın kesin notu değildir; sunumun 10 puanı burada değerlendirilmedi. Büyük MainForm, dar pencere araç çubuğu ve tek büyük özellik commit’i geçmişi geliştirme alanlarıdır. Kodun işleyişini açıklayabilme ve canlı demo sunumda belirleyicidir. Güncel canlı AI kanıtı eksikliği bu denemeyle kapandı.
 
 ## Rapor revizyonu
 

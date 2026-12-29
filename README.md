@@ -87,7 +87,7 @@ dotnet run --project tests/MTKGOS.Infrastructure.Scenarios
 dotnet run --project tests/MTKGOS.WinForms.Scenarios
 ```
 
-Son komut Windows gerektirir. Testler geçici, sentetik veritabanları kullanır; kişisel çalışma veritabanına yazmaz. AI HTTP testleri taklit yanıtlarla çalışır, gerçek API çağrısı/harcama oluşturmaz. Son doğrulama sonuçları [doğrulama kaydındadır](docs/15-ikinci-inceleme-ve-1.1.1.md).
+Son komut Windows gerektirir. Testler geçici, sentetik veritabanları kullanır; kişisel çalışma veritabanına yazmaz. AI HTTP testleri taklit yanıtlarla çalışır, gerçek API çağrısı/harcama oluşturmaz. Test sonuçları ve canlı AI kanıtı [teknik doğrulama kaydındadır](docs/15-ikinci-inceleme-ve-1.1.1.md).
 
 ## Kurulum paketini yeniden üretme
 

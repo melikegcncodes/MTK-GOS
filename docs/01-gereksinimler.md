@@ -22,13 +22,13 @@ Kaynak: Kullanıcının sağladığı Donem_Projesi_Foyu_NTP.pdf, dört sayfanı
 | Yazılı rapor ve canlı sunum/demo | 6 / 3, 4 | Sekiz başlık, ekran görüntüleri, gerçek uygulama senaryosu |
 | Kod desteği ve uygulama özelliği olarak AI kullanımını raporda belirtme | 8 / 4 | Açık geliştirme desteği beyanı |
 
-## API sorusunun yanıtı ve belgedeki tutarsızlık
+## AI entegrasyonu gereksinimi
 
 Sayfa 2, 2.5: OpenAI, Azure OpenAI, Google Gemini ve Anthropic Claude servislerinin HttpClient ile çağrılması açıkça örneklenmiştir. Dolayısıyla API anahtarıyla bulut modeli entegrasyonu kabul edilir; kendi modelini eğitme şartı yoktur. ML.NET, DevExpress AI kontrolleri ve Ollama da alternatiflerdir. Metin birebir "API key ile yapabilirsiniz" demez; bulut API yaklaşımını açıkça kabul eder, ayrıca anahtarların depoya yüklenmemesini ister.
 
-Sayfa 3, bölüm 5 AI için opsiyonel/bonus derken kapak, 2.5 ve sayfa 4 rubrik zorunlu der. Kullanıcının hocadan aldığı ek bilgi de zorunludur: AI zorunlu uygulanacak. Rubrik normal ölçütleri 100, AI'ı zorunlu +10 listeler; puan hesabı yoruma açık olduğundan öğretmene sorulabilir, fakat uygulamayı bekletmez.
+Föyün kapak, 2.5 ve değerlendirme bölümlerinde AI zorunlu olarak belirtilir. Kullanıcının hocadan aldığı ek bilgiyle de doğrulanan bu gereksinim, projede zorunlu kapsamın parçası olarak uygulanır.
 
-## Değerlendirme
+## Föydeki değerlendirme ölçütleri
 
 İşlevsellik 25, OOP 20, veritabanı 15, DevExpress 10, GitHub 10, rapor 10, sunum 10 = 100; ayrıca AI zorunlu +10 olarak yazılmıştır. Çalışan stok-satış akışı ve açıklanabilir OOP tasarımı önceliklidir.
 
