@@ -6,11 +6,11 @@ Bu projeyi YMH219 Nesne Tabanlı Programlama dersi için geliştirdim. Parça ka
 
 ## İndir ve çalıştır
 
-**Güncel sürüm: 1.1.0.** [Sürüm dosyaları ve kurulum paketleri](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.0).
+**Güncel sürüm: 1.1.1.** [Sürüm dosyaları ve kurulum paketleri](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.1).
 
-- Intel/AMD Windows bilgisayarda `MTK-GOS-Setup-1.1.0-win-x64.exe` kullanılır.
-- Windows 11 ARM64 / Apple Silicon üzerinde Parallels için `MTK-GOS-Setup-1.1.0-win-arm64.exe` kullanılır.
-- Güncel kaynak kod: `MTK-GOS-Kaynak-Kod-1.1.0.zip`. Derleme/çalıştırma adımları aşağıdadır.
+- Intel/AMD Windows bilgisayarda `MTK-GOS-Setup-1.1.1-win-x64.exe` kullanılır.
+- Windows 11 ARM64 / Apple Silicon üzerinde Parallels için `MTK-GOS-Setup-1.1.1-win-arm64.exe` kullanılır.
+- Güncel kaynak kod: `MTK-GOS-Kaynak-Kod-1.1.1.zip`. Derleme/çalıştırma adımları aşağıdadır.
 - [Proje raporu — PDF](docs/MTK-GOS%20Proje%20Raporu.pdf) · [Düzenlenebilir Word raporu](docs/MTK-GOS%20Proje%20Raporu.docx)
 - [Uygulamanın ürettiği örnek katalog PDF’si](docs/MTK-GOS-Parca-Katalogu.pdf)
 
@@ -27,12 +27,12 @@ Setup, uygulama bileşenlerini ve .NET çalışma zamanını içerir; son kullan
 | Araç Uyumluluğu | Araç kartları; parça–araç–motor–yıl eşleştirmesi; çakışan yılların reddi |
 | Müşteri / Tedarikçi | Ayrı listeler, doğrulanmış kart bilgileri, ilişkili kaydın silinmesini önleme |
 | Kullanıcı Alışverişi | Ürün arama, sepet, satın alma, yalnız kendi satın almaları ve iptal durumları |
-| Yapay Zekâ | Kritik stok değerlendirmesi ve stok verisi hakkında kısa soru; düz metin yanıt, iptal/hata yönetimi |
+| Yapay Zekâ | Kritik stok değerlendirmesi ve kritik stoklar hakkında kısa soru; düz metin yanıt, iptal/hata yönetimi |
 | Tema / PDF | Açık, Koyu, Mavi tema; ikonlar; renkli ve yazılı stok durumları; filtre/sıralamayı koruyan PDF |
 
-Stok durumları **Tükendi / Kritik / Yeterli** metinleriyle ve kırmızı/sarı/yeşil satırlarla gösterilir. Kritik olma koşulu `Stok <= Kritik Eşik` şeklindedir.
+Stok durumları **Tükendi / Kritik / Yeterli** metinleriyle ve yalnız Durum hücresinde kırmızı/sarı/yeşil renklerle gösterilir. Renkler açık/koyu temaya uyarlanır; seçim ve PDF sırasında korunur. Kritik olma koşulu `Stok <= Kritik Eşik` şeklindedir.
 
-Satış kaydı, satırları, stok ve hareketler aynı transaction’da kaydedilir. Başarısızlıkta tamamı geri alınır. Aynı `RequestId` tekrarında ikinci satış oluşmaz. Admin tam satış iptalinde gerekçe girer; ilk satış silinmez, ürünler stoğa bir kez döner ve iptal durumu geçmişte görünür. Bu akış banka/kart tahsilatı veya para iadesi yapmaz.
+Satış kaydı, satırları, stok ve hareketler aynı transaction’da kaydedilir. Başarısızlıkta tamamı geri alınır. Aynı `RequestId` tekrarında ikinci satış oluşmaz. Kayıt başarılı olup sonraki liste okuması başarısız olursa kullanıcıya satış numarasıyla başarı ve ayrı yenileme uyarısı gösterilir. Admin tam satış iptalinde gerekçe girer; ilk satış silinmez, ürünler stoğa bir kez döner ve iptal durumu geçmişte görünür. Bu akış banka/kart tahsilatı veya para iadesi yapmaz.
 
 ## Teknolojiler ve mimari
 
@@ -53,7 +53,7 @@ Veritabanı `%LOCALAPPDATA%\MTKGOS\mtkgos.db` yolundadır. Dokuz iş tablosu var
 
 `Categories`, `Parts`, `StockMovements`, `Contacts`, `Sales`, `SaleLines`, `VehicleModels`, `PartVehicleCompatibilities`, `UserAccounts`.
 
-`Customer` ve `Supplier`, tür ayracıyla `Contacts` içinde tutulur. `StockMovements.SupplierId` tedarikçili girişleri bağlar. `UserAccounts.CustomerId` normal kullanıcıyı kendi müşterisine bağlar; admin için boştur. Şifreler rastgele tuzlu PBKDF2-SHA256 özeti olarak saklanır. Rol kayıt ekranından seçilmez; veritabanından okunur. Yönetim servisleri her çağrıda etkin admin oturumunu doğrular. Oturumu kapatmak yetkiyi iptal eder.
+`Customer` ve `Supplier`, tür ayracıyla `Contacts` içinde tutulur. `StockMovements.SupplierId` tedarikçili girişleri bağlar. `UserAccounts.CustomerId` normal kullanıcıyı kendi müşterisine bağlar; admin için boştur. Şifreler rastgele tuzlu PBKDF2-SHA256 özeti olarak saklanır. Rol kayıt ekranından seçilmez; veritabanından okunur. Kategori adları sabit Türkçe karşılaştırmayla büyük/küçük harften bağımsız denetlenir; eşzamanlı kategori yazmaları transaction ile sıralanır. Yönetim servisleri her çağrıda etkin admin oturumunu doğrular. Oturumu kapatmak yetkiyi iptal eder.
 
 Para C#’ta `decimal`, SQLite’ta tam sayı kuruştur. Satış anındaki ad/fiyat korunur. Foreign key, CHECK ve benzersizlik kısıtları vardır. Formun okuduğu `Version`, katalog ve müşteri/tedarikçi güncellemelerinde denetlenir; eski ekran yeni değişikliğin üzerine yazamaz. Araç/uyumluluk/kategori ve satış iptali de sürüm denetimi kullanır. Uygulama açılışında migration mevcut kayıtları koruyarak uygulanır.
 
@@ -68,7 +68,9 @@ Windows kullanıcı ortam değişkenlerinde:
 
 Değişkenlerden sonra uygulamayı ve gerekiyorsa Visual Studio’yu yeniden açın. API kullanımı için internet, model erişimi ve kullanılabilir kota gerekir; yerel kayıt işlemleri internetsiz çalışır.
 
-AI’ye en fazla 30 kritik parçanın kodu, adı, stok/eşik miktarı, veri zamanı ve yazılan soru gönderilir. Soruya kişisel veya gizli bilgi yazmayın. Hesap/şifre, müşteri iletişimi, satış geçmişi ve fiyatlar otomatik gönderilmez. Asistan öneri verir; stok değiştirmez, sipariş oluşturmaz. HTTP hataları, kota, zaman aşımı ve kullanıcı iptali ayrı ele alınır. Markdown işaretleri temizlenir ve satır sonları Windows biçimine çevrilir.
+AI’ye en fazla 30 kritik parçanın kodu, adı, stok/eşik miktarı, veri zamanı ve yazılan soru gönderilir. Soruya kişisel veya gizli bilgi yazmayın. Hesap/şifre, müşteri iletişimi, satış geçmişi ve fiyatlar otomatik gönderilmez. Asistan öneri verir; stok değiştirmez, sipariş oluşturmaz. HTTP hataları, kota, zaman aşımı ve kullanıcı iptali ayrı ele alınır. Markdown işaretleri temizlenir ve satır sonları Windows biçimine çevrilir. Soru alanı yalnız kritik stokları kapsar; kritik parça yoksa API çağrılmaz.
+
+29 Aralık 2026 erişim kontrolünde yerel anahtarla HTTP 401 alındı; bu sürüm için yeni canlı başarı yanıtı doğrulanamadı. Rapordaki önceki tarihli canlı yanıt, yeni sürüm kanıtı olarak sunulmaz. Geçerli anahtar/model/kota ile sunum öncesi canlı kontrol gerekir.
 
 ## Kaynak koddan çalıştırma
 
@@ -84,7 +86,7 @@ dotnet run --project tests/MTKGOS.Infrastructure.Scenarios
 dotnet run --project tests/MTKGOS.WinForms.Scenarios
 ```
 
-Son komut Windows gerektirir. Testler geçici, sentetik veritabanları kullanır; kişisel çalışma veritabanına yazmaz. AI HTTP testleri taklit yanıtlarla çalışır, gerçek API çağrısı/harcama oluşturmaz. Son doğrulama sonuçları [doğrulama kaydındadır](docs/14-son-surum-ve-dogrulama.md).
+Son komut Windows gerektirir. Testler geçici, sentetik veritabanları kullanır; kişisel çalışma veritabanına yazmaz. AI HTTP testleri taklit yanıtlarla çalışır, gerçek API çağrısı/harcama oluşturmaz. Son doğrulama sonuçları [doğrulama kaydındadır](docs/15-ikinci-inceleme-ve-1.1.1.md).
 
 ## Kurulum paketini yeniden üretme
 

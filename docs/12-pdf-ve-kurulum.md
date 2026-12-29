@@ -1,6 +1,6 @@
 # PDF raporu ve Windows kurulumu
 
-Güncel sürüm **1.1.0**: [GitHub Release](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.0).
+Güncel sürüm **1.1.1**: [GitHub Release](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.1).
 
 PdfReportExporter, DevExpress PrintingSystem ile geçerli GridView filtresini, sıralamasını ve görünür sütunlarını yatay A4 PDF’ye aktarır. Başlık, zaman ve satır sayısı vardır. Boş tablo reddedilir. Önce geçici dosya oluşturulur; yazma hatası mevcut raporu bozmaz. PDF almak iş verisi değiştirmez. Ana form PDF düğmesi yalnız admin yetkisiyle, kayıt içeren açık tabloyu kullanır. Birden fazla tablo varsa seçim menüsü açılır.
 

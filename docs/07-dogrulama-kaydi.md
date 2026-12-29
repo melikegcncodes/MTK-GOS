@@ -114,3 +114,7 @@ Windows x64 self-contained yayın ve Inno Setup 6.7.4 kurulumu tamamlandı. Wind
 ## 29 Aralık 2026 — 1.1.0 teslimi
 
 Kategori CRUD, tedarikçili stok girişi, sürüm denetimi, tam satış iptali ve AI soru alanı eklendi. Sonuçlar: alan modeli 9/9, gerçek geçici SQLite 66/66, ağsız AI HTTP 16/16, Windows UI/PDF 21/21. İki mimari setup üretildi; ARM64 gerçek kurulumu ve mevcut iş kayıtlarının korunması doğrulandı. Güncel kapsam, kanıtlar ve sınırlar [son sürüm kaydındadır](14-son-surum-ve-dogrulama.md).
+
+## 29 Aralık 2026 — 1.1.1 ikinci inceleme
+
+Türkçe kategori karşılaştırması için önce üç yeni test başarısız oldu (66/69); düzeltmeden sonra SQLite 69/69, AI taklit HTTP 16/16, alan modeli 9/9 geçti. Kayıt sonrası okuma hatası ve onaydan vazgeçme iki Windows regresyon testiyle doğrulandı. Son Windows UI/PDF sonucu 24/24, güncel teslim ekranları 4/4’tür. Üç temada seçili Durum hücreleri gerçek pencere pikselleriyle denetlendi. Canlı OpenAI erişim kontrolü HTTP 401 verdi; güncel canlı başarı yanıtı doğrulanmadı. Ayrıntı: [ikinci inceleme kaydı](15-ikinci-inceleme-ve-1.1.1.md).

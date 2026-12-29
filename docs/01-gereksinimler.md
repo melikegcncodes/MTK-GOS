@@ -37,7 +37,7 @@ Sayfa 3, bölüm 5 AI için opsiyonel/bonus derken kapak, 2.5 ve sayfa 4 rubrik 
 - Konu: Araç Yedek Parça Otomasyon Sistemi; BOS benzeri iş akışı.
 - Beş günde geliştirme; C# .NET ve kapsamlı masaüstü uygulaması.
 - Her anlamlı değişiklikte GitHub'a yükleme.
-- Kodlar yardımcı tarafından açıklama satırlarıyla hazırlanır; öğrenci tasarımı Toolbox/Properties ile yapar.
+- İlk ekran yerleşimleri Visual Studio Designer ile oluşturuldu. Gereksinim analizi, iş kuralları ve servis kodları, hesap/yetki ve alışveriş ekranları, testler, hata çözümü, sonraki görsel düzenlemeler ve raporda ChatGPT/Codex’ten kapsamlı destek alındı; kodun tamamının öğrenci tarafından tek başına yazıldığı iddia edilmez. Claude değerlendirmesinden de yararlanıldı. Kodun işleyişini öğrenmek ve sunumda açıklamak öğrencinin sorumluluğudur.
 - Tasarım görseli, Size/Font/Location ölçüleri ve kısa açıklamalar.
 - Sunumda kodu, mimariyi ve kararları açıklayabilmek için adım adım öğrenme.
 
