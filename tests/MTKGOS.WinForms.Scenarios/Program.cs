@@ -49,6 +49,7 @@ internal static class Program
         DataLoadingScenarios.Run(Test, Check, folder);
         AccountUiScenarios.Run(Test, Check, folder);
         DeliveryUiScenarios.Run(Test, Check, folder);
+        PurchaseFeedbackScenarios.Run(Test, Check, folder);
         Test("Yeni kullanıcı açık temayla başlar", () =>
         { var loaded = store.Load(); Check(loaded.Settings.Theme == AppTheme.Light && loaded.Warning is null); });
         Test("Tema yeni bağlantıda korunur", () =>

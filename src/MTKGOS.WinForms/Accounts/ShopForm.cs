@@ -36,6 +36,7 @@ internal sealed class ShopForm : AccountWindowForm
     internal ShopForm(IShopService shop, UserSession session)
     {
         DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("Office 2019 Black");
+        _status.Name = "lblShopStatus";
         _shop = shop; Name = "ShopForm"; Text = "MTK-GOS · Ürünler ve Alışveriş";
         ClientSize = new Size(1160, 740); MinimumSize = new Size(1000, 650);
         StartPosition = FormStartPosition.CenterScreen;
@@ -170,13 +171,22 @@ internal sealed class ShopForm : AccountWindowForm
     private async Task PurchaseAsync()
     {
         if (_cart.Items.Count == 0) throw new BusinessRuleException("Önce sepetinize ürün ekleyiniz.");
-        if (XtraMessageBox.Show(this, "Sepet toplamı: " + Money(_cart.Total) + "\nSatın alma kaydı oluşturulsun mu?", "Satın Alma Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        if (XtraMessageBox.Show(this, "Sepet toplamı: " + Money(_cart.Total) + "\nSatın alma kaydı oluşturulsun mu?", "Satın Alma Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+        { _status.Text = "Satın almaktan vazgeçildi; sepetiniz korundu."; return; }
         var requestId = _requestId; var lines = _cart.ToRequestLines();
         var result = await Task.Run(() => _shop.PurchaseAsync(requestId, lines, _lifetime.Token));
         if (IsDisposed) return;
         _cart.Clear(); _requestId = Guid.NewGuid(); RenderCart();
-        await RefreshAsync();
-        if (!IsDisposed) _status.Text = "Satın alma tamamlandı. Kayıt: " + result.Number + " · " + Money(result.TotalAmount);
+        var message = "Satın alma kaydedildi. Kayıt: " + result.Number + " · " + Money(result.TotalAmount);
+        try { await RefreshAsync(); }
+        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { return; }
+        catch (Exception)
+        {
+            // Satış kalıcı olarak tamamlandı. Sonraki okuma hatası satın almayı
+            // başarısız gösterip kullanıcıyı ikinci bir kayıt oluşturmaya yöneltmesin.
+            message += " Listeler yenilenemedi; satın alma kaydı korundu. Yenile düğmesini kullanınız.";
+        }
+        if (!IsDisposed) _status.Text = message;
     }
     private async Task ShowOrderDetailsAsync()
     {

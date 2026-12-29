@@ -198,10 +198,7 @@ public partial class MainForm
         var result = await RunDatabaseAsync(() => _salesService.CheckoutAsync(request, _catalogLifetime.Token));
         if (IsDisposed) return;
         ClearSaleCart();
-        await RefreshSalesDataAsync();
-        if (_catalogReady) await ReloadPartsAsync();
-        if (_stockControls is not null) await ReloadStockAsync();
-        if (!IsDisposed) XtraMessageBox.Show(this, $"Satış kaydedildi.\n{result.Number}\nToplam: {Money(result.TotalAmount)}", "MTK-GOS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        await NotifyCommittedSaleAsync($"Satış kaydedildi.\n{result.Number}\nToplam: {Money(result.TotalAmount)}");
     }
     private async Task CancelSelectedSaleAsync()
     {
@@ -212,9 +209,25 @@ public partial class MainForm
         if (XtraMessageBox.Show(this, sale.Number + " iptal edilsin mi?", "Satış İptali", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         await RunDatabaseAsync(() => _salesService.CancelAsync(sale.Id, reason, sale.Version, _catalogLifetime.Token));
         if (IsDisposed) return;
-        await RefreshSalesDataAsync();
-        if (_catalogReady) await ReloadPartsAsync();
-        if (_stockControls is not null) await ReloadStockAsync();
+        await NotifyCommittedSaleAsync("Satış iptal edildi. Ürünler stoğa iade edildi.\n" + sale.Number);
+    }
+    private async Task NotifyCommittedSaleAsync(string message)
+    {
+        var refreshed = true;
+        try
+        {
+            await RefreshSalesDataAsync();
+            if (_catalogReady) await ReloadPartsAsync();
+            if (_stockControls is not null) await ReloadStockAsync();
+        }
+        catch (OperationCanceledException) when (_catalogLifetime.IsCancellationRequested) { return; }
+        catch (Exception)
+        {
+            refreshed = false;
+            message += "\nListeler yenilenemedi; kaydedilen işlem korundu. Yenile düğmesini kullanınız.";
+        }
+        if (!IsDisposed) XtraMessageBox.Show(this, message, "MTK-GOS", MessageBoxButtons.OK,
+            refreshed ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
     }
     private async Task ViewSaleAsync()
     {
