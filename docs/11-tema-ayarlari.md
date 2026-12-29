@@ -1,5 +1,7 @@
 # Tema ayarları
 
+Bu belge önceki geliştirme aşamasını kaydeder. 1.1.0 işlevleri, güncel test sayıları ve kurulum doğrulaması için [son sürüm kaydına](14-son-surum-ve-dogrulama.md) bakınız.
+
 Görünüm kapsamında Açık, Koyu ve Mavi tema seçimi bulunur. Sağ üstteki Tema düğmesi seçim penceresini açar. Kaydet uygular ve kalıcılaştırır; Vazgeç mevcut tercihi korur. Uygulama adı MTK-GOS olarak sabittir. Logo, serbest renk ve Excel dışa aktarma yoktur. Rapor şablonunun PDF koşulu için dışa aktarma ayrı özellik olarak yeniden eklenmiştir; teknik sözleşmesi [PDF ve kurulum belgesindedir](12-pdf-ve-kurulum.md).
 
 ## Kalıcılık ve uyumluluk

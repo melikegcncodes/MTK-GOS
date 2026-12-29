@@ -18,7 +18,7 @@ Kaynak: Kullanıcının sağladığı Donem_Projesi_Foyu_NTP.pdf, dört sayfanı
 | İstisna yönetimi; katmanlı yapı tavsiye | 3 / 3 | Doğrulama, kullanıcı mesajı, arayüzden ayrı iş mantığı |
 | Ekle, listele, güncelle, sil; birden fazla ilişkili tablo | 5 / 3 | Parça ve diğer kataloglarda CRUD; ilişkili kaydı silme kuralı |
 | Girdi doğrulama, anlamlı hata/uyarı | 5 / 3 | Boş kod, negatif tutar, yinelenen kod, yetersiz stok denemesi |
-| Raporlama/dışa aktarma opsiyonel | 5 / 3 | Süre kalırsa stok Excel/PDF çıktısı |
+| Raporlama föyde opsiyonel, rapor şablonunda PDF zorunlu | Föy 5 / 3 ve rapor şablonu 3.3 | Uygulama tablosundan PDF çıktısı |
 | Yazılı rapor ve canlı sunum/demo | 6 / 3, 4 | Sekiz başlık, ekran görüntüleri, gerçek uygulama senaryosu |
 | Kod desteği ve uygulama özelliği olarak AI kullanımını raporda belirtme | 8 / 4 | Açık geliştirme desteği beyanı |
 
@@ -44,3 +44,7 @@ Sayfa 3, bölüm 5 AI için opsiyonel/bonus derken kapak, 2.5 ve sayfa 4 rubrik 
 ## Bizim önerilerimiz
 
 SQLite, EF Core, katmanlı mimari, aşağıdaki kapsam ve ekran yerleşimi uygulama kararlarıdır; hocanın özel olarak istediği ürün özellikleri değildir. Gerçek şirket verisi, üretim sistemi bağlantısı ve resmi BOS entegrasyonu kapsamda değildir.
+
+## 1.1.0 teslim güncellemesi
+
+İncelemeler üzerine kategori yönetimi, tedarikçi bağlantılı stok girişi, admin satış iptali, eski ekran sürüm denetimi, kritik stok listesi/renkleri ve stok sorusu eklendi. Bunlar proje kapsamını geliştiren kararlardır; hocanın föyünde her birinin ayrı zorunlu ürün özelliği olduğu iddia edilmez. Güncel sonuçlar docs/14-son-surum-ve-dogrulama.md dosyasındadır.

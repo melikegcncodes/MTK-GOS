@@ -1,5 +1,7 @@
 # Referans görsele göre arayüz düzenlemesi
 
+Bu belge önceki geliştirme aşamasını kaydeder. 1.1.0 işlevleri, güncel test sayıları ve kurulum doğrulaması için [son sürüm kaydına](14-son-surum-ve-dogrulama.md) bakınız.
+
 Mevcut DevExpress ekranlarına lacivert yüzeyler, ince panel çerçeveleri, çizgi ikonlar ve ortak yazı biçimi uygulandı. Açık, Koyu ve Mavi tema tercihleri korunur; Mavi tema referans görseldeki lacivert palete en yakın seçenektir. Kullanıcı Tema düğmesinden tercihini değiştirir ve seçim sonraki açılışta korunur.
 
 ## Uygulama

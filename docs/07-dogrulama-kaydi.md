@@ -110,3 +110,7 @@ Rapor şablonundaki PDF ve setup koşulları için `PdfReportExporter`, ortak PD
 Alan modeli 9/9, geçici SQLite 40/40, ağsız AI HTTP 15/15 ve Windows tema/PDF 8/8 senaryo geçti. PDF senaryosu geçerli filtreyi, boş tablonun reddini ve kilitli hedef dosyasının korunmasını doğruladı. Gerçek katalog tablosundan 3 kayıtlı PDF oluşturulup metni ve görünümü incelendi; DevExpress değerlendirme yazısı korunuyor.
 
 Windows x64 self-contained yayın ve Inno Setup 6.7.4 kurulumu tamamlandı. Windows 11 ARM64 üzerinde x64 emülasyonuyla kurulum çıkış kodu 0; kurulu DLL ile yayın DLL'sinin SHA-256 değerleri eşleşti ve kurulu uygulama açıldı. Kurulum adımları ile gerçek tema penceresi ve modül görüntüleri yazılı raporda yer alıyor. Fiziksel x64 ve farklı Windows sürümleri denenmiş sayılmaz. Değerlendirme lisansı uyarısı devam ediyor; lisanslı dağıtım hakkı verilmiş değildir.
+
+## 29 Aralık 2026 — 1.1.0 teslimi
+
+Kategori CRUD, tedarikçili stok girişi, sürüm denetimi, tam satış iptali ve AI soru alanı eklendi. Sonuçlar: alan modeli 9/9, gerçek geçici SQLite 66/66, ağsız AI HTTP 16/16, Windows UI/PDF 21/21. İki mimari setup üretildi; ARM64 gerçek kurulumu ve mevcut iş kayıtlarının korunması doğrulandı. Güncel kapsam, kanıtlar ve sınırlar [son sürüm kaydındadır](14-son-surum-ve-dogrulama.md).

@@ -21,3 +21,5 @@ nuget.config
 DevExpress_License.txt
 TestResults/
 tmp/
+
+output/
