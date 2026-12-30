@@ -6,7 +6,7 @@ Bu projeyi YMH219 Nesne Tabanlı Programlama dersi için geliştirdim. Parça ka
 
 ## İndir ve çalıştır
 
-**Güncel sürüm: 1.1.2.** [Sürüm dosyaları ve kurulum paketleri](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.2).
+**Güncel sürüm: 1.1.2.** Araç Uyumluluğu ekranında Kaydet ve Sil düğmeleri sabit alt alanda görünür kalır; kısa pencerede giriş alanları kaydırılabilir. Raporun teslim bağlantıları ve Şekil 10 güncellendi. [Sürüm dosyaları ve kurulum paketleri](https://github.com/melikegcncodes/MTK-GOS/releases/tag/v1.1.2).
 
 - Intel/AMD Windows bilgisayarda `MTK-GOS-Setup-1.1.2-win-x64.exe` kullanılır.
 - Windows 11 ARM64 / Apple Silicon üzerinde Parallels için `MTK-GOS-Setup-1.1.2-win-arm64.exe` kullanılır.
