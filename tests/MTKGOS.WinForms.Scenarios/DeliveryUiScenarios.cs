@@ -124,6 +124,14 @@ internal static class DeliveryUiScenarios
                 form.PerformLayout(); toolbar.PerformLayout(); System.Windows.Forms.Application.DoEvents();
                 foreach (var control in filterControls)
                     check(control.Visible && control.Width > 0 && control.Height > 0 && toolbar.ClientRectangle.Contains(control.Bounds));
+                foreach (var name in new[] { "btnSaveCompatibility", "btnDeleteCompatibility" })
+                {
+                    Control button = Get<SimpleButton>(form, name);
+                    var rectangle = button.RectangleToScreen(button.ClientRectangle);
+                    check(button.Visible && rectangle.Width > 0 && rectangle.Height > 0);
+                    for (var parent = button.Parent; parent is not null; parent = parent.Parent)
+                        check(parent.RectangleToScreen(parent.ClientRectangle).Contains(rectangle));
+                }
                 for (var i = 0; i < filterControls.Length; i++)
                     for (var j = i + 1; j < filterControls.Length; j++)
                         check(!filterControls[i].Bounds.IntersectsWith(filterControls[j].Bounds));

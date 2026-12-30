@@ -86,6 +86,19 @@ public partial class MainForm
             spin.Properties.IsFloatValue = false;
             spin.Properties.Mask.EditMask = "d";
         }
+        // İşlem düğmeleri sabit kalır; kısa pencerede alanlara kaydırarak ulaşılır.
+        var editor = Need<PanelControl>("pnlCompatibilityEditor");
+        var actions = new Panel { Dock = DockStyle.Bottom, Height = saveLink.Height + saveLink.Left * 2, BackColor = Color.Transparent };
+        var fields = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.Transparent };
+        var inputs = editor.Controls.Cast<Control>().Where(c => c != saveLink && c != deleteLink).ToArray();
+        editor.SuspendLayout();
+        foreach (var control in inputs) fields.Controls.Add(control);
+        actions.Controls.Add(saveLink);
+        actions.Controls.Add(deleteLink);
+        saveLink.Top = deleteLink.Top = saveLink.Left;
+        editor.Controls.Add(fields);
+        editor.Controls.Add(actions);
+        editor.ResumeLayout(true);
         // Mevcut kontroller dar pencerede alt satıra geçer; hiçbir işlem düğmesi taşmaz.
         var arrangingToolbar = false;
         void ArrangeToolbar()
